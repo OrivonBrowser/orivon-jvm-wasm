@@ -4,7 +4,8 @@ Java programs inside a web page. A website ships an ordinary `.jar`, one nobody 
 visitor's browser tab with real network sockets and real files.
 
 A normal web page cannot open a socket or keep a file system. [Orivon](https://github.com/OrivonBrowser) is a browser
-that can give a site those, once the person who opened it agrees. This project is Java for such a site, from Orivon 0.2.1 on:
+that can give a site those, once the person who opened it agrees. This project is Java for such a site, from Orivon 0.2.1 on
+(a computer with an ARM processor needs `orivon-shim` 0.14.1 or later):
 
 - **OpenJDK 27 compiled to WebAssembly**, the format browsers run: one program, `java.wasm`, and the files Java reads
   (`lib/modules`, about 120 MB before compression).
