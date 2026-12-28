@@ -129,7 +129,6 @@ The programs in the project's tests run here and print what desktop Java 27 prin
 | Servers | any port the system allows | ports 1024 and up, reached from this computer or from the local network as the permission says. A wildcard host never reaches a private or loopback address: name it |
 | Raw and urgent data | yes | `sendUrgentData` throws `IOException: Not supported`; a datagram to a closed port is not reported, so `receive` times out instead of throwing `PortUnreachableException` |
 | Files | the computer's | the site's private folder is `/`. The computer's files appear only when the visitor picks them |
-| Files on Windows | `setLength` and `force` work on any open file | on a computer with Windows, shortening a file opened to append, or `force()` on one opened to read, throws an exception that says `Operation not permitted` |
 | Mapped files | shared between programs | a program sees what it stores; another program sees it after `force()`, or within about a second |
 | Other programs | anything installed | programs the site ships, `java` itself (`java.home/bin/java`), a shell and common commands. Never the computer's |
 | Processes | full `ProcessHandle` | `ProcessHandle.current().parent()` is empty: the page is the parent |
