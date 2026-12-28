@@ -28,6 +28,8 @@
 #                                             Java, by scripts/jni-lib.sh for ours. java.library.path holds it, -Dapp is the folder
 #                                             that does, and app/linux/ keeps this machine's build. With <name>.native/build.sh
 #                                             and no source named, that builds ours (a jar brings desktop Java's own)
+# `all` leaves out what has a run of its own (fuzz/fuzz.sh, jtreg/run.py, site/build.mjs). jni needs java-pic.wasm as JAVA_WASM and
+# the compiler kit on the PATH, once `orivon-setup` has run.
 # What is compared is standard output, and a last line `[exit N]` when the status is not 0 (`[timeout]` when it ran out).
 set -u
 TESTS=$(cd "$(dirname "$0")" && pwd)
@@ -38,7 +40,7 @@ while [ $# -gt 0 ]; do case $1 in
   --record) record=1 ;; --java) java=${2:?--java needs a command}; shift ;; --internet) internet=1 ;; --keep) keep=1 ;; -v) verbose=1 ;;
   -*) echo "unknown option $1" >&2; exit 2 ;; *) wanted+=("${1%/}") ;;
 esac; shift; done
-areas () { for d in "$TESTS"/*/; do d=$(basename "$d"); compgen -G "$TESTS/$d/*.java" > /dev/null || compgen -G "$TESTS/$d/*.run" > /dev/null || continue; [ "$d" = jtreg ] || echo "$d"; done; }
+areas () { for d in "$TESTS"/*/; do d=$(basename "$d"); compgen -G "$TESTS/$d/*.java" > /dev/null || compgen -G "$TESTS/$d/*.run" > /dev/null || continue; case $d in fuzz|jtreg|site) ;; *) echo "$d" ;; esac; done; }
 [ ${#wanted[@]} -gt 0 ] || { echo "usage: run.sh [--record] [--java <command>] <area|area/Name|all>..." >&2; exit 2; }
 [ "${wanted[0]}" = all ] && mapfile -t wanted < <(areas)
 
