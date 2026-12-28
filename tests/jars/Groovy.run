@@ -1,0 +1,4 @@
+// jars: groovy-4.0.34.jar
+// main: groovy.ui.GroovyMain
+// args: script.groovy
+// timeout: 180

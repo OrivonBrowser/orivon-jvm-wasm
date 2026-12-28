@@ -1,0 +1,57 @@
+libsplashscreen for a page: its image decoders, and port/awt's platform layer, which shows no window.
+
+diff --git a/make/modules/java.desktop/lib/ClientLibraries.gmk b/make/modules/java.desktop/lib/ClientLibraries.gmk
+index a26a862..3a4ffeb 100644
+--- a/make/modules/java.desktop/lib/ClientLibraries.gmk
++++ b/make/modules/java.desktop/lib/ClientLibraries.gmk
+@@ -137,10 +137,17 @@ TARGETS += $(BUILD_LIBJAVAJPEG)
+ ## Build libsplashscreen
+ ################################################################################
+ 
+-ifeq ($(ENABLE_HEADLESS_ONLY), false)
+-  LIBSPLASHSCREEN_EXTRA_SRC := \
+-      common/awt/systemscale \
+-      #
++# A page has no window before Java starts: the library has the image decoders and a platform layer that
++# shows nothing (src/java.desktop/orivon/native/libsplashscreen), so that SplashScreen links and answers.
++ifneq ($(filter false, $(ENABLE_HEADLESS_ONLY))$(filter linux.orivon, $(OPENJDK_TARGET_OS_ENV)), )
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    LIBSPLASHSCREEN_EXTRA_SRC := $(TOPDIR)/src/java.desktop/orivon/native/libsplashscreen
++    LIBSPLASHSCREEN_EXCLUDE_SRC_PATTERNS := /unix/
++  else
++    LIBSPLASHSCREEN_EXTRA_SRC := \
++        common/awt/systemscale \
++        #
++  endif
+ 
+   LIBSPLASHSCREEN_HEADER_DIRS := \
+       common/awt/utility \
+@@ -149,6 +156,10 @@ ifeq ($(ENABLE_HEADLESS_ONLY), false)
+       java.base:libjvm \
+       #
+ 
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    LIBSPLASHSCREEN_HEADER_DIRS += $(TOPDIR)/src/java.desktop/orivon/native/libsplashscreen
++  endif
++
+   ifeq ($(USE_EXTERNAL_LIBGIF), false)
+     LIBSPLASHSCREEN_HEADER_DIRS += libsplashscreen/giflib
+   else
+@@ -213,7 +224,7 @@ ifeq ($(ENABLE_HEADLESS_ONLY), false)
+     LIBSPLASHSCREEN_CFLAGS += -DWITH_MACOSX
+   else ifeq ($(call isTargetOs, windows), true)
+     LIBSPLASHSCREEN_CFLAGS += -DWITH_WIN32
+-  else
++  else ifneq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
+     LIBSPLASHSCREEN_CFLAGS += -DWITH_X11 $(X_CFLAGS)
+   endif
+ 
+@@ -226,7 +237,7 @@ ifeq ($(ENABLE_HEADLESS_ONLY), false)
+       EXCLUDE_FILES := imageioJPEG.c jpegdecoder.c pngtest.c, \
+       EXCLUDES := $(LIBSPLASHSCREEN_EXCLUDES), \
+       OPTIMIZATION := SIZE, \
+-      LINK_TIME_OPTIMIZATION := true, \
++      LINK_TIME_OPTIMIZATION := $(if $(filter linux.orivon, $(OPENJDK_TARGET_OS_ENV)), false, true), \
+       CFLAGS := $(LIBSPLASHSCREEN_CFLAGS) \
+           $(GIFLIB_CFLAGS) $(LIBJPEG_CFLAGS) $(PNG_CFLAGS) $(LIBZ_CFLAGS) \
+           $(ICONV_CFLAGS), \

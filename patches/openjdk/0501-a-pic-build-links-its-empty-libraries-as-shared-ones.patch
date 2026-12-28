@@ -1,0 +1,13 @@
+diff --git a/make/common/NativeCompilation.gmk b/make/common/NativeCompilation.gmk
+index 44f6674..98c13d9 100644
+--- a/make/common/NativeCompilation.gmk
++++ b/make/common/NativeCompilation.gmk
+@@ -161,7 +161,7 @@ define SetupNativeCompilationBody
+       $1_SRCS := $(TOPDIR)/make/common/native/nothing.cpp
+       $1_EXTRA_OBJECT_FILES :=
+       $1_LIBS :=
+-      $1_LDFLAGS := -r
++      $1_LDFLAGS := $(if $(filter pic, $(ORIVON_BUILD)), -shared, -r)
+       $1_LIBS_linux :=
+       $1_LIBS_unix :=
+       $1_LDFLAGS_linux :=

@@ -1,0 +1,40 @@
+lines and fills, type 1 36569272
+smooth shapes, type 1 900e6a3a
+a scaled picture, type 1 a51fd33a
+lines and fills, type 2 36569272
+smooth shapes, type 2 900e6a3a
+a scaled picture, type 2 a51fd33a
+lines and fills, type 3 36569272
+smooth shapes, type 3 900e6a3a
+a scaled picture, type 3 a51fd33a
+lines and fills, type 5 36569272
+smooth shapes, type 5 900e6a3a
+a scaled picture, type 5 a51fd33a
+lines and fills, type 6 36569272
+smooth shapes, type 6 900e6a3a
+a scaled picture, type 6 a51fd33a
+lines and fills, type 8 61dc244e
+smooth shapes, type 8 e468e4cc
+a scaled picture, type 8 4d4788e3
+lines and fills, type 10 f8baadc8
+smooth shapes, type 10 66514f5b
+a scaled picture, type 10 aaba1b00
+lines and fills, type 13 fcb4aebf
+smooth shapes, type 13 84c401df
+a scaled picture, type 13 e00f15f0
+radial and linear gradients a1bad589
+clips and texture d6e620cc
+composite 1 27b891b1
+composite 2 4e87e8cd
+composite 4 c5f758d6
+composite 5 56c7b9cf
+composite 8 e235247f
+composite 10 0e432718
+composite 12 bcfca933
+convolve b21834a4
+lookup a70ac817
+rescale db947df3
+affine 1 14401bba
+affine 2 61225469
+affine 3 a53b1939
+area java.awt.Rectangle[x=7,y=5,width=86,height=85] false false

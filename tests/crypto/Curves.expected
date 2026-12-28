@@ -1,0 +1,10 @@
+X25519 true
+X448 true
+ECDH true
+DH true
+Ed25519 true false true
+Ed448 true false true
+SHA256withECDSA true false true
+SHA256withRSA true false true
+RSASSA-PSS true false true
+rsa 256

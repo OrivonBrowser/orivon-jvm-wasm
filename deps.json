@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/OrivonBrowser/orivon-jvm-wasm",
+  "kit": {
+    "what": "orivon-wasix, the compiler kit whose C library, C++ libraries and libffi are linked into java.wasm",
+    "version": "0.1.1",
+    "url": "orivon-wasix-0.1.1-linux-x64.tar.xz, from the releases of https://github.com/OrivonBrowser/orivon-shim",
+    "sha256": "4a7524206dcb8202df83e019e5bba135ad5c94b8b2e67667745b6f1073d11ea5",
+    "source": "https://github.com/OrivonBrowser/orivon-bare-wasm (folders libc/ and libc/kit/)",
+    "wasix-libc": "https://github.com/wasix-org/wasix-libc",
+    "llvm": "https://github.com/wasix-org/llvm-project",
+    "sourceChecked": true
+  },
+  "sources": {
+    "jdksrc": {
+      "what": "OpenJDK 27.0.1.1 (jdk27u, tag jdk-27.0.1.1-ga)",
+      "commit": "2db5acca2bbaca477cf6723fae3791a1bdbe3d0b",
+      "url": "https://github.com/openjdk/jdk27u/archive/2db5acca2bbaca477cf6723fae3791a1bdbe3d0b.tar.gz",
+      "sha256": "53eae070fbefbb649cce038eadb79f9a8e88750e3ba99cf2441413c44d33f67a",
+      "licence": "GPL-2.0-only with the Classpath Exception where a file says so"
+    },
+    "jfxsrc": {
+      "what": "OpenJFX 27",
+      "url": "https://github.com/openjdk/jfx/archive/refs/tags/27-ga.tar.gz",
+      "sha256": "7c8ec112b1959e659773605d51a960d8fb94edd856e98657f3c1b3081e4607b9",
+      "licence": "GPL-2.0-only with the Classpath Exception where a file says so"
+    },
+    "bootjdk": {
+      "what": "Temurin 27.0.1.1+4, Linux x64: builds the host JDK, and is the desktop Java the tests are judged by",
+      "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz",
+      "sha256": "005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107"
+    },
+    "libffi": {
+      "what": "libffi 3.8.2",
+      "url": "https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz",
+      "sha256": "a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92",
+      "licence": "MIT"
+    },
+    "fonts": {
+      "what": "DejaVu fonts 2.37",
+      "url": "https://registry.npmjs.org/dejavu-fonts-ttf/-/dejavu-fonts-ttf-2.37.3.tgz",
+      "sha256": "b7013ac58f9225250619db82cfb72e99c37ca8195f2b5a06a9e6a95bc5e1c84a"
+    },
+    "antlr4": {
+      "what": "ANTLR 4.7.2, which JavaFX's build runs; nothing of it is shipped",
+      "url": "https://repo1.maven.org/maven2/org/antlr/antlr4/4.7.2/antlr4-4.7.2-complete.jar",
+      "sha256": "6852386d7975eff29171dae002cc223251510d35f291ae277948f381a7b380b4"
+    }
+  },
+  "origins": {
+    "browser-jvm": {
+      "repo": "https://github.com/PhiTux/browser-jvm",
+      "commit": "a37198d29a2a463fef298d38ac4eda55f56c2ae1",
+      "licence": "GPL-2.0 with the Classpath Exception",
+      "what": "patches/, port/"
+    },
+    "WjASM": {
+      "repo": "https://github.com/Scorbutics/WjASM",
+      "commit": "5d6a6daeab96245cf56502d610ad6b102c56714b",
+      "licence": "MIT (its own code)",
+      "what": "tests/bench, tests/fuzz; the second JIT candidate"
+    }
+  }
+}

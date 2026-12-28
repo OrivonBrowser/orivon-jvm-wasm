@@ -1,0 +1,14 @@
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index 29e845dbf..5d7976db2 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -2340,7 +2340,8 @@ void BytecodeInterpreter::run(interpreterState istate) {
+           // interface, and wasn't the same as when the caller was
+           // compiled.
+           if (scan->interface_klass() == nullptr) {
+-            VM_JAVA_ERROR(vmSymbols::java_lang_IncompatibleClassChangeError(), "");
++            CALL_VM(InterpreterRuntime::throw_IncompatibleClassChangeErrorVerbose(THREAD, rcvr->klass(), refc),
++                    handle_exception);
+           }
+         }
+ 

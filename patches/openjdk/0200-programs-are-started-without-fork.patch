@@ -1,0 +1,63 @@
+diff --git a/src/java.base/unix/native/libjava/ProcessImpl_md.c b/src/java.base/unix/native/libjava/ProcessImpl_md.c
+index 69af948..ef7db64 100644
+--- a/src/java.base/unix/native/libjava/ProcessImpl_md.c
++++ b/src/java.base/unix/native/libjava/ProcessImpl_md.c
+@@ -436,12 +436,18 @@ forkChild(ChildStuff *c) {
+      * replicated in the child process. This is the POSIX-specified
+      * behavior for fork().
+      */
++#ifdef __orivon__
++    /* There is no fork in this build: forkAndExec never comes here. */
++    errno = ENOSYS;
++    resultPid = -1;
++#else
+     resultPid = fork();
+ 
+     if (resultPid == 0) {
+         childProcess(c);
+     }
+     assert(resultPid != 0);  /* childProcess never returns */
++#endif
+     return resultPid;
+ }
+ 
+@@ -696,6 +702,11 @@ Java_java_lang_ProcessImpl_forkAndExec(JNIEnv *env,
+ {
+     int resultPid = -1;
+     int in[2], out[2], err[2], fail[2], childenv[2];
++#ifdef __orivon__
++    /* There is no fork in this build. A program that asked for FORK gets the
++     * same child by the other way. */
++    mode = MODE_POSIX_SPAWN;
++#endif
+     jint *fds = NULL;
+     const char *phelperpath = NULL;
+     const char *pprog = NULL;
+diff --git a/src/jdk.jdwp.agent/unix/native/libjdwp/exec_md.c b/src/jdk.jdwp.agent/unix/native/libjdwp/exec_md.c
+index 3a66e45..7897255 100644
+--- a/src/jdk.jdwp.agent/unix/native/libjdwp/exec_md.c
++++ b/src/jdk.jdwp.agent/unix/native/libjdwp/exec_md.c
+@@ -146,6 +146,9 @@ forkedChildProcess(const char *file, char *const argv[])
+ 
+     (void)execvp(file, argv); /* not expected to return */
+ 
++#ifdef __orivon__
++    _exit(errno); /* exit would run the handlers of the parent, whose memory this is */
++#endif
+     exit(errno); /* errno will have been set by the failed execvp */
+ }
+ 
+@@ -197,7 +200,13 @@ dbgsysExec(char *cmdLine)
+     }
+     argv[i] = NULL;  /* NULL terminate */
+ 
++#ifdef __orivon__
++    /* There is no fork in this build. The child has descriptors of its own and
++     * does nothing but mark them and call exec, which vfork allows. */
++    if ((pid = vfork()) == 0) {
++#else
+     if ((pid = fork()) == 0) {
++#endif
+         // manage the child process
+         forkedChildProcess(argv[0], argv);
+     }

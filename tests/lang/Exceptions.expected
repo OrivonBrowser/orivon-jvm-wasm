@@ -1,0 +1,13 @@
+wrapped <- java.lang.NullPointerException
+close b
+close a
+body suppressed=2
+  closing b
+  closing a
+2
+Index 5 out of bounds for length 2
+cast
+java.lang.ArithmeticException: / by zero
+java.lang.ArrayStoreException: java.lang.Integer
+java.lang.NegativeArraySizeException: -1
+java.lang.Error: custom

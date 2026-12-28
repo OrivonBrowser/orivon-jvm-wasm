@@ -1,0 +1,204 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 93eb637..b2412e9 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -162,6 +162,9 @@ address   os::Linux::_initial_thread_stack_bottom = nullptr;
+ uintptr_t os::Linux::_initial_thread_stack_size   = 0;
+ 
+ pthread_t os::Linux::_main_thread;
++#ifdef __orivon__
++volatile int os::Linux::_ended_threads = 0;
++#endif
+ const char * os::Linux::_libc_version = nullptr;
+ const char * os::Linux::_libpthread_version = nullptr;
+ 
+@@ -875,7 +878,7 @@ static void *thread_native_entry(Thread *thread) {
+ 
+   thread->record_stack_base_and_size();
+ 
+-#ifndef __GLIBC__
++#if !defined(__GLIBC__) && !defined(__orivon__)
+   // Try to randomize the cache line index of hot stack frames.
+   // This helps when threads of the same stack traces evict each other's
+   // cache lines. The threads can be either from the same JVM instance, or
+@@ -908,6 +911,13 @@ static void *thread_native_entry(Thread *thread) {
+   {
+     MutexLocker ml(sync, Mutex::_no_safepoint_check_flag);
+ 
++#ifdef __orivon__
++    // The parent does not wait (os::create_thread) and may have started this
++    // thread already: only os::start_thread() changes the state.
++    while (osthread->get_state() == ALLOCATED) {
++      sync->wait_without_safepoint_check();
++    }
++#else
+     // notify parent thread
+     osthread->set_state(INITIALIZED);
+     sync->notify_all();
+@@ -916,6 +926,7 @@ static void *thread_native_entry(Thread *thread) {
+     while (osthread->get_state() == INITIALIZED) {
+       sync->wait_without_safepoint_check();
+     }
++#endif
+   }
+ 
+   log_info(os, thread)("Thread is alive (tid: %zu, pthread id: %zu).",
+@@ -937,6 +948,9 @@ static void *thread_native_entry(Thread *thread) {
+   log_info(os, thread)("Thread finished (tid: %zu, pthread id: %zu).",
+     os::current_thread_id(), (uintx) pthread_self());
+ 
++#ifdef __orivon__
++  os::Linux::thread_has_ended();
++#endif
+   return nullptr;
+ }
+ 
+@@ -1112,13 +1126,20 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+     return false;
+   }
+ 
++#ifndef __orivon__
+   ThreadState state;
++#endif
+ 
+   {
+     ResourceMark rm;
+     pthread_t tid;
+     int ret = 0;
++#ifdef __orivon__
++    // JVM_StartThread tries again, without the Threads_lock.
++    int trials_remaining = 1;
++#else
+     int trials_remaining = 4;
++#endif
+     useconds_t next_delay = 1000;
+     while (true) {
+       ret = pthread_create(&tid, &attr, (void* (*)(void*)) thread_native_entry, thread);
+@@ -1151,7 +1172,13 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+         }
+       }
+     } else {
+-      log_warning(os, thread)("Failed to start thread \"%s\" - pthread_create failed (%s) for attributes: %s.",
++#ifdef __orivon__
++      // JVM_StartThread warns once it gives up.
++      log_info(os, thread)
++#else
++      log_warning(os, thread)
++#endif
++                             ("Failed to start thread \"%s\" - pthread_create failed (%s) for attributes: %s.",
+                               thread->name(), os::errno_name(ret), os::Posix::describe_pthread_attr(buf, sizeof(buf), &attr));
+       // Log some OS information which might explain why creating the thread failed.
+       log_info(os, thread)("Number of threads approx. running in the VM: %d", Threads::number_of_threads());
+@@ -1174,7 +1201,10 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+     // Store pthread info into the OSThread
+     osthread->set_pthread_id(tid);
+ 
++#ifndef __orivon__
+     // Wait until child thread is either initialized or aborted
++    // On Orivon a thread takes some milliseconds to begin, which one that starts
++    // many would wait out one after the other: they begin side by side instead.
+     {
+       Monitor* sync_with_child = osthread->startThread_lock();
+       MutexLocker ml(sync_with_child, Mutex::_no_safepoint_check_flag);
+@@ -1182,11 +1212,14 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+         sync_with_child->wait_without_safepoint_check();
+       }
+     }
++#endif
+   }
+ 
+   // The thread is returned suspended (in state INITIALIZED),
+   // and is started higher up in the call chain
++#ifndef __orivon__
+   assert(state == INITIALIZED, "race condition");
++#endif
+   return true;
+ }
+ 
+diff --git a/src/hotspot/os/linux/os_linux.hpp b/src/hotspot/os/linux/os_linux.hpp
+index 51a10be..2b9519e 100644
+--- a/src/hotspot/os/linux/os_linux.hpp
++++ b/src/hotspot/os/linux/os_linux.hpp
+@@ -49,6 +49,9 @@ class os::Linux {
+ 
+   static physical_memory_size_type _physical_memory;
+   static pthread_t _main_thread;
++#ifdef __orivon__
++  static volatile int _ended_threads;
++#endif
+ 
+   static bool available_memory(physical_memory_size_type& value);
+   static bool free_memory(physical_memory_size_type& value);
+@@ -107,6 +110,11 @@ class os::Linux {
+   static void init_thread_fpu_state();
+   static int  get_fpu_control_word();
+   static void set_fpu_control_word(int fpu_control);
++#ifdef __orivon__
++  // How many threads that create_thread() made have ended.
++  static int ended_threads()                                        { return AtomicAccess::load(&_ended_threads); }
++  static void thread_has_ended()                                    { AtomicAccess::inc(&_ended_threads); }
++#endif
+   static pthread_t main_thread(void)                                { return _main_thread; }
+   // returns kernel thread id (similar to LWP id on Solaris), which can be
+   // used to access /proc
+diff --git a/src/hotspot/share/prims/jvm.cpp b/src/hotspot/share/prims/jvm.cpp
+index cc6e04a..4b85533 100644
+--- a/src/hotspot/share/prims/jvm.cpp
++++ b/src/hotspot/share/prims/jvm.cpp
+@@ -2705,6 +2705,28 @@ static void thread_entry(JavaThread* thread, TRAPS) {
+ }
+ 
+ 
++#ifdef __orivon__
++// A page holds some hundred threads at once, where a computer holds thousands,
++// and every virtual thread is one. So a start that finds no room waits until
++// another thread has ended. It fails, as it would have at once, when none has
++// for this long: a program that needs all of them together is told, not held.
++static const jlong no_room_for = 10 * NANOSECS_PER_SEC;
++
++static bool wait_for_a_thread_to_end(JavaThread* current, int* ended, jlong* since) {
++  int now_ended = os::Linux::ended_threads();
++  jlong now = os::javaTimeNanos();
++  if (*since == 0 || now_ended != *ended) {
++    *ended = now_ended;
++    *since = now;
++  } else if (now - *since > no_room_for) {
++    return false;
++  }
++  ThreadBlockInVM blocked(current);
++  os::naked_short_sleep(2);
++  return true;
++}
++#endif
++
+ JVM_ENTRY(void, JVM_StartThread(JNIEnv* env, jobject jthread))
+ #if INCLUDE_CDS
+   if (CDSConfig::allow_only_single_java_thread()) {
+@@ -2733,6 +2755,11 @@ JVM_ENTRY(void, JVM_StartThread(JNIEnv* env, jobject jthread))
+   // Heap_lock while we construct the exception.
+   bool throw_illegal_thread_state = false;
+ 
++#ifdef __orivon__
++  int ended = 0;
++  jlong since = 0;
++ again:
++#endif
+   // We must release the Threads_lock before we can post a jvmti event
+   // in Thread::start.
+   {
+@@ -2780,6 +2807,15 @@ JVM_ENTRY(void, JVM_StartThread(JNIEnv* env, jobject jthread))
+ 
+   assert(native_thread != nullptr, "Starting null thread?");
+ 
++#ifdef __orivon__
++  // Without the Threads_lock, which a thread that ends takes.
++  if (native_thread->osthread() == nullptr && wait_for_a_thread_to_end(thread, &ended, &since)) {
++    native_thread->smr_delete();
++    native_thread = nullptr;
++    goto again;
++  }
++#endif
++
+   if (native_thread->osthread() == nullptr) {
+     ResourceMark rm(thread);
+     log_warning(os, thread)("Failed to start the native thread for java.lang.Thread \"%s\"",

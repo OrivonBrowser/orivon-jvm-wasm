@@ -1,0 +1,54 @@
+diff --git a/make/StaticLibs.gmk b/make/StaticLibs.gmk
+index 5aa031c44..e307e2c43 100644
+--- a/make/StaticLibs.gmk
++++ b/make/StaticLibs.gmk
+@@ -53,7 +53,9 @@ STATIC_LIB_MODULES := $(sort $(patsubst $(SUPPORT_OUTPUTDIR)/modules_static-libs
+ 
+ # Filter out known broken libraries. This is a temporary measure until
+ # proper support for these libraries can be provided.
+-ifeq ($(call isTargetOs, linux), true)
++ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  # libsplashscreen has no such conflict here: its platform layer draws nothing.
++else ifeq ($(call isTargetOs, linux), true)
+   # libsplashscreen has a name conflict with libawt in the function
+   # BitmapToYXBandedRectangles, so we exclude it for now.
+   BROKEN_STATIC_LIBS += splashscreen
+diff --git a/make/modules/java.desktop/lib/ClientLibraries.gmk b/make/modules/java.desktop/lib/ClientLibraries.gmk
+index 3a4ffeb72..73071890a 100644
+--- a/make/modules/java.desktop/lib/ClientLibraries.gmk
++++ b/make/modules/java.desktop/lib/ClientLibraries.gmk
+@@ -276,7 +276,7 @@ ifneq ($(filter false, $(ENABLE_HEADLESS_ONLY))$(filter linux.orivon, $(OPENJDK_
+       JDK_LIBS_macosx := libosxapp, \
+       LIBS := $(GIFLIB_LIBS) $(LIBJPEG_LIBS) $(LIBZ_LIBS) $(PNG_LIBS) $(ICONV_LIBS), \
+       LIBS_unix := $(LIBM) $(LIBPTHREAD), \
+-      LIBS_linux := $(X_LIBS) -lX11 -lXext, \
++      LIBS_linux := $(if $(filter linux.orivon, $(OPENJDK_TARGET_OS_ENV)), , $(X_LIBS) -lX11 -lXext), \
+       LIBS_macosx := \
+           -framework ApplicationServices \
+           -framework Cocoa \
+diff --git a/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c b/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
+index c3ecec338..b88b9bf50 100644
+--- a/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
++++ b/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
+@@ -32,6 +32,7 @@
+ #include <dlfcn.h>
+ #include "jni.h"
+ #include <jni_util.h>
++#include "jvm.h"
+ #include "jvm_md.h"
+ #include "awt_Mlib.h"
+ #include "java_awt_image_BufferedImage.h"
+@@ -99,7 +100,12 @@ mlib_status awt_getImagingLib(JNIEnv *env, mlibFnS_t *sMlibFns,
+     mlib_status ret = MLIB_SUCCESS;
+     struct utsname name;
+ 
+-    handle = dlopen(JNI_LIB_NAME("mlib_image"), RTLD_LAZY);
++    if (JVM_IsStaticallyLinked()) {
++        // The library is part of the program.
++        handle = dlopen(NULL, RTLD_LAZY);
++    } else {
++        handle = dlopen(JNI_LIB_NAME("mlib_image"), RTLD_LAZY);
++    }
+ 
+     if (handle == NULL) {
+         if (s_timeIt || s_verbose) {

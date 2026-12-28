@@ -1,0 +1,477 @@
+diff --git a/src/hotspot/cpu/zero/globals_zero.hpp b/src/hotspot/cpu/zero/globals_zero.hpp
+index 6dc7d8127..f7203b6d6 100644
+--- a/src/hotspot/cpu/zero/globals_zero.hpp
++++ b/src/hotspot/cpu/zero/globals_zero.hpp
+@@ -86,6 +86,27 @@ define_pd_global(bool, CompactStrings, true);
+   product(bool, UseFastAccessorMethods, true,                               \
+           "Use fast method entry code for accessor methods")                \
+                                                                             \
++  product(bool, UseWasmJIT, true,                                           \
++          "Compile hot methods and loops to WebAssembly")                   \
++                                                                            \
++  product(bool, PrintWasmJIT, false,                                        \
++          "Print what UseWasmJIT compiles")                                 \
++                                                                            \
++  product(int, WasmJITCallThreshold, 200,                                   \
++          "Calls after which UseWasmJIT compiles a method")                 \
++                                                                            \
++  product(int, WasmJITLoopThreshold, 1000,                                  \
++          "Backward branches after which UseWasmJIT compiles a loop")       \
++                                                                            \
++  product(int, WasmJITRecompileExits, 50,                                   \
++          "Compile again after code met so many unresolved references")     \
++                                                                            \
++  product(size_t, WasmEngineStackSize, 60 * M,                              \
++          "Bytes of the engine's own stack that a thread may take")         \
++                                                                            \
++  product(bool, WasmJITInline, true,                                        \
++          "Compile small methods into their callers")                       \
++                                                                            \
+   product(bool, DecodeErrorContext, false, DIAGNOSTIC,                      \
+           "Try to decode the architecture-specific context for better "     \
+           "diagnostics")
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index 67692a2bb..c686dc378 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -32,10 +32,59 @@
+ 
+ // Inlined causes circular inclusion with thread.hpp
+ ZeroStack::ZeroStack()
+-    : _base(nullptr), _top(nullptr), _sp(nullptr) {
++    : _base(nullptr), _top(nullptr), _sp(nullptr), _limit(nullptr), _found() {
+     _shadow_pages_size = StackOverflow::stack_shadow_zone_size();
+   }
+ 
++// The engine's stack cannot be measured from inside: no address of it is seen,
++// and running out of it ends the program. So this counts what each kind of
++// frame takes there at most, from what the two stacks in memory hold.
++bool ZeroStack::native_stack_has(int bytes) {
++  const size_t reserve = 96 * K;
++  Thread *thread = Thread::current();
++  ZeroStack *stack = thread->is_Java_thread() ? JavaThread::cast(thread)->zero_stack() : nullptr;
++  size_t java = stack != nullptr ? pointer_delta(stack->_top, stack->_sp, 1) : 0;
++  size_t c = pointer_delta(thread->stack_base(), &reserve, 1);
++  return java * native_ratio + c + reserve + bytes <= WasmEngineStackSize;
++}
++
++bool ZeroStack::extend(int required_words) {
++  if (available_words() < required_words) return false;
++  // The same place as before, by what can be seen quickly: the position on this
++  // stack and on that of the C++ functions, and the methods on top. The frames
++  // of other methods may take more of the browser's stack.
++  uintptr_t key = (uintptr_t) _sp * 31 + (uintptr_t) &required_words;
++  ZeroFrame *frame = JavaThread::current()->top_zero_frame();
++  for (int i = 0; i < 4 && frame != nullptr; i++, frame = frame->next()) {
++    key = key * 31 + (frame->is_interpreter_frame()
++      ? (uintptr_t) frame->as_interpreter_frame()->interpreter_state()->method() : 1);
++  }
++  Found &found = _found[(key ^ (key >> 7) ^ (key >> 16)) % found_count];
++  if (found.uses > 0 && found.key == key && _sp - found.limit >= required_words) {
++    found.uses--;
++    _limit = found.limit;
++    return true;
++  }
++  static const int steps[] = { 128 * K, 32 * K, 8 * K, 0 };
++  for (int step : steps) {
++    int words = step / native_ratio / wordSize;
++    if (words < required_words) {
++      if (step != 0) continue;
++      // The last try, with just the one frame.
++      words = required_words;
++      step = MIN2(required_words, (int) (1 * M)) * wordSize * native_ratio;
++    }
++    if (native_stack_has(step)) {
++      _limit = MAX2(_base, _sp - words);
++      found.key = key;
++      found.limit = _limit;
++      found.uses = 1000;
++      return true;
++    }
++  }
++  return false;
++}
++
+ int ZeroStack::suggest_size(Thread *thread) const {
+   assert(needs_setup(), "already set up");
+   int abi_available = abi_stack_available(thread);
+diff --git a/src/hotspot/cpu/zero/stack_zero.hpp b/src/hotspot/cpu/zero/stack_zero.hpp
+index 3d87ef1a6..7fac33345 100644
+--- a/src/hotspot/cpu/zero/stack_zero.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.hpp
+@@ -34,6 +34,17 @@ class ZeroStack {
+   intptr_t *_base; // the last available word
+   intptr_t *_top;  // the word past the end of the stack
+   intptr_t *_sp;   // the top word on the stack
++  intptr_t *_limit; // how far the stack may go for now, see extend
++
++  // What extend found, to not ask again for each call of a loop, or each time
++  // that a recursion gets there.
++  struct Found {
++    uintptr_t key;
++    intptr_t *limit;
++    int       uses;
++  };
++  enum { found_count = 64 };
++  Found _found[found_count];
+ 
+  private:
+   int _shadow_pages_size; // how much ABI stack must we keep free?
+@@ -54,6 +65,8 @@ class ZeroStack {
+     _base = (intptr_t *) mem;
+     _top  = _base + (size >> LogBytesPerWord);
+     _sp   = _top;
++    _limit = _top;
++    for (int i = 0; i < found_count; i++) _found[i].uses = 0;
+   }
+   void teardown() {
+     assert(!needs_setup(), "not set up");
+@@ -62,6 +75,7 @@ class ZeroStack {
+     _base = nullptr;
+     _top  = nullptr;
+     _sp   = nullptr;
++    _limit = nullptr;
+   }
+ 
+   intptr_t *sp() const {
+@@ -79,6 +93,29 @@ class ZeroStack {
+     return _sp - _base;
+   }
+ 
++  // A browser keeps the frames of WebAssembly functions on a stack of its own.
++  // Its size differs, there is no way to ask for it, and an overflow ends the
++  // thread. Each Java frame takes some of both stacks, so this one gets a
++  // limit according to what the other still has. When a call would exceed the
++  // limit, extend finds out how much there is, and moves the limit. That holds
++  // for the call only (ZeroStackLimitMark), since another may take more of
++  // the browser's stack for the same place on this one.
++  intptr_t *limit() const {
++    return _limit;
++  }
++  void set_limit(intptr_t *limit) {
++    _limit = limit;
++  }
++  bool extend(int required_words);
++
++  // No frame takes more than this many times its size here on the browser's
++  // stack, or not much more. Large compiled methods see to that.
++  enum { native_ratio = 8 };
++
++  // Whether the browser's stack has this much left, besides what the VM needs
++  // for its own functions.
++  static bool native_stack_has(int bytes);
++
+   void push(intptr_t value) {
+     assert(_sp > _base, "stack overflow");
+     *(--_sp) = value;
+@@ -113,12 +150,24 @@ class ZeroStack {
+   static ByteSize top_offset() {
+     return byte_offset_of(ZeroStack, _top);
+   }
++  static ByteSize limit_offset() {
++    return byte_offset_of(ZeroStack, _limit);
++  }
+   static ByteSize sp_offset() {
+     return byte_offset_of(ZeroStack, _sp);
+   }
+ };
+ 
+ 
++// Around a call: what it found about the browser's stack is its own.
++class ZeroStackLimitMark {
++  ZeroStack *_stack;
++  intptr_t  *_limit;
++ public:
++  ZeroStackLimitMark(ZeroStack *stack) : _stack(stack), _limit(stack->limit()) {}
++  ~ZeroStackLimitMark() { _stack->set_limit(_limit); }
++};
++
+ class EntryFrame;
+ class InterpreterFrame;
+ class FakeStubFrame;
+diff --git a/src/hotspot/cpu/zero/stack_zero.inline.hpp b/src/hotspot/cpu/zero/stack_zero.inline.hpp
+index 09e30435a..e35ad330b 100644
+--- a/src/hotspot/cpu/zero/stack_zero.inline.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.inline.hpp
+@@ -31,7 +31,7 @@
+ 
+ inline void ZeroStack::overflow_check(int required_words, TRAPS) {
+   // Check the Zero stack
+-  if (available_words() < required_words) {
++  if (_sp - _limit < required_words && !extend(required_words)) {
+     handle_overflow(THREAD);
+     return;
+   }
+diff --git a/src/hotspot/cpu/zero/stubGenerator_zero.cpp b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+index 569a2fa8c..6ffa76b9f 100644
+--- a/src/hotspot/cpu/zero/stubGenerator_zero.cpp
++++ b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+@@ -72,6 +72,8 @@ class StubGenerator: public StubCodeGenerator {
+       stack_needs_teardown = true;
+     }
+ 
++    ZeroStackLimitMark mark(stack);
++
+     // Allocate and initialize our frame
+     EntryFrame *frame =
+       EntryFrame::build(parameters, parameter_words, call_wrapper, THREAD);
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index 64a64e90c..e107acd9a 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -49,6 +49,9 @@
+ 
+ #include "entry_zero.hpp"
+ #include "stack_zero.inline.hpp"
++#include "wasmJit.hpp"
++
++#include <type_traits>
+ 
+ void ZeroInterpreter::initialize_stub() {
+   if (_code != nullptr) return;
+@@ -62,6 +65,7 @@ void ZeroInterpreter::initialize_stub() {
+ 
+ void ZeroInterpreter::initialize_code() {
+   AbstractInterpreter::initialize();
++  WasmJit::initialize();
+ 
+   // generate interpreter
+   { ResourceMark rm;
+@@ -107,6 +111,8 @@ int ZeroInterpreter::normal_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   InterpreterFrame *frame = InterpreterFrame::build(method, CHECK_0);
+   thread->push_zero_frame(frame);
+ 
++  if (UseWasmJIT && WasmJit::enter(method, frame, thread)) return 0;
++
+   // Execute those bytecodes!
+   main_loop(0, THREAD);
+ 
+@@ -224,7 +230,10 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+       stack->set_sp(istate->stack() + 1);
+ 
+       // Make the call
+-      Interpreter::invoke_method(callee, istate->callee_entry_point(), THREAD);
++      {
++        ZeroStackLimitMark mark(stack);
++        Interpreter::invoke_method(callee, istate->callee_entry_point(), THREAD);
++      }
+       fixup_after_potential_safepoint();
+ 
+       // Convert the result
+@@ -313,6 +322,45 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+   }
+ }
+ 
++// Calls a native function without libffi, which goes through JavaScript in
++// this port and is slow. WebAssembly checks the function's type, so there is
++// a call here for each combination of words and jlongs; libffi has the rest.
++template <typename R, typename... A>
++static bool call_directly(InterpreterRuntime::SignatureHandler* handler, address function,
++                          R* result, void** arguments, A... values) {
++  const int count = sizeof...(A);
++  if (count == handler->argument_count()) {
++    if constexpr (std::is_void<R>::value) {
++      ((void (*)(A...)) function)(values...);
++    } else {
++      *result = ((R (*)(A...)) function)(values...);
++    }
++    return true;
++  }
++  constexpr bool only_words = (std::is_same<A, int>::value && ...);
++  if constexpr (count < 7 || (only_words && count < 10)) {
++    ffi_type* type = handler->argument_type(count);
++    if (type->size == 4 && type != &ffi_type_float) {
++      return call_directly<R, A..., int>(handler, function, result, arguments, values..., *(int*) arguments[count]);
++    }
++    if constexpr (count > 0 && count < 7) {
++      if (type == &ffi_type_sint64) {
++        return call_directly<R, A..., jlong>(handler, function, result, arguments, values..., *(jlong*) arguments[count]);
++      }
++    }
++  }
++  return false;
++}
++
++static bool call_directly(InterpreterRuntime::SignatureHandler* handler, address function,
++                          intptr_t* result, void** arguments) {
++  ffi_type* type = handler->result_type();
++  if (type == &ffi_type_void) return call_directly<void>(handler, function, nullptr, arguments);
++  if (type == &ffi_type_sint64) return call_directly<jlong>(handler, function, (jlong*) result, arguments);
++  if (type == &ffi_type_float || type == &ffi_type_double) return false;
++  return call_directly<int>(handler, function, (int*) result, arguments);
++}
++
+ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   // Make sure method is native and not abstract
+   assert(method->is_native() && !method->is_abstract(), "should be");
+@@ -430,7 +478,9 @@ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+ 
+   // Make the call
+   alignas(BytesPerLong) intptr_t result[4 - LogBytesPerWord];
+-  ffi_call(handler->cif(), (void (*)()) function, result, arguments);
++  if (!call_directly(handler, function, result, arguments)) {
++    ffi_call(handler->cif(), (void (*)()) function, result, arguments);
++  }
+ 
+   // Change the thread state back to _thread_in_Java and ensure it
+   // is seen by the GC thread.
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index fdd3b3fdd..29e845dbf 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -63,6 +63,7 @@
+ #include "utilities/exceptions.hpp"
+ #include "utilities/globalDefinitions.hpp"
+ #include "utilities/macros.hpp"
++#include "wasmJit.hpp"
+ 
+ /*
+  * USELABELS - If using GCC, then use labels for the opcode dispatching
+@@ -307,6 +308,15 @@ JRT_END
+ #define DO_BACKEDGE_CHECKS(skip, branch_pc)                 \
+     if ((skip) <= 0) {                                      \
+       RETURN_SAFEPOINT;                                     \
++      if (!JVMTI_ENABLED && UseWasmJIT &&                   \
++          ++*METHOD->wasm_loops_addr() >= WasmJITLoopThreshold) { \
++        DECACHE_STATE();                                    \
++        int result = WasmJit::enter_loop(istate);           \
++        if (result >= 0) {                                  \
++          CACHE_STATE();                                    \
++          if (result == WasmJit::exception) goto handle_exception; \
++        }                                                   \
++      }                                                     \
+     }
+ 
+ /*
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
+index 65d4ebebf..0bcf9fca2 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
+@@ -79,6 +79,7 @@ friend class AbstractInterpreterGenerator;
+ friend class ZeroInterpreterGenerator;
+ friend class InterpreterMacroAssembler;
+ friend class frame;
++friend class WasmCompiler;
+ 
+ public:
+     enum messages {
+diff --git a/src/hotspot/share/oops/method.cpp b/src/hotspot/share/oops/method.cpp
+index d0d31ae11..8dda74cb1 100644
+--- a/src/hotspot/share/oops/method.cpp
++++ b/src/hotspot/share/oops/method.cpp
+@@ -83,6 +83,9 @@
+ #include "utilities/quickSort.hpp"
+ #include "utilities/vmError.hpp"
+ #include "utilities/xmlstream.hpp"
++#ifdef __wasm__
++#include "wasmJit.hpp"
++#endif
+ 
+ // Implementation of Method
+ 
+@@ -112,6 +115,12 @@ Method::Method(ConstMethod* xconst, AccessFlags access_flags, Symbol* name) {
+   clear_method_data();
+   clear_method_counters();
+   set_vtable_index(Method::garbage_vtable_index);
++#ifdef __wasm__
++  _wasm_entries = nullptr;
++  _wasm_call = WasmJit::default_call();
++  _wasm_calls = 0;
++  _wasm_loops = 0;
++#endif
+ 
+   // Fix and bury in Method*
+   set_interpreter_entry(nullptr); // sets i2i entry and from_int
+@@ -131,6 +140,9 @@ Method::Method(ConstMethod* xconst, AccessFlags access_flags, Symbol* name) {
+ // Release Method*.  The nmethod will be gone when we get here because
+ // we've walked the code cache.
+ void Method::deallocate_contents(ClassLoaderData* loader_data) {
++#ifdef __wasm__
++  WasmJit::release(this);
++#endif
+   MetadataFactory::free_metadata(loader_data, constMethod());
+   set_constMethod(nullptr);
+   MetadataFactory::free_metadata(loader_data, method_data());
+@@ -143,6 +155,9 @@ void Method::deallocate_contents(ClassLoaderData* loader_data) {
+ }
+ 
+ void Method::release_C_heap_structures() {
++#ifdef __wasm__
++  WasmJit::release(this);
++#endif
+   if (method_data()) {
+     method_data()->release_C_heap_structures();
+ 
+diff --git a/src/hotspot/share/oops/method.hpp b/src/hotspot/share/oops/method.hpp
+index 9001193f3..e9cec4f72 100644
+--- a/src/hotspot/share/oops/method.hpp
++++ b/src/hotspot/share/oops/method.hpp
+@@ -101,6 +101,24 @@ class Method : public Metadata {
+   nmethod* volatile _code;                   // Points to the corresponding piece of native code
+   volatile address  _from_interpreted_entry; // Cache of _code ? _adapter->i2c_entry() : _i2i_entry
+ 
++#ifdef __wasm__
++  // What UseWasmJIT compiled, and what it counted until then.
++  struct WasmEntry* volatile _wasm_entries;
++  void* volatile _wasm_call;  // how compiled code calls it
++  int _wasm_calls;
++  int _wasm_loops;
++
++ public:
++  struct WasmEntry* wasm_entries() const                 { return _wasm_entries; }
++  void set_wasm_entries(struct WasmEntry* entries)       { _wasm_entries = entries; }
++  struct WasmEntry* volatile* wasm_entries_addr()        { return &_wasm_entries; }
++  void* wasm_call() const                                { return _wasm_call; }
++  void set_wasm_call(void* call)                         { _wasm_call = call; }
++  int* wasm_calls_addr()                                 { return &_wasm_calls; }
++  int* wasm_loops_addr()                                 { return &_wasm_loops; }
++ private:
++#endif
++
+   // Constructor
+   Method(ConstMethod* xconst, AccessFlags access_flags, Symbol* name);
+  public:
+diff --git a/src/hotspot/share/oops/resolvedMethodEntry.hpp b/src/hotspot/share/oops/resolvedMethodEntry.hpp
+index 802cf252a..87ae194cf 100644
+--- a/src/hotspot/share/oops/resolvedMethodEntry.hpp
++++ b/src/hotspot/share/oops/resolvedMethodEntry.hpp
+@@ -81,6 +81,12 @@ class ResolvedMethodEntry {
+   u1 _tos_state;                     // TOS state
+   u1 _flags;                         // Flags: [00|has_resolved_ref_index|has_local_signature|has_appendix|forced_virtual|final|virtual_final]
+   u1 _bytecode1, _bytecode2;         // Resolved invoke codes
++#ifdef __wasm__
++  // For UseWasmJIT: the receiver's class when the interpreter was last here,
++  // and WasmJit::unloads() then.
++  Klass* _seen_class = nullptr;
++  int _seen_unloads = 0;
++#endif
+ #ifdef ASSERT
+   bool _has_interface_klass;
+   bool _has_table_index;
+@@ -125,6 +131,14 @@ class ResolvedMethodEntry {
+       has_resolved_ref_shift    = 5
+   };
+ 
++#ifdef __wasm__
++  void see_class(Klass* klass, int unloads) {
++    _seen_class = klass;
++    _seen_unloads = unloads;
++  }
++  Klass* seen_class(int unloads) const { return _seen_unloads == unloads ? _seen_class : nullptr; }
++#endif
++
+   // Flags
+   bool is_vfinal()                     const { return (_flags & (1 << is_vfinal_shift))           != 0; }
+   bool is_final()                      const { return (_flags & (1 << is_final_shift))            != 0; }
+diff --git a/src/hotspot/share/prims/jvmtiExport.hpp b/src/hotspot/share/prims/jvmtiExport.hpp
+index 086667ae7..6fe464ce0 100644
+--- a/src/hotspot/share/prims/jvmtiExport.hpp
++++ b/src/hotspot/share/prims/jvmtiExport.hpp
+@@ -69,6 +69,7 @@ class ThreadsList;
+ class JvmtiExport : public AllStatic {
+   friend class VMStructs;
+   friend class CompileReplay;
++  friend class WasmCompiler;
+ 
+  private:
+ 

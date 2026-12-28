@@ -1,0 +1,717 @@
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index 5d6a2ed..a0185e3 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -23,13 +23,17 @@
+  *
+  */
+ 
++#include "interpreter/interpreter.hpp"
+ #include "interpreter/interpreterRuntime.hpp"
+ #include "interpreter/zero/bytecodeInterpreter.hpp"
++#include "oops/method.inline.hpp"
+ #include "runtime/frame.inline.hpp"
+ #include "runtime/javaThread.inline.hpp"
+ #include "stack_zero.inline.hpp"
+ #include "utilities/align.hpp"
+ 
++#include <ucontext.h>
++
+ // Inlined causes circular inclusion with thread.hpp
+ ZeroStack::ZeroStack()
+     : _base(nullptr), _top(nullptr), _sp(nullptr), _limit(nullptr), _found() {
+@@ -48,8 +52,9 @@ bool ZeroStack::native_stack_has(int bytes) {
+   if (thread->is_Java_thread()) {
+     ZeroStack *stack = JavaThread::cast(thread)->zero_stack();
+     if (!stack->needs_setup()) {
+-      java = pointer_delta(stack->_top, stack->_sp, 1);
+-      c -= MIN2(c, stack->total_words() * (size_t) wordSize);
++      java = pointer_delta(stack->_segment_top, stack->_sp, 1);
++      c = stack->_segment != nullptr ? pointer_delta(stack->_segment_base, &reserve, 1)
++                                     : c - MIN2(c, stack->total_words() * (size_t) wordSize);
+     }
+   }
+   return java * native_ratio + c + reserve + bytes <= WasmEngineStackSize;
+@@ -60,7 +65,7 @@ bool ZeroStack::extend(int required_words) {
+   // The same place as before, by what can be seen quickly: the position on this
+   // stack and on that of the C++ functions, and the methods on top. The frames
+   // of other methods may take more of the engine's stack.
+-  uintptr_t key = (uintptr_t) _sp * 31 + (uintptr_t) &required_words;
++  uintptr_t key = ((uintptr_t) _segment_base * 31 + (uintptr_t) _sp) * 31 + (uintptr_t) &required_words;
+   ZeroFrame *frame = JavaThread::current()->top_zero_frame();
+   for (int i = 0; i < 4 && frame != nullptr; i++, frame = frame->next()) {
+     key = key * 31 + (frame->is_interpreter_frame()
+@@ -92,11 +97,167 @@ bool ZeroStack::extend(int required_words) {
+   return false;
+ }
+ 
++// ---- more of the engine's stacks -------------------------------------------
++
++// The engine's stack for a thread holds some thousand Java calls, where other
++// machines hold ten thousand and programs count on it. So when it is used up and
++// this stack is not, the next call runs as a context of its own (ucontext.h), for
++// which the engine makes another stack. The C++ functions go on in the thread's
++// own memory, below what the caller has of it: for all who compare addresses it is
++// still one stack.
++struct ZeroStack::Segment {
++  ucontext_t own, caller;
++  address base;              // the first byte above its part of the thread's memory
++  Segment *next;             // the one that was begun from this one, in use or not
++  Segment *older;            // not in use any more, but not ended either
++  void (*function)(void*);   // null: end
++  void *argument;
++
++  // Ends all of a segment and what hangs on it that lie below this place, where
++  // nothing else is. Gives the others: one runs once more to end, and its first
++  // functions would write over those that are there now.
++  static Segment *end_below(address place, Segment *segment) {
++    Segment *left = nullptr, *more = segment;
++    while (more != nullptr) {
++      segment = more;
++      more = segment->older;
++      if (segment->next != nullptr) {
++        // They come first.
++        Segment *last = segment->next;
++        while (last->older != nullptr) last = last->older;
++        last->older = more;
++        more = segment->next;
++        segment->next = nullptr;
++      }
++      if (segment->base < place) {
++        segment->function = nullptr;
++        swapcontext(&segment->caller, &segment->own);
++        os::free(segment);
++      } else {
++        segment->older = left;
++        left = segment;
++      }
++    }
++    return left;
++  }
++};
++
++// Each of them runs what it is given, and waits to be given more.
++void ZeroStack::segment_main(unsigned segment) {
++  Segment *self = (Segment *) (uintptr_t) segment;
++  while (self->function != nullptr) {
++    self->function(self->argument);
++    swapcontext(&self->own, &self->caller);
++  }
++}
++
++void ZeroStack::release_segments() {
++  Segment *segment = _first_segment;
++  _first_segment = nullptr;
++  Segment *left = Segment::end_below((address) -1, segment);
++  guarantee(left == nullptr, "a call that has not returned");
++}
++
++bool ZeroStack::run_elsewhere(void (*function)(void*), void* argument) {
++  // Loops call from here again and again, from almost the same place.
++  static const size_t margin = 4 * K, most_unused = 64 * K;
++  static const int most_segments = 2000;
++  Segment **link = _segment == nullptr ? &_first_segment : &_segment->next;
++  Segment *segment = *link;
++  address here = (address) &link, end = JavaThread::current()->stack_end();
++  Segment *older = nullptr;
++  if (segment != nullptr && (here < segment->base + 1 * K || here > segment->base + most_unused)) {
++    *link = nullptr;
++    older = Segment::end_below(here - 1 * K, segment);
++    segment = nullptr;
++  }
++  if (segment == nullptr) {
++    address base = align_down(here - margin, 16);
++    if (_segment_count < most_segments && base >= end + 64 * K) segment = (Segment *) os::malloc(sizeof(Segment), mtThreadStack);
++    if (segment == nullptr) {
++      *link = older;  // to be ended another time
++      return false;
++    }
++    memset(segment, 0, sizeof(Segment));
++    segment->base = base;
++    segment->older = older;
++    getcontext(&segment->own);
++    // Only the top of its part is told: the host takes two contexts with one
++    // stack for fibers that follow each other, and lets go of the older.
++    segment->own.uc_stack.ss_sp = base - margin;
++    segment->own.uc_stack.ss_size = margin;
++    segment->own.uc_link = &segment->caller;
++    makecontext(&segment->own, (void (*)()) segment_main, 1, (unsigned) (uintptr_t) segment);
++    *link = segment;
++  }
++  Segment *outer = _segment;
++  intptr_t *outer_top = _segment_top, *outer_limit = _limit;
++  address outer_base = _segment_base;
++  _segment = segment;
++  _segment_top = _limit = _sp;
++  _segment_base = segment->base;
++  _segment_count++;
++  segment->function = function;
++  segment->argument = argument;
++  bool done = swapcontext(&segment->caller, &segment->own) == 0;
++  _segment_count--;
++  _segment = outer;
++  _segment_top = outer_top;
++  _segment_base = outer_base;
++  _limit = outer_limit;
++  if (!done) {
++    // The host cannot switch here: a call from JavaScript is on the engine's stack.
++    *link = segment->older;
++    os::free(segment);
++  }
++  return done;
++}
++
++namespace {
++struct Invocation {
++  Method *method;
++  address entry_point;
++  JavaThread *thread;
++  static void run(void *invocation) {
++    Invocation *self = (Invocation *) invocation;
++    Interpreter::invoke_method(self->method, self->entry_point, self->thread);
++  }
++};
++}
++
++void ZeroStack::invoke_elsewhere(Method* method, address entry_point, int words, TRAPS) {
++  if (!extend(words) && available_words() >= words) {
++    Invocation invocation = { method, entry_point, THREAD };
++    if (run_elsewhere(Invocation::run, &invocation)) return;
++  }
++  // It has the room, or finds that it has not and throws.
++  Interpreter::invoke_method(method, entry_point, THREAD);
++}
++
++void ZeroStack::invoke(Method* method, address entry_point, TRAPS) {
++#ifdef __wasm__
++  // At least what InterpreterFrame::build and native_entry take.
++  const int words = 64 + method->size_of_parameters() * 6 +
++                    (method->is_native() ? 0 : method->max_locals() + method->max_stack());
++  if (_sp - _limit < words) {
++    invoke_elsewhere(method, entry_point, words, THREAD);
++    return;
++  }
++#endif
++  Interpreter::invoke_method(method, entry_point, THREAD);
++}
++
+ int ZeroStack::suggest_size(Thread *thread) const {
+   assert(needs_setup(), "already set up");
+   int abi_available = abi_stack_available(thread);
+   assert(abi_available >= 0, "available abi stack must be >= 0");
++#ifdef __wasm__
++  // Most of what a Java call takes in memory is its frame here: the C++ functions
++  // around it keep little there, and compiled code nothing.
++  return align_down(abi_available / 4 * 3, wordSize);
++#else
+   return align_down(abi_available / 2, wordSize);
++#endif
+ }
+ 
+ void ZeroStack::handle_overflow(TRAPS) {
+diff --git a/src/hotspot/cpu/zero/stack_zero.hpp b/src/hotspot/cpu/zero/stack_zero.hpp
+index 30edfbc..cf8528b 100644
+--- a/src/hotspot/cpu/zero/stack_zero.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.hpp
+@@ -46,6 +46,18 @@ class ZeroStack {
+   enum { found_count = 64 };
+   Found _found[found_count];
+ 
++#ifdef __wasm__
++  // The engine's stacks that this thread has gone on to, see run_elsewhere.
++  struct Segment;
++  Segment  *_segment;       // the one in use, null for the thread's first
++  Segment  *_first_segment;
++  intptr_t *_segment_top;   // where this stack was when the engine's in use began
++  address   _segment_base;  // and that of the C++ functions
++  int       _segment_count;
++  static void segment_main(unsigned segment);
++  void release_segments();
++#endif
++
+  private:
+   int _shadow_pages_size; // how much ABI stack must we keep free?
+ 
+@@ -66,10 +78,19 @@ class ZeroStack {
+     _top  = _base + (size >> LogBytesPerWord);
+     _sp   = _top;
+     _limit = _top;
++#ifdef __wasm__
++    _segment = _first_segment = nullptr;
++    _segment_top = _top;
++    _segment_base = nullptr;
++    _segment_count = 0;
++#endif
+     for (int i = 0; i < found_count; i++) _found[i].uses = 0;
+   }
+   void teardown() {
+     assert(!needs_setup(), "not set up");
++#ifdef __wasm__
++    release_segments();
++#endif
+     assert(_sp == _top, "stuff on stack at teardown");
+ 
+     _base = nullptr;
+@@ -107,10 +128,24 @@ class ZeroStack {
+   }
+   bool extend(int required_words);
+ 
++  // Calls a method. Where its frame has room on this stack and not on the
++  // engine's, it runs on another one of the engine's.
++  void invoke(Method* method, address entry_point, TRAPS);
++
++  // Runs the function on another of the engine's stacks. False if there is none
++  // to be had, and then it has not run.
++  bool run_elsewhere(void (*function)(void*), void* argument);
++
++ private:
++  void invoke_elsewhere(Method* method, address entry_point, int words, TRAPS);
++
++ public:
++
+   // No frame takes more than this many times its size here on the engine's
+-  // stack, or not much more. Large compiled methods see to that. In V8 the
+-  // interpreter's take 3.5 times (a method without variables) to 4.2 times.
+-  enum { native_ratio = 5 };
++  // stack: compiled methods with many variables see to that. In V8 the
++  // interpreter's take 3.5 times (a method without variables) to 4.2 times, and
++  // a compiled one with few some 7 times until V8 has made better code of it.
++  enum { native_ratio = 12 };
+ 
+   // Whether the engine's stack has this much left, besides what the VM needs
+   // for its own functions.
+diff --git a/src/hotspot/cpu/zero/stubGenerator_zero.cpp b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+index 6ffa76b..1a5e54c 100644
+--- a/src/hotspot/cpu/zero/stubGenerator_zero.cpp
++++ b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+@@ -83,7 +83,7 @@ class StubGenerator: public StubCodeGenerator {
+       thread->push_zero_frame(frame);
+ 
+       // Make the call
+-      Interpreter::invoke_method(method, entry_point, THREAD);
++      stack->invoke(method, entry_point, THREAD);
+ 
+       // Store the result
+       if (!HAS_PENDING_EXCEPTION) {
+diff --git a/src/hotspot/cpu/zero/vm_version_zero.cpp b/src/hotspot/cpu/zero/vm_version_zero.cpp
+index e1c7567..2a51859 100644
+--- a/src/hotspot/cpu/zero/vm_version_zero.cpp
++++ b/src/hotspot/cpu/zero/vm_version_zero.cpp
+@@ -32,12 +32,31 @@
+ #include "runtime/vm_version.hpp"
+ 
+ 
++#ifdef __wasm__
++// Until it is known, the strong barriers.
++bool wasm_orders_weakly = true;
++
++// Which processor this is, WebAssembly does not tell. But the NaN that 0/0 gives
++// is what the processor makes: negative on x86, positive on the others.
++static bool orders_as_x86() {
++  volatile double zero = 0.0;
++  volatile double nan = zero / zero;
++  return *(volatile jlong*) &nan < 0;
++}
++#endif
++
+ void VM_Version::initialize() {
++#ifdef __wasm__
++  wasm_orders_weakly = !orders_as_x86();
++  // The engine sees to these.
++  if (FLAG_IS_DEFAULT(UseUnalignedAccesses)) FLAG_SET_DEFAULT(UseUnalignedAccesses, true);
++#else
+   // This machine does not allow unaligned memory accesses
+   if (! FLAG_IS_DEFAULT(UseUnalignedAccesses)) {
+     warning("Unaligned memory access is not available on this CPU");
+     FLAG_SET_DEFAULT(UseUnalignedAccesses, false);
+   }
++#endif
+   // Disable prefetching for Zero
+   if (! FLAG_IS_DEFAULT(AllocatePrefetchDistance)) {
+     warning("Prefetching is not available for a Zero VM");
+diff --git a/src/hotspot/cpu/zero/vm_version_zero.hpp b/src/hotspot/cpu/zero/vm_version_zero.hpp
+index 0b54761..53164d3 100644
+--- a/src/hotspot/cpu/zero/vm_version_zero.hpp
++++ b/src/hotspot/cpu/zero/vm_version_zero.hpp
+@@ -35,6 +35,11 @@ class VM_Version : public Abstract_VM_Version {
+ 
+   constexpr static bool supports_stack_watermark_barrier() { return true; }
+ 
++#ifdef __wasm__
++  // Nothing here locks but the runtime's own C++ code, which can.
++  constexpr static bool supports_recursive_fast_locking() { return true; }
++#endif
++
+   static void initialize_cpu_information(void);
+   static bool profile_all_receivers_at_type_check() { return false; }
+ };
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index e107acd..a71c216 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -107,12 +107,12 @@ InterpreterCodelet* ZeroInterpreter::codelet_containing(address pc) {
+ int ZeroInterpreter::normal_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   JavaThread *thread = THREAD;
+ 
++  if (UseWasmJIT && WasmJit::enter(method, thread)) return 0;
++
+   // Allocate and initialize our frame.
+   InterpreterFrame *frame = InterpreterFrame::build(method, CHECK_0);
+   thread->push_zero_frame(frame);
+ 
+-  if (UseWasmJIT && WasmJit::enter(method, frame, thread)) return 0;
+-
+   // Execute those bytecodes!
+   main_loop(0, THREAD);
+ 
+@@ -232,7 +232,7 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+       // Make the call
+       {
+         ZeroStackLimitMark mark(stack);
+-        Interpreter::invoke_method(callee, istate->callee_entry_point(), THREAD);
++        stack->invoke(callee, istate->callee_entry_point(), THREAD);
+       }
+       fixup_after_potential_safepoint();
+ 
+diff --git a/src/hotspot/os/posix/os_posix.cpp b/src/hotspot/os/posix/os_posix.cpp
+index 1eee76b..6b41357 100644
+--- a/src/hotspot/os/posix/os_posix.cpp
++++ b/src/hotspot/os/posix/os_posix.cpp
+@@ -1218,6 +1218,11 @@ size_t os::Posix::get_initial_stack_size(ThreadType thr_type, size_t req_stack_s
+       // no requested size and we have a more specific default value
+       stack_size = JavaThread::stack_size_at_create();
+     }
++#ifdef __orivon__
++    // A frame here is larger than one of a desktop's machine code: with half as
++    // much again, as many calls fit as people are used to for the size they give.
++    stack_size += stack_size / 2;
++#endif
+     stack_size = MAX2(stack_size,
+                       _java_thread_min_stack_allowed);
+     break;
+diff --git a/src/hotspot/os_cpu/linux_zero/atomicAccess_linux_zero.hpp b/src/hotspot/os_cpu/linux_zero/atomicAccess_linux_zero.hpp
+index ba5edeb..7de569a 100644
+--- a/src/hotspot/os_cpu/linux_zero/atomicAccess_linux_zero.hpp
++++ b/src/hotspot/os_cpu/linux_zero/atomicAccess_linux_zero.hpp
+@@ -30,12 +30,15 @@
+ 
+ // Implementation of class AtomicAccess
+ 
+-// Before an atomic operation. WebAssembly's are sequentially consistent, so
+-// that the barrier after them is enough, as on AArch64.
++// Before and after an atomic operation. WebAssembly's are sequentially
++// consistent, so that the barrier after them is enough, as on AArch64. On x86
++// they are full barriers themselves.
+ #ifdef __wasm__
+ #define LEADING_MEM_BARRIER
++#define TRAILING_MEM_BARRIER LIGHT_MEM_BARRIER
+ #else
+ #define LEADING_MEM_BARRIER FULL_MEM_BARRIER
++#define TRAILING_MEM_BARRIER FULL_MEM_BARRIER
+ #endif
+ 
+ template<size_t byte_size>
+@@ -57,7 +60,7 @@ inline D AtomicAccess::PlatformAdd<4>::add_then_fetch(D volatile* dest, I add_va
+   STATIC_ASSERT(4 == sizeof(D));
+ 
+   D res = __atomic_add_fetch(dest, add_value, __ATOMIC_RELEASE);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return res;
+ }
+ 
+@@ -69,7 +72,7 @@ inline D AtomicAccess::PlatformAdd<8>::add_then_fetch(D volatile* dest, I add_va
+   STATIC_ASSERT(8 == sizeof(D));
+ 
+   D res = __atomic_add_fetch(dest, add_value, __ATOMIC_RELEASE);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return res;
+ }
+ 
+@@ -84,7 +87,7 @@ inline T AtomicAccess::PlatformXchg<4>::operator()(T volatile* dest,
+   STATIC_ASSERT(4 == sizeof(T));
+   LEADING_MEM_BARRIER;
+   T result = __atomic_exchange_n(dest, exchange_value, __ATOMIC_RELAXED);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return result;
+ }
+ 
+@@ -96,7 +99,7 @@ inline T AtomicAccess::PlatformXchg<8>::operator()(T volatile* dest,
+   STATIC_ASSERT(8 == sizeof(T));
+   LEADING_MEM_BARRIER;
+   T result = __atomic_exchange_n(dest, exchange_value, __ATOMIC_RELAXED);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return result;
+ }
+ 
+@@ -113,10 +116,10 @@ inline T AtomicAccess::PlatformCmpxchg<4>::operator()(T volatile* dest,
+   STATIC_ASSERT(4 == sizeof(T));
+ 
+   T value = compare_value;
+-  FULL_MEM_BARRIER;
++  LEADING_MEM_BARRIER;
+   __atomic_compare_exchange(dest, &value, &exchange_value, /*weak*/false,
+                             __ATOMIC_RELAXED, __ATOMIC_RELAXED);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return value;
+ }
+ 
+@@ -132,7 +135,7 @@ inline T AtomicAccess::PlatformCmpxchg<8>::operator()(T volatile* dest,
+   T value = compare_value;
+   __atomic_compare_exchange(dest, &value, &exchange_value, /*weak*/false,
+                             __ATOMIC_RELAXED, __ATOMIC_RELAXED);
+-  FULL_MEM_BARRIER;
++  TRAILING_MEM_BARRIER;
+   return value;
+ }
+ 
+diff --git a/src/hotspot/os_cpu/linux_zero/orderAccess_linux_zero.hpp b/src/hotspot/os_cpu/linux_zero/orderAccess_linux_zero.hpp
+index 3c4c1de..287c78d 100644
+--- a/src/hotspot/os_cpu/linux_zero/orderAccess_linux_zero.hpp
++++ b/src/hotspot/os_cpu/linux_zero/orderAccess_linux_zero.hpp
+@@ -57,6 +57,16 @@ typedef void (__kernel_dmb_t) (void);
+ #define LIGHT_MEM_BARRIER __asm __volatile ("":::"memory")
+ #define FULL_MEM_BARRIER  __sync_synchronize()
+ 
++#elif defined(__wasm__) // -----------------------------------------------
++
++// WebAssembly has the full barrier only, which takes some 20 ns on x86, where
++// all others need none. So the machine is asked (vm_version_zero.cpp). The
++// branch with the barrier in it also keeps an engine from moving memory
++// accesses across this place.
++extern bool wasm_orders_weakly;
++#define LIGHT_MEM_BARRIER do { if (wasm_orders_weakly) __sync_synchronize(); else __asm__ volatile ("" ::: "memory"); } while (0)
++#define FULL_MEM_BARRIER  __sync_synchronize()
++
+ #else              // ----------------------------------------------------
+ 
+ // Default to strongest barriers for correctness.
+diff --git a/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp b/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
+index ee9c5e2..810bcdc 100644
+--- a/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
++++ b/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
+@@ -51,6 +51,11 @@
+ #include "utilities/events.hpp"
+ #include "utilities/vmError.hpp"
+ 
++#ifdef __orivon__
++#include <sys/resource.h>
++#include <wasm_simd128.h>
++#endif
++
+ address os::current_stack_pointer() {
+   // return the address of the current function
+   return (address)__builtin_frame_address(0);
+@@ -315,7 +320,22 @@ void os::current_stack_base_and_size(address* base, size_t* size) {
+ 
+     pthread_attr_t attr;
+ 
++#ifdef __orivon__
++    // The library tells no more than RLIMIT_STACK, which is what the engine's
++    // stack for this thread is thought to hold. Java calls go on to others when
++    // it is used up (ZeroStack::run_elsewhere), so what counts is the memory.
++    struct rlimit limit, none;
++    const bool limited = getrlimit(RLIMIT_STACK, &limit) == 0 && limit.rlim_cur != limit.rlim_max;
++    if (limited) {
++      none = limit;
++      none.rlim_cur = limit.rlim_max;
++      setrlimit(RLIMIT_STACK, &none);
++    }
++#endif
+     int rslt = pthread_getattr_np(pthread_self(), &attr);
++#ifdef __orivon__
++    if (limited) setrlimit(RLIMIT_STACK, &limit);
++#endif
+ 
+     // JVM needs to know exact stack location, abort if it fails
+     if (rslt != 0) {
+@@ -388,6 +408,59 @@ extern "C" {
+   }
+ 
+ 
++#ifdef __wasm__
++  // Copies elements that lie on multiples of their size, up to 8 bytes. No other
++  // thread sees a part of one: an engine takes at most 16 bytes at once, or 8, and
++  // a processor makes no element of those come in two halves. Between places that
++  // overlap too. Calling the engine for so little (memory.copy) takes longer.
++  void _Copy_conjoint_elements(const void* from, void* to, size_t size) {
++    const char* f = (const char*) from;
++    char* t = (char*) to;
++    if (size > 32) {
++      if ((size_t) (t - f) >= size) {
++        v128_t last = wasm_v128_load(f + size - 16);
++        char* end = t + size - 16;
++        for (; t < end; t += 16, f += 16) wasm_v128_store(t, wasm_v128_load(f));
++        wasm_v128_store(end, last);
++      } else {
++        v128_t first = wasm_v128_load(f);
++        const char* start = f;
++        for (f += size - 16; f > start; f -= 16, size -= 16) wasm_v128_store(t + size - 16, wasm_v128_load(f));
++        wasm_v128_store(t, first);
++      }
++    } else if (size >= 16) {
++      v128_t first = wasm_v128_load(f), last = wasm_v128_load(f + size - 16);
++      wasm_v128_store(t, first);
++      wasm_v128_store(t + size - 16, last);
++    } else if (size >= 8) {
++      typedef uint64_t __attribute__((aligned(1), may_alias)) word;
++      word first = *(const word*) f, last = *(const word*) (f + size - 8);
++      *(word*) t = first;
++      *(word*) (t + size - 8) = last;
++    } else if (size >= 4) {
++      typedef uint32_t __attribute__((aligned(1), may_alias)) word;
++      word first = *(const word*) f, last = *(const word*) (f + size - 4);
++      *(word*) t = first;
++      *(word*) (t + size - 4) = last;
++    } else if (size >= 2) {
++      typedef uint16_t __attribute__((aligned(1), may_alias)) word;
++      word first = *(const word*) f, last = *(const word*) (f + size - 2);
++      *(word*) t = first;
++      *(word*) (t + size - 2) = last;
++    } else if (size == 1) {
++      *t = *f;
++    }
++  }
++  void _Copy_conjoint_jshorts_atomic(const jshort* from, jshort* to, size_t count) {
++    _Copy_conjoint_elements(from, to, count * sizeof(jshort));
++  }
++  void _Copy_conjoint_jints_atomic(const jint* from, jint* to, size_t count) {
++    _Copy_conjoint_elements(from, to, count * sizeof(jint));
++  }
++  void _Copy_conjoint_jlongs_atomic(const jlong* from, jlong* to, size_t count) {
++    _Copy_conjoint_elements(from, to, count * sizeof(jlong));
++  }
++#else
+   void _Copy_conjoint_jshorts_atomic(const jshort* from, jshort* to, size_t count) {
+     if (from > to) {
+       const jshort *end = from + count;
+@@ -430,6 +503,7 @@ extern "C" {
+         atomic_copy64(from--, to--);
+     }
+   }
++#endif
+ 
+   void _Copy_arrayof_conjoint_bytes(const HeapWord* from,
+                                     HeapWord* to,
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index 29e845d..9f0bd62 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -1110,7 +1110,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+             jlong l1 = STACK_LONG(-1);                                  \
+             if (VMlongEqz(l1)) {                                        \
+               VM_JAVA_ERROR(vmSymbols::java_lang_ArithmeticException(), \
+-                            "/ by long zero");                          \
++                            "/ by zero");                          \
+             }                                                           \
+           }                                                             \
+           /* First long at (-1,-2) next long at (-3,-4) */              \
+@@ -1579,7 +1579,8 @@ void BytecodeInterpreter::run(interpreterState istate) {
+             // Seems way more expensive now that we must dispatch
+             //
+             if (rhsKlass != elemKlass && !rhsKlass->is_subtype_of(elemKlass)) { // ebx->is...
+-              VM_JAVA_ERROR(vmSymbols::java_lang_ArrayStoreException(), "");
++              ResourceMark rm(THREAD);
++              VM_JAVA_ERROR(vmSymbols::java_lang_ArrayStoreException(), rhsKlass->external_name());
+             }
+           }
+           ((objArrayOop) arrObj)->obj_at_put(index, rhsObject);
+@@ -2259,7 +2260,11 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         // out so c++ compiler has a chance for constant prop to fold everything possible away.
+ 
+         ResolvedMethodEntry* entry = cp->resolved_method_entry_at(index);
+-        if (!entry->is_resolved((Bytecodes::Code)opcode)) {
++        // One that has to be called as a virtual method is never marked as resolved,
++        // so that who is to be called gets checked each time. It has to be public,
++        // which can be seen here (below).
++        if (!entry->is_resolved((Bytecodes::Code)opcode) &&
++            !(entry->is_forced_virtual() && entry->is_resolved(Bytecodes::_invokevirtual))) {
+           CALL_VM(InterpreterRuntime::resolve_from_cache(THREAD, (Bytecodes::Code)opcode),
+                   handle_exception);
+         }
+@@ -2280,7 +2285,12 @@ void BytecodeInterpreter::run(interpreterState istate) {
+             oop rcvr = STACK_OBJECT(-parms);
+             VERIFY_OOP(rcvr);
+             Klass* rcvrKlass = rcvr->klass();
++            entry->see_class(rcvrKlass, WasmJit::unloads());
+             callee = (Method*) rcvrKlass->method_at_vtable(entry->table_index());
++            if (!callee->is_public()) {
++              CALL_VM(InterpreterRuntime::resolve_from_cache(THREAD, (Bytecodes::Code)opcode),
++                      handle_exception);
++            }
+           }
+         } else if (entry->is_vfinal()) {
+           // private interface method invocations
+@@ -2323,6 +2333,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         oop rcvr = STACK_OBJECT(-parms);
+         CHECK_NULL(rcvr);
+         InstanceKlass* int2 = (InstanceKlass*) rcvr->klass();
++        entry->see_class(int2, WasmJit::unloads());
+ 
+         // Receiver subtype check against resolved interface klass (REFC).
+         {
+@@ -2412,6 +2423,8 @@ void BytecodeInterpreter::run(interpreterState istate) {
+               oop rcvr = STACK_OBJECT(-parms);
+               VERIFY_OOP(rcvr);
+               Klass* rcvrKlass = rcvr->klass();
++              // Whose method UseWasmJIT will expect here.
++              entry->see_class(rcvrKlass, WasmJit::unloads());
+               /*
+                 Executing this code in java.lang.String:
+                     public String(char value[]) {
+@@ -2797,6 +2810,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
++        if (obj == nullptr) pc++;  // it is the second of the two bytecodes that throws
+         CHECK_NULL(obj);
+         VERIFY_OOP(obj);
+ 
+@@ -2813,6 +2827,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
++        if (obj == nullptr) pc++;  // it is the second of the two bytecodes that throws
+         CHECK_NULL(obj);
+         VERIFY_OOP(obj);
+ 
+@@ -2828,6 +2843,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
++        if (obj == nullptr) pc++;  // it is the second of the two bytecodes that throws
+         CHECK_NULL(obj);
+         VERIFY_OOP(obj);
+ 
+diff --git a/src/hotspot/share/oops/method.hpp b/src/hotspot/share/oops/method.hpp
+index e9cec4f..5276118 100644
+--- a/src/hotspot/share/oops/method.hpp
++++ b/src/hotspot/share/oops/method.hpp
+@@ -114,6 +114,7 @@ class Method : public Metadata {
+   struct WasmEntry* volatile* wasm_entries_addr()        { return &_wasm_entries; }
+   void* wasm_call() const                                { return _wasm_call; }
+   void set_wasm_call(void* call)                         { _wasm_call = call; }
++  static ByteSize wasm_call_offset()                     { return byte_offset_of(Method, _wasm_call); }
+   int* wasm_calls_addr()                                 { return &_wasm_calls; }
+   int* wasm_loops_addr()                                 { return &_wasm_loops; }
+  private:
+diff --git a/src/java.base/unix/native/libjli/java_md.c b/src/java.base/unix/native/libjli/java_md.c
+index a75795a..3f0d02a 100644
+--- a/src/java.base/unix/native/libjli/java_md.c
++++ b/src/java.base/unix/native/libjli/java_md.c
+@@ -672,6 +672,11 @@ CallJavaMainInNewThread(jlong stack_size, void* args) {
+     pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_JOINABLE);
+     size_t adjusted_stack_size;
+ 
++#ifdef __orivon__
++    // As the VM does for the other threads (os::Posix::get_initial_stack_size).
++    stack_size += stack_size / 2;
++#endif
++
+     if (stack_size > 0) {
+         if (pthread_attr_setstacksize(&attr, stack_size) == EINVAL) {
+             // System may require stack size to be multiple of page size

@@ -1,0 +1,11 @@
+true
+true
+10.1.2.3 true
+0:0:0:0:0:0:0:1 true
+/8.8.4.4
+unknown host
+true
+h.example 8 /a b q=1 f http://user@h.example:8/../c
+http user@h.example:8
+a+b%26c a b&c
+/127.0.0.1:80 true

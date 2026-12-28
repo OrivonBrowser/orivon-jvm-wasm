@@ -1,0 +1,27 @@
+headless: false
+screens: 1
+screen: java.awt.Dimension[width=1000,height=700]
+robot: java.awt.AWTException: Unsupported device: a web page
+tray: false
+tray made: java.lang.UnsupportedOperationException: The system tray is not supported on the current platform.
+desktop: false
+desktop made: java.lang.UnsupportedOperationException: Desktop API is not supported on the current platform
+taskbar: false
+printers: 0
+printing: java.awt.print.PrinterException: No print service found.
+PostScript: %!PS-Adobe-3.0
+own cursor: 0
+drop target: set
+sound: 0
+clip: java.lang.IllegalArgumentException: No line matching interface Clip supporting format PCM_SIGNED unknown sample rate, 16 bit, stereo, 4 bytes/frame, big-endian is supported.
+splash: null
+full screen: false
+looks: [Metal, Nimbus, CDE/Motif]
+system look: javax.swing.plaf.metal.MetalLookAndFeel
+fonts: [DejaVu Sans, DejaVu Sans Mono, DejaVu Serif, Dialog, DialogInput, Monospaced, SansSerif, Serif]
+lock keys: java.lang.UnsupportedOperationException: Toolkit.getLockingKeyState
+cursor size: java.awt.Dimension[width=0,height=0]
+javafx.scene.web.WebView: java.lang.ClassNotFoundException: javafx.scene.web.WebView
+javafx.scene.media.Media: java.lang.ClassNotFoundException: javafx.scene.media.Media
+3D: false
+end

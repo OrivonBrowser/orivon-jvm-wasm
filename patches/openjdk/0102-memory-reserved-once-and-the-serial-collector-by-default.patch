@@ -1,0 +1,52 @@
+diff --git a/src/hotspot/share/gc/shared/gcConfig.cpp b/src/hotspot/share/gc/shared/gcConfig.cpp
+index c31bce353..edc301b09 100644
+--- a/src/hotspot/share/gc/shared/gcConfig.cpp
++++ b/src/hotspot/share/gc/shared/gcConfig.cpp
+@@ -95,7 +95,10 @@ void GCConfig::fail_if_non_included_gc_is_selected() {
+ }
+ 
+ void GCConfig::select_gc_ergonomically() {
+-#if INCLUDE_G1GC
++#ifdef __wasm__
++  // Threads are dear, and memory once touched stays taken. UseWasmJIT needs this one too.
++  FLAG_SET_ERGO_IF_DEFAULT(UseSerialGC, true);
++#elif INCLUDE_G1GC
+   FLAG_SET_ERGO_IF_DEFAULT(UseG1GC, true);
+ #else
+   if (os::is_server_class_machine()) {
+diff --git a/src/hotspot/share/memory/memoryReserver.cpp b/src/hotspot/share/memory/memoryReserver.cpp
+index aaee78ab4..b8169f59b 100644
+--- a/src/hotspot/share/memory/memoryReserver.cpp
++++ b/src/hotspot/share/memory/memoryReserver.cpp
+@@ -90,6 +90,14 @@ static char* reserve_memory_inner(char* requested_address,
+     return os::attempt_reserve_memory_at(requested_address, size, mem_tag, exec);
+   }
+ 
++#ifdef __wasm__
++  // Memory that was given back is zeroed when it is handed out again, whatever
++  // the protection. So a reservation costs nothing only the first time.
++  if (alignment > os::vm_page_size()) {
++    return os::reserve_memory_aligned(size, alignment, mem_tag, exec);
++  }
++#endif
++
+   // Optimistically assume that the OS returns an aligned base pointer.
+   // When reserving a large address range, most OSes seem to align to at
+   // least 64K.
+diff --git a/src/hotspot/share/runtime/arguments.cpp b/src/hotspot/share/runtime/arguments.cpp
+index dc177bdce..5123de3b6 100644
+--- a/src/hotspot/share/runtime/arguments.cpp
++++ b/src/hotspot/share/runtime/arguments.cpp
+@@ -3469,6 +3469,12 @@ void Arguments::set_compact_headers_flags() {
+ }
+ 
+ jint Arguments::apply_ergo() {
++#ifdef __orivon__
++  // The counters are a file other programs map: a mapping is a copy there, so
++  // they would see little of it.
++  FLAG_SET_ERGO_IF_DEFAULT(UsePerfData, false);
++#endif
++
+   // Set flags based on ergonomics.
+   jint result = set_ergonomics_flags();
+   if (result != JNI_OK) return result;

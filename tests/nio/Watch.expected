@@ -1,0 +1,5 @@
+true true
+ENTRY_CREATE f
+ENTRY_MODIFY f
+ENTRY_DELETE f
+false

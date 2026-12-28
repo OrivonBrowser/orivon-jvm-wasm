@@ -1,0 +1,16 @@
+diff --git a/src/java.base/share/native/libfallbackLinker/fallbackLinker.c b/src/java.base/share/native/libfallbackLinker/fallbackLinker.c
+index 7519efd93..5d42663f4 100644
+--- a/src/java.base/share/native/libfallbackLinker/fallbackLinker.c
++++ b/src/java.base/share/native/libfallbackLinker/fallbackLinker.c
+@@ -39,6 +39,11 @@
+ 
+ #include "jlong.h"
+ 
++#include "jni_util.h"
++
++// In a static JDK, System.loadLibrary finds a library by this function alone.
++DEF_STATIC_JNI_OnLoad
++
+ static JavaVM* VM;
+ static jclass LibFallback_class;
+ static jmethodID LibFallback_doUpcall_ID;

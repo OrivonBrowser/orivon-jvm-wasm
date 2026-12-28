@@ -1,0 +1,72 @@
+name: The program on other machines
+
+# The pinned program (packaging/program.json) on processors and systems it was not built on, held to the answers of desktop Java:
+# what threads see of each other's memory differs between x86 and ARM, and compiled methods leave barriers out where they need none.
+on:
+  pull_request:
+    paths: ['packaging/program.json', '.github/workflows/program.yml', 'tests/**']
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: The random programs to compare, as from-to
+        default: 1-60
+
+permissions:
+  contents: read
+
+jobs:
+  answers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      SHIM: ${{ github.workspace }}/build/shim
+      SEEDS: ${{ inputs.seeds || '1-60' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-shim
+          ref: v0.13.0
+          path: build/shim
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - run: npm ci --prefix build/shim --no-audit --no-fund
+
+      # The scripts are written for bash 5 and GNU's tools.
+      - if: runner.os == 'macOS'
+        run: |
+          brew install bash coreutils gnu-sed flock
+          { echo "$(brew --prefix)/bin"; echo "$(brew --prefix)/opt/coreutils/libexec/gnubin"; echo "$(brew --prefix)/opt/gnu-sed/libexec/gnubin"; } >> "$GITHUB_PATH"
+
+      - name: A desktop Java 27 of this machine
+        run: |
+          system="$(uname -s | sed 's/Darwin/mac/; s/Linux/linux/')"
+          mkdir -p build/java && curl -sSfL --retry 4 "https://api.adoptium.net/v3/binary/latest/27/ga/$system/aarch64/jdk/hotspot/normal/eclipse" | tar xz -C build/java --strip-components=1
+          home="$PWD/build/java"; [ -d "$home/Contents/Home" ] && home="$home/Contents/Home"
+          "$home/bin/java" -version
+          echo "DESKTOP_JAVA=$home" >> "$GITHUB_ENV"
+
+      - run: node packaging/program.mjs
+
+      - name: Programs of tests/
+        run: JAVA_WASM="$PWD/dist/java.wasm" JAVA_HOME_IMAGE="$PWD/dist/jdk" tests/run.sh threads jit lang gc text nio
+
+      - name: The same with every method compiled at its first call
+        run: LAUNCH_OPTIONS="-XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1" JAVA_WASM="$PWD/dist/java.wasm" JAVA_HOME_IMAGE="$PWD/dist/jdk" tests/run.sh threads jit
+
+      - name: Random programs
+        run: |
+          export JAVA_ROOT="$PWD/build/top" FUZZ_BUILD="$PWD/build/top/fuzz" FUZZ_JOBS=2
+          home="$JAVA_ROOT/usr/lib/jvm/orivon"
+          mkdir -p "$home/bin" && cp -R dist/jdk/. "$home/" && cp dist/java.wasm "$home/bin/java" && cp dist/jspawnhelper.wasm "$home/lib/jspawnhelper"
+          FUZZ_CMD="$PWD/tests/java.sh" tests/fuzz/fuzz.sh "$SEEDS"

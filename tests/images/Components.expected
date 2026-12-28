@@ -1,0 +1,48 @@
+Metal
+  button 92x25 883bd9b0
+  check box 65x23 1a6efe4c
+  radio 106x23 85c40578
+  field 67x19 ed9f63e7
+  area 41x108 fca37f71
+  combo 74x24 e817d263
+  list 48x68 a9952fb5
+  table 150x48 18177f7e
+  tree 87x56 970cd4a2
+  slider 200x42 c68801ad
+  progress 148x20 b028b9c8
+  tabs 54x60 ec2d47c7
+  spinner 42x20 4ea4fc38
+  html 110x65 2ed6e158
+  panel 150x78 dfcc230c
+Nimbus
+  button 86x27 569a8b96
+  check box 62x18 0bdc2925
+  radio 103x18 90cea940
+  field 75x27 e78cb419
+  area 56x123 e55a648e
+  combo 79x25 59fc5f57
+  list 56x76 70684053
+  table 150x48 91b6b52a
+  tree 104x57 c142a360
+  slider java.awt.HeadlessException
+  progress 150x19 450a4fc2
+  tabs 49x64 014f72c0
+  spinner 54x26 5fdf978d
+  html 110x65 38783383
+  panel 176x107 16d79240
+CDE/Motif
+  button 82x35 4cdb11ef
+  check box 65x27 c6844c4c
+  radio 107x27 d33190a9
+  field 67x19 ad820c52
+  area 40x107 8964d33d
+  combo 74x21 dc656581
+  list 48x68 82ced970
+  table 150x48 22cac3da
+  tree 88x54 72a0ed32
+  slider 164x42 5d339ea2
+  progress 148x20 ac8c810a
+  tabs 53x68 6a62d0d3
+  spinner 42x20 13b17427
+  html 110x65 5321a3db
+  panel 152x89 7ff45b97

@@ -1,0 +1,2 @@
+html, body { margin: 0; }
+#screen { position: absolute; left: 20px; top: 30px; width: 640px; height: 480px; }

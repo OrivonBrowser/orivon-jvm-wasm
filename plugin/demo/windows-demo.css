@@ -1,0 +1,4 @@
+html, body { margin: 0; height: 100%; }
+body { background: #5b7db1; }
+#screen { position: fixed; inset: 0; }
+@media (prefers-color-scheme: dark) { body { background: #1f2a3d; } }

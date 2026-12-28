@@ -1,0 +1,48 @@
+diff --git a/src/java.base/unix/native/libjli/java_md.c b/src/java.base/unix/native/libjli/java_md.c
+index a75795a..f0fa3ee 100644
+--- a/src/java.base/unix/native/libjli/java_md.c
++++ b/src/java.base/unix/native/libjli/java_md.c
+@@ -271,6 +271,33 @@ RequiresSetenv(const char *jvmpath) {
+ }
+ #endif /* SETENV_REQUIRED */
+ 
++#ifdef __orivon__
++/*
++ * The files a site ships are of mode 0644, and Java starts two of its own: bin/java
++ * when a program runs another Java, and lib/jspawnhelper for every process. A
++ * program may mark its own files executable, so the launcher does, once, before
++ * anything can ask. A failure shows at the start of that process, as EACCES.
++ */
++static void
++MarkOwnProgramsExecutable(void)
++{
++    static const char *const names[] = { "bin/java", "lib/jspawnhelper" };
++    char root[MAXPATHLEN], path[MAXPATHLEN];
++    struct stat st;
++    size_t i;
++
++    if (!GetApplicationHome(root, sizeof(root))) {
++        return;
++    }
++    for (i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
++        if (JLI_Snprintf(path, sizeof(path), "%s/%s", root, names[i]) < (int) sizeof(path) &&
++                stat(path, &st) == 0 && (st.st_mode & 0111) != 0111) {
++            (void) chmod(path, (st.st_mode & 07777) | 0111);
++        }
++    }
++}
++#endif
++
+ void
+ CreateExecutionEnvironment(int *pargc, char ***pargv,
+                            char jdkroot[], jint so_jdkroot,
+@@ -284,6 +311,9 @@ CreateExecutionEnvironment(int *pargc, char ***pargv,
+         // with the launcher executable. No need to manipulate LD_LIBRARY_PATH
+         // by adding <jdk_path>/lib and etc. The 'jrepath', 'jvmpath' and
+         // 'jvmcfg' are not used by the caller for static builds. Simply return.
++#ifdef __orivon__
++        MarkOwnProgramsExecutable();
++#endif
+         return;
+     }
+ 

@@ -1,0 +1,12 @@
+162121 [{"name":"n0","count":0,"tags":["a","b"],"prices":{"eur":0.0,"usd":0.0}},{"name"
+true
+{"z":[1,2.5,null,true],"e":"世","added":1099511627776}
+{
+  "name" : "n3",
+  "count" : 3,
+  "tags" : [ "a", "b" ],
+  "prices" : {
+    "eur" : 0.75,
+    "usd" : 1.5
+  }
+}

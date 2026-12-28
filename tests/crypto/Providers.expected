@@ -1,0 +1,7 @@
+SUN true
+SunRsaSign true
+SunEC true
+SunJSSE true
+SunJCE true
+ML-KEM-768 1206
+ML-DSA-65 1974

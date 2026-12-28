@@ -1,0 +1,24 @@
+diff --git a/src/java.base/unix/native/libjava/java_props_md.c b/src/java.base/unix/native/libjava/java_props_md.c
+index 1cbc3665e..e026c71ee 100644
+--- a/src/java.base/unix/native/libjava/java_props_md.c
++++ b/src/java.base/unix/native/libjava/java_props_md.c
+@@ -138,6 +138,19 @@ static int ParseLocale(JNIEnv* env, int cat, char ** std_language, char ** std_s
+         }
+     }
+ #else
++#ifdef __orivon__
++    /* musl calls every category but LC_CTYPE "C" when the environment says
++     * C.UTF-8, which is a locale without a country and not the lack of one. */
++    if (lc != NULL && !strcmp(lc, "C")) {
++        const char *names[] = { "LC_ALL", cat == LC_CTYPE ? "LC_CTYPE" : "LC_MESSAGES", "LANG" };
++        for (int i = 0; i < 3; i++) {
++            const char *name = getenv(names[i]);
++            if (name == NULL || *name == '\0') continue;
++            if (!strcmp(name, "C.UTF-8")) lc = "C.UTF-8";
++            break;
++        }
++    }
++#endif
+     if (lc == NULL || !strcmp(lc, "C") || !strcmp(lc, "POSIX")) {
+         lc = "en_US";
+     }

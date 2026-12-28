@@ -1,0 +1,40 @@
+{
+  "name": "orivon-jvm-wasm",
+  "version": "0.1.0",
+  "description": "Run a Java program, a jar nobody changed, in an Orivon web page: OpenJDK as WebAssembly and the orivon-sdk plugin that ships it",
+  "license": "MIT AND GPL-2.0-only AND GPL-2.0-only WITH Classpath-exception-2.0",
+  "type": "module",
+  "orivon": {
+    "plugin": "./index.js",
+    "pages": "./pages",
+    "init": "./init.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./runtime/index.d.ts",
+      "default": "./runtime/index.js"
+    },
+    "./package.json": "./package.json",
+    "./runtime/*.js": "./runtime/*.js"
+  },
+  "files": [
+    "*.js",
+    "runtime",
+    "pages",
+    "dist",
+    "source",
+    "README.md",
+    "LICENSE",
+    "LICENSE.GPL-2.0-CE",
+    "SOURCE.txt",
+    "THIRD-PARTY-NOTICES"
+  ],
+  "peerDependencies": {
+    "orivon-sdk": ">=0.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OrivonBrowser/orivon-jvm-wasm.git"
+  },
+  "homepage": "https://github.com/OrivonBrowser/orivon-jvm-wasm#readme"
+}

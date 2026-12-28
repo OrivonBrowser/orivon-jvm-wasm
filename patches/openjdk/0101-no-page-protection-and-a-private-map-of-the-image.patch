@@ -1,0 +1,61 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 8b460d7a3..1f774803a 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -3912,8 +3912,12 @@ bool os::protect_memory(char* addr, size_t bytes, ProtType prot,
+   default:
+     ShouldNotReachHere();
+   }
++#ifdef __wasm__
++  return true; // the memory takes no protection, and the C library says so on stderr when asked
++#else
+   // is_committed is unused.
+   return linux_mprotect(addr, bytes, p);
++#endif
+ }
+ 
+ bool os::guard_memory(char* addr, size_t size) {
+diff --git a/src/hotspot/os/linux/os_linux.inline.hpp b/src/hotspot/os/linux/os_linux.inline.hpp
+index 19438e50a..024e30753 100644
+--- a/src/hotspot/os/linux/os_linux.inline.hpp
++++ b/src/hotspot/os/linux/os_linux.inline.hpp
+@@ -35,7 +35,11 @@ inline bool os::zero_page_read_protected() {
+ }
+ 
+ inline bool os::uses_stack_guard_pages() {
++#ifdef __wasm__
++  return false; // there is no page protection, and Zero compares the stacks' depth itself
++#else
+   return true;
++#endif
+ }
+ 
+ inline bool os::must_commit_stack_guard_pages() {
+diff --git a/src/java.base/unix/native/libjimage/osSupport_unix.cpp b/src/java.base/unix/native/libjimage/osSupport_unix.cpp
+index ae7dac110..0767ecae2 100644
+--- a/src/java.base/unix/native/libjimage/osSupport_unix.cpp
++++ b/src/java.base/unix/native/libjimage/osSupport_unix.cpp
+@@ -33,6 +33,14 @@
+ #include "jni.h"
+ #include "osSupport.hpp"
+ 
++#ifdef __orivon__
++// A mapping is a copy of the file there. For a shared one the C library keeps
++// watch over what is to be written back.
++#define IMAGE_MAPPING MAP_PRIVATE
++#else
++#define IMAGE_MAPPING MAP_SHARED
++#endif
++
+ /**
+  * Open a regular file read-only.
+  * Return the file descriptor.
+@@ -74,7 +82,7 @@ jlong osSupport::read(jint fd, char *buf, jlong nBytes, jlong offset) {
+ void* osSupport::map_memory(int fd, const char *filename, size_t file_offset, size_t bytes) {
+     void* mapped_address = NULL;
+     mapped_address = (void*) mmap(NULL,
+-            bytes, PROT_READ, MAP_SHARED,
++            bytes, PROT_READ, IMAGE_MAPPING,
+             fd, file_offset);
+     if (mapped_address == MAP_FAILED) {
+         return NULL;

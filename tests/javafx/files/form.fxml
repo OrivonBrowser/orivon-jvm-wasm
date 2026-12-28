@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<GridPane xmlns:fx="http://javafx.com/fxml" fx:controller="Desk$Form" hgap="8" vgap="8">
+  <padding><Insets top="12" left="12"/></padding>
+  <Label text="First name"/>
+  <TextField fx:id="first" GridPane.columnIndex="1"/>
+  <Button text="Greet" onAction="#greet" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+  <Label fx:id="said" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+</GridPane>

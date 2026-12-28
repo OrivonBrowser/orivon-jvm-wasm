@@ -1,0 +1,87 @@
+name: CI
+
+# The plugin's tests against the host and the command line it is used with, and, on a release, the package made from the pinned
+# program (packaging/program.json). The program itself is built and tested by hand (packaging/RELEASE.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # A release runs the same job on its tag, and publishes the tarball it leaves.
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SHIM: ${{ github.workspace }}/build/shim
+      ORIVON_SDK: ${{ github.workspace }}/build/sdk
+      KIT: ${{ github.workspace }}/build/kit
+    steps:
+      # The whole history: packaging/program.mjs compares the sources with the commit the program was built from.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-shim
+          ref: v0.13.0
+          path: build/shim
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-sdk
+          ref: v0.5.0
+          path: build/sdk
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - run: npm ci --prefix build/shim --no-audit --no-fund
+
+      - run: npm ci --prefix build/sdk --no-audit --no-fund
+
+      - name: The compiler kit, which the tests' stand-in for Java is built with
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.13.0 --repo OrivonBrowser/orivon-shim --pattern 'orivon-wasix-*-linux-x64.tar.xz' --output kit.tar.xz
+          node -e "const {createHash}=require('crypto'),fs=require('fs');const want=require('./deps.json').kit.sha256;if(createHash('sha256').update(fs.readFileSync('kit.tar.xz')).digest('hex')!==want)throw new Error('the kit is not the one deps.json pins')"
+          mkdir -p "$KIT" && tar -xJf kit.tar.xz -C "$KIT" --strip-components=1
+          "$KIT/bin/orivon-setup"
+
+      - name: The desktop Java of deps.json
+        run: |
+          url="$(node -p "require('./deps.json').sources.bootjdk.url")"
+          mkdir -p build/java && curl -sSfL --retry 4 "$url" | tar xz -C build/java --strip-components=1
+          echo "DESKTOP_JAVA=$PWD/build/java" >> "$GITHUB_ENV"
+
+      - run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund --prefix build/playwright playwright@1.56.1
+          build/playwright/node_modules/.bin/playwright install --with-deps chromium
+          echo "PLAYWRIGHT=$PWD/build/playwright/node_modules/playwright" >> "$GITHUB_ENV"
+
+      - run: node --test plugin/tests/*.test.mjs plugin/tests/windows/*.test.mjs
+
+      - name: The package of the pinned program
+        if: ${{ inputs.release }}
+        run: |
+          node packaging/program.mjs --release
+          node packaging/make.mjs
+          mkdir -p build/tarballs && (cd packaging/out && npm pack --pack-destination ../../build/tarballs)
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: ${{ inputs.release }}
+        with:
+          name: tarball
+          path: build/tarballs/*.tgz
+          if-no-files-found: error

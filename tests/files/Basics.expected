@@ -1,0 +1,12 @@
+[one, two, three] 14 true true true
+exists
+-1
+false true
+not empty
+no such basics/nope
+true false
+basics/a/f.txt a/f.txt f.txt basics/a 3 true true true
+true f.txt text/plain
+1 2 9
+1000
+100 3 true

@@ -1,0 +1,17 @@
+import java.util.*;
+
+class A {
+  int x = 1;
+
+  void f(List<String> l) {
+    for (String s : l) {
+      if (s == null) continue;
+      System.out.println(s + x);
+    }
+  }
+
+  // comment
+  static <T> T g(T t) {
+    return t;
+  }
+}

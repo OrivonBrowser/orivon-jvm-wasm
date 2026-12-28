@@ -1,0 +1,16 @@
+headless: true
+frame: java.awt.HeadlessException
+swing frame: java.awt.HeadlessException
+message: java.awt.HeadlessException
+robot: java.awt.AWTException
+screen: java.awt.HeadlessException
+screens: java.awt.HeadlessException
+clipboard: java.awt.HeadlessException
+tray: false
+desktop: false
+taskbar: false
+splash: java.awt.HeadlessException
+mouse: java.awt.HeadlessException
+beep: java.awt.HeadlessException
+mixers: 0
+clip: java.lang.IllegalArgumentException

@@ -1,0 +1,37 @@
+[bmp, gif, jpeg, jpg, png, tif, tiff, wbmp]
+png: 23111 bytes bc788c38
+  read 120x80 36b32915
+png with alpha: 25081 bytes 4c00e427
+  read 120x80 36b32915
+png interlaced: 25799 bytes 8aba4020
+  read 120x80 36b32915
+jpeg: 2142 bytes ca9ba086
+  read 120x80 88c0e3f8
+jpeg progressive: 2903 bytes 99571672
+  read 120x80 43684339
+jpeg small: 1229 bytes f567af38
+  read 120x80 5a877980
+jpeg grey: 1327 bytes cd2e385f
+  read 120x80 be3d19a2
+gif: 3835 bytes 9d5beec8
+  read 120x80 3ff56b98
+bmp: 28854 bytes d7b74f80
+  read 120x80 36b32915
+wbmp: 1204 bytes f75cd38d
+  read 120x80 6483a5da
+tiff: 29016 bytes 510f7729
+  read 120x80 36b32915
+a broken jpeg: 88c0e3f8
+half a jpeg: javax.imageio.IIOException: Invalid JPEG file structure: missing SOS marker
+half a png: javax.imageio.IIOException: Error reading PNG image data
+no picture: no picture
+toolkit false 88c0e3f8
+toolkit false 36b32915
+toolkit false 3ff56b98
+colour space 1003 0.1874 and back 0.4701 0.4701 0.4701
+colour space 1004 0.6038 0.0733 0.0100 and back 0.8000 0.3000 0.1000
+colour space 1001 0.2928 0.1874 0.0227 and back 0.8000 0.3000 0.1000
+colour space 1002 0.2720 0.4517 0.7600 and back 0.8008 0.3064 0.1202
+to grey 45c40fd4
+to linear 658616a3
+3 2 6876 bytes 78041d2a

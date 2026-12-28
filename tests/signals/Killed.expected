@@ -1,0 +1,4 @@
+TERM 143 child hook
+INT 130 child hook
+HUP 129 child hook
+KILL 137 null

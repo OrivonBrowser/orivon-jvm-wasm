@@ -1,0 +1,5 @@
+// jar: plantuml-mit-1.2024.8.jar
+// args: -ttxt -pipe -charset UTF-8
+// stdin: PlantUml.stdin
+// vm: -Djava.awt.headless=true
+// timeout: 180

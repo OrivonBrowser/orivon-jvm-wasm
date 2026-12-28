@@ -1,0 +1,80 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index 1b20761f6..64a64e90c 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -363,7 +363,9 @@ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   assert(function != nullptr, "should be set if signature handler is");
+ 
+   // Build the argument list
+-  stack->overflow_check(handler->argument_count() * 2, THREAD);
++  // Each argument takes a pointer and at most one more word; on 32-bit an
++  // 8-byte argument may take three more (an aligned copy, below).
++  stack->overflow_check(handler->argument_count() * NOT_LP64(5) LP64_ONLY(2), THREAD);
+   if (HAS_PENDING_EXCEPTION)
+     goto unlock_unwind_and_return;
+ 
+@@ -404,7 +406,15 @@ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+       }
+       else if (type->size == 8) {
+         src--;
++#ifdef _LP64
+         *(dst++) = src--;
++#else
++        // Java stack slots are only word aligned, but jlong and jdouble need
++        // 8-byte alignment to be read through a pointer, as libffi does.
++        intptr_t* copy = (intptr_t*) align_up(stack->alloc(3 * wordSize), BytesPerLong);
++        memcpy(copy, src--, BytesPerLong);
++        *(dst++) = copy;
++#endif
+       }
+       else {
+         ShouldNotReachHere();
+@@ -419,7 +429,7 @@ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   ThreadStateTransition::transition_from_java(thread, _thread_in_native);
+ 
+   // Make the call
+-  intptr_t result[4 - LogBytesPerWord];
++  alignas(BytesPerLong) intptr_t result[4 - LogBytesPerWord];
+   ffi_call(handler->cif(), (void (*)()) function, result, arguments);
+ 
+   // Change the thread state back to _thread_in_Java and ensure it
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index ad1f384fa..294afef22 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -1720,6 +1720,9 @@ void * os::dll_load(const char *filename, char *ebuf, int ebuflen) {
+     return nullptr;
+   }
+ 
++#ifdef __wasm__
++  return nullptr; // it is not an ELF file: the loader has said what is wrong
++#else
+   Elf32_Ehdr elf_head;
+   size_t prefix_len = strlen(ebuf);
+   ssize_t diag_msg_max_length = ebuflen - prefix_len;
+@@ -1908,6 +1911,7 @@ void * os::dll_load(const char *filename, char *ebuf, int ebuflen) {
+   }
+ 
+   return nullptr;
++#endif // __wasm__
+ }
+ 
+ void * os::Linux::dlopen_helper(const char *filename, char *ebuf, int ebuflen) {
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index a25cd936c..fdd3b3fdd 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -302,7 +302,12 @@ JRT_END
+ 
+ #define METHOD istate->method()
+ #define GET_METHOD_COUNTERS(res)
+-#define DO_BACKEDGE_CHECKS(skip, branch_pc)
++// Without a poll here, a loop that calls no method would hold up every
++// safepoint, and so the whole VM at the next collection.
++#define DO_BACKEDGE_CHECKS(skip, branch_pc)                 \
++    if ((skip) <= 0) {                                      \
++      RETURN_SAFEPOINT;                                     \
++    }
+ 
+ /*
+  * For those opcodes that need to have a GC point on a backwards branch

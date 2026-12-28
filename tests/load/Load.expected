@@ -1,0 +1,6 @@
+conn200 ok 200
+bulk got 104857600
+bulknio got 104857600
+short ok 5000
+keys 501
+sel500 echoes 10000

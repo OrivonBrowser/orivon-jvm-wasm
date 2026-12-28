@@ -1,0 +1,4 @@
+premain hello true true
+transform Agents$Agent
+main Agents$Agent [0]
+JDWP-Handshake

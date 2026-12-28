@@ -1,0 +1,68 @@
+diff --git a/make/common/modules/LauncherCommon.gmk b/make/common/modules/LauncherCommon.gmk
+index 8d45142ef..baf6f84e5 100644
+--- a/make/common/modules/LauncherCommon.gmk
++++ b/make/common/modules/LauncherCommon.gmk
+@@ -154,7 +154,11 @@ define SetupBuildLauncherBody
+     $1_EXTRA_FILES += $(TOPDIR)/make/data/lsan/lsan_default_options.c
+   endif
+ 
+-  ifneq ($$($1_STATIC_LAUNCHER), true)
++  ifeq ($(OPENJDK_TARGET_OS_ENV)-$$($1_STATIC_LAUNCHER), linux.orivon-)
++    # Such a launcher would load libjli and libjvm. An image is given the static
++    # java and its relaunchers in their place (StaticLibs.gmk).
++    $1_EXTRA_FILES := $(TOPDIR)/make/common/native/noLauncher.c
++  else ifneq ($$($1_STATIC_LAUNCHER), true)
+       $1_JDK_LIBS := java.base:libjli
+       $1_JDK_LIBS_windows := java.base:libjava
+   else
+diff --git a/make/common/native/noLauncher.c b/make/common/native/noLauncher.c
+new file mode 100644
+index 000000000..44b736735
+--- /dev/null
++++ b/make/common/native/noLauncher.c
+@@ -0,0 +1,14 @@
++/*
++ * This code is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License version 2 only, as
++ * published by the Free Software Foundation. The project designates this
++ * file as subject to the "Classpath" exception as provided in the LICENSE
++ * file that accompanied this code.
++ */
++/* Stands for a launcher that would load libjvm as a shared library. See LauncherCommon.gmk. */
++#include <stdio.h>
++
++int main(int argc, char *argv[]) {
++    fprintf(stderr, "%s: Java is one static program here, and this is not it: use the static JDK image\n", argv[0]);
++    return 1;
++}
+diff --git a/make/modules/java.base/Launcher.gmk b/make/modules/java.base/Launcher.gmk
+index bfae0925c..915ca6b2e 100644
+--- a/make/modules/java.base/Launcher.gmk
++++ b/make/modules/java.base/Launcher.gmk
+@@ -89,14 +89,23 @@ ifeq ($(call isTargetOsType, unix), true)
+   ## Build jspawnhelper
+   ##############################################################################
+ 
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    # The shared libjava is made from no code there: it has no objects to take.
++    JSPAWNHELPER_FILES := $(addprefix $(TOPDIR)/src/$(MODULE)/unix/native/libjava/, \
++        childproc.c childproc_errorcodes.c)
++  else
++    JSPAWNHELPER_OBJECTS := \
++        $(SUPPORT_OUTPUTDIR)/native/$(MODULE)/libjava/childproc$(OBJ_SUFFIX) \
++        $(SUPPORT_OUTPUTDIR)/native/$(MODULE)/libjava/childproc_errorcodes$(OBJ_SUFFIX)
++  endif
++
+   $(eval $(call SetupJdkExecutable, BUILD_JSPAWNHELPER, \
+       NAME := jspawnhelper, \
+       OPTIMIZATION := LOW, \
+       CFLAGS := $(VERSION_CFLAGS), \
+       EXTRA_HEADER_DIRS := libjava, \
+-      EXTRA_OBJECT_FILES := \
+-          $(SUPPORT_OUTPUTDIR)/native/$(MODULE)/libjava/childproc$(OBJ_SUFFIX) \
+-          $(SUPPORT_OUTPUTDIR)/native/$(MODULE)/libjava/childproc_errorcodes$(OBJ_SUFFIX), \
++      EXTRA_FILES := $(JSPAWNHELPER_FILES), \
++      EXTRA_OBJECT_FILES := $(JSPAWNHELPER_OBJECTS), \
+       LD_SET_ORIGIN := false, \
+       OUTPUT_DIR := $(SUPPORT_OUTPUTDIR)/modules_libs/$(MODULE), \
+   ))

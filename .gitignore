@@ -1,0 +1,11 @@
+/src/
+/build/
+/dist*/
+tools/
+node_modules/
+*.wasm
+*.class
+__pycache__/
+packaging/out/
+dist-*/
+!tests/bench/src/

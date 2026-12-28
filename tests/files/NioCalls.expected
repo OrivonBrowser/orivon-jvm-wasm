@@ -1,0 +1,39 @@
+store type: true
+store readonly: false
+roots: [/]
+separator: /
+views: true
+basic: [isDirectory, isRegularFile, size]
+unix ino: true
+unix nlink: 1
+unix mode: 100640
+set attribute: 2001-09-09T01:46:40Z
+creation: true
+file key: true
+owner: true
+set owner: ok
+lookup: root
+user attr: [k] v []
+readable: true true false
+hidden: false true
+symlink: true f hello f
+hard link: changed 2 true
+temp: true
+temp dir: true
+glob: 1
+matcher: true
+find: [l]
+secure stream: secure 3
+sparse: 1000001
+sync: 10
+delete on close: false
+nofollow: IOException
+open dir: IOException
+random access: 5 4 4
+File api: true true true false true true 5000 f
+zip fs: zipped
+jrt: true
+uri: true
+proc self: true
+dev null: 0
+walk tree: true false

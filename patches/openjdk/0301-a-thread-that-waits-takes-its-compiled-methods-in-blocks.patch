@@ -1,0 +1,72 @@
+diff --git a/src/hotspot/share/prims/jvm.cpp b/src/hotspot/share/prims/jvm.cpp
+index 4b85533..eda85c4 100644
+--- a/src/hotspot/share/prims/jvm.cpp
++++ b/src/hotspot/share/prims/jvm.cpp
+@@ -115,6 +115,9 @@
+ #if INCLUDE_MANAGEMENT
+ #include "services/finalizerService.hpp"
+ #endif
++#ifdef __wasm__
++#include "wasmJit.hpp"
++#endif
+ 
+ #include <errno.h>
+ 
+@@ -2869,6 +2872,9 @@ JVM_ENTRY(void, JVM_SleepNanos(JNIEnv* env, jclass threadClass, jlong nanos))
+     THROW_MSG(vmSymbols::java_lang_InterruptedException(), "sleep interrupted");
+   }
+ 
++#ifdef __wasm__
++  WasmJit::before_wait();
++#endif
+   // Save current thread state and restore it at the end of this block.
+   // And set new thread state to SLEEPING.
+   JavaThreadSleepState jtss(thread);
+diff --git a/src/hotspot/share/prims/unsafe.cpp b/src/hotspot/share/prims/unsafe.cpp
+index b7f5b42..7f8483c 100644
+--- a/src/hotspot/share/prims/unsafe.cpp
++++ b/src/hotspot/share/prims/unsafe.cpp
+@@ -60,6 +60,9 @@
+ #include "utilities/copy.hpp"
+ #include "utilities/dtrace.hpp"
+ #include "utilities/macros.hpp"
++#ifdef __wasm__
++#include "wasmJit.hpp"
++#endif
+ 
+ /**
+  * Implementation of the jdk.internal.misc.Unsafe class
+@@ -774,6 +777,9 @@ static void post_thread_park_event(EventThreadPark* event, const oop obj, jlong
+ 
+ UNSAFE_ENTRY(void, Unsafe_Park(JNIEnv *env, jobject unsafe, jboolean isAbsolute, jlong time)) {
+   HOTSPOT_THREAD_PARK_BEGIN((uintptr_t) thread->parker(), (int) isAbsolute, time);
++#ifdef __wasm__
++  WasmJit::before_wait();
++#endif
+   EventThreadPark event;
+ 
+   JavaThreadParkedState jtps(thread, time != 0);
+diff --git a/src/hotspot/share/runtime/objectMonitor.cpp b/src/hotspot/share/runtime/objectMonitor.cpp
+index 22cc0c8..df4287b 100644
+--- a/src/hotspot/share/runtime/objectMonitor.cpp
++++ b/src/hotspot/share/runtime/objectMonitor.cpp
+@@ -63,6 +63,9 @@
+ #if INCLUDE_JFR
+ #include "jfr/support/jfrFlush.hpp"
+ #endif
++#ifdef __wasm__
++#include "wasmJit.hpp"
++#endif
+ 
+ #ifdef DTRACE_ENABLED
+ 
+@@ -1736,6 +1739,9 @@ void ObjectMonitor::wait(jlong millis, bool interruptible, TRAPS) {
+ 
+   CHECK_OWNER();  // Throws IMSE if not owner.
+ 
++#ifdef __wasm__
++  WasmJit::before_wait();
++#endif
+   EventJavaMonitorWait wait_event;
+   EventVirtualThreadPinned vthread_pinned_event;
+ 

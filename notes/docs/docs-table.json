@@ -1,0 +1,180 @@
+{
+  "build": "before 0.1.0",
+  "host": "before orivon-shim 0.13.0",
+  "areas": [
+    {
+      "area": "crypto",
+      "programs": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "files",
+      "programs": 10,
+      "passed": 10,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "gc",
+      "programs": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "hotspot/jtreg/runtime",
+      "programs": 42,
+      "passed": 40,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "http",
+      "programs": 7,
+      "passed": 7,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "images",
+      "programs": 5,
+      "passed": 5,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jars",
+      "programs": 12,
+      "passed": 12,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jdk/java/lang",
+      "programs": 90,
+      "passed": 86,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jdk/java/net",
+      "programs": 73,
+      "passed": 72,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jdk/java/nio",
+      "programs": 63,
+      "passed": 62,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jdk/java/util/concurrent",
+      "programs": 47,
+      "passed": 47,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "jit",
+      "programs": 5,
+      "passed": 5,
+      "skipped": 0,
+      "failed": [],
+      "build": "00cf0cd7",
+      "host": "8264ce89"
+    },
+    {
+      "area": "jni",
+      "programs": 5,
+      "passed": 5,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "lang",
+      "programs": 13,
+      "passed": 13,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "load",
+      "programs": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "natives",
+      "programs": 7,
+      "passed": 7,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "net",
+      "programs": 11,
+      "passed": 11,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "nio",
+      "programs": 9,
+      "passed": 9,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "process",
+      "programs": 7,
+      "passed": 6,
+      "skipped": 0,
+      "failed": [
+        "Handles"
+      ]
+    },
+    {
+      "area": "serve",
+      "programs": 1,
+      "passed": 1,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "signals",
+      "programs": 7,
+      "passed": 7,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "text",
+      "programs": 7,
+      "passed": 7,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "threads",
+      "programs": 9,
+      "passed": 9,
+      "skipped": 0,
+      "failed": []
+    },
+    {
+      "area": "tls",
+      "programs": 6,
+      "passed": 6,
+      "skipped": 0,
+      "failed": []
+    }
+  ],
+  "programs": 449,
+  "passed": 440
+}

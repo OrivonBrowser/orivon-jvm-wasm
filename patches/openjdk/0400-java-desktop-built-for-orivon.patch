@@ -1,0 +1,211 @@
+java.desktop for this system: AWT for a web page (port/awt/install.py adds src/java.desktop/orivon), no X11, GTK, CUPS,
+fontconfig or ALSA, and fonts of its own.
+
+diff --git a/make/CompileJavaModules.gmk b/make/CompileJavaModules.gmk
+index 54d063a..ffcb3e3 100644
+--- a/make/CompileJavaModules.gmk
++++ b/make/CompileJavaModules.gmk
+@@ -110,7 +110,8 @@ $(eval $(call SetupJavaCompilation, $(MODULE), \
+     CLEAN := $(CLEAN), \
+     CLEAN_FILES := $(CLEAN_FILES), \
+     COPY := $(COPY), \
+-    DISABLED_WARNINGS := $(DISABLED_WARNINGS_java), \
++    DISABLED_WARNINGS := $(DISABLED_WARNINGS_java) \
++        $(if $(filter linux.orivon, $(OPENJDK_TARGET_OS_ENV)), module), \
+     EXCLUDES := $(EXCLUDES), \
+     EXCLUDE_FILES := $(EXCLUDE_FILES), \
+     EXCLUDE_PATTERNS := -files, \
+diff --git a/make/autoconf/libraries.m4 b/make/autoconf/libraries.m4
+index 265c71c..2114fa6 100644
+--- a/make/autoconf/libraries.m4
++++ b/make/autoconf/libraries.m4
+@@ -74,7 +74,7 @@ AC_DEFUN_ONCE([LIB_DETERMINE_DEPENDENCIES],
+     NEEDS_LIB_FREETYPE=true
+   fi
+ 
+-  # This system has no desktop, sound or print system; java.desktop is not built.
++  # This system has no X11, sound or print system. Windows go to a web page.
+   if test "x$OPENJDK_TARGET_OS_ENV" = xlinux.orivon; then
+     NEEDS_LIB_X11=false
+     NEEDS_LIB_FONTCONFIG=false
+diff --git a/make/common/Modules.gmk b/make/common/Modules.gmk
+index e3fed40..ca0c6c2 100644
+--- a/make/common/Modules.gmk
++++ b/make/common/Modules.gmk
+@@ -54,10 +54,9 @@ ifeq ($(INCLUDE_SA), false)
+   MODULES_FILTER += jdk.hotspot.agent
+ endif
+ 
+-# No desktop yet: drop java.desktop and everything needing it
++# Tools that need other processes or a debugger, and desktop programs, are left out
+ ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
+-  MODULES_FILTER += java.desktop java.se jdk.accessibility jdk.editpad \
+-      jdk.hotspot.agent jdk.jconsole jdk.jpackage jdk.unsupported.desktop
++  MODULES_FILTER += jdk.editpad jdk.hotspot.agent jdk.jconsole jdk.jpackage
+   # No SCTP sockets either
+   MODULES_FILTER += jdk.sctp
+ endif
+@@ -80,6 +79,10 @@ TOP_SRC_DIRS += \
+     $(TOPDIR)/src \
+     #
+ 
++ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  # AWT for a web page (port/awt/install.py)
++  SRC_SUBDIRS += orivon/classes
++endif
+ SRC_SUBDIRS += $(OPENJDK_TARGET_OS)/classes
+ ifneq ($(OPENJDK_TARGET_OS), $(OPENJDK_TARGET_OS_TYPE))
+   SRC_SUBDIRS += $(OPENJDK_TARGET_OS_TYPE)/classes
+@@ -260,6 +263,9 @@ FindAllUpgradeableModules = \
+ 
+ ################################################################################
+ 
++ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  LEGAL_SUBDIRS += orivon/legal
++endif
+ LEGAL_SUBDIRS += $(OPENJDK_TARGET_OS)/legal
+ ifneq ($(OPENJDK_TARGET_OS), $(OPENJDK_TARGET_OS_TYPE))
+   LEGAL_SUBDIRS += $(OPENJDK_TARGET_OS_TYPE)/legal
+diff --git a/make/common/modules/GensrcModuleInfo.gmk b/make/common/modules/GensrcModuleInfo.gmk
+index f2097c3..b6a7a1a 100644
+--- a/make/common/modules/GensrcModuleInfo.gmk
++++ b/make/common/modules/GensrcModuleInfo.gmk
+@@ -70,6 +70,10 @@ MOD_FILES := $(wildcard $(foreach f, $(MOD_FILENAME), $(addsuffix /$(f), \
+ ifneq ($(MOD_FILES), )
+   # Only make this call if modification files are found for this module
+   ALL_MODULES := $(call FindAllModules)
++  # Built outside of this tree
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    PORT_MODULES := javafx.graphics
++  endif
+ 
+   $(SUPPORT_OUTPUTDIR)/gensrc/$(MODULE)/module-info.java: \
+       $(firstword $(call FindAllModuleInfos, $(MODULE))) \
+@@ -82,7 +86,7 @@ ifneq ($(MOD_FILES), )
+ 		    $(if $(call equals, $(ALLOW_ABSOLUTE_PATHS_IN_OUTPUT), true), -d) \
+ 		    -o $@.tmp \
+ 		    --source-file $< \
+-		    --modules $(call CommaList, $(ALL_MODULES)) \
++		    --modules $(call CommaList, $(ALL_MODULES) $(PORT_MODULES)) \
+ 		    $(MOD_FILES)
+ 		$(MV) $@.tmp $@
+ 
+diff --git a/make/modules/java.desktop/Copy.gmk b/make/modules/java.desktop/Copy.gmk
+index 9acca9f..a03ac31 100644
+--- a/make/modules/java.desktop/Copy.gmk
++++ b/make/modules/java.desktop/Copy.gmk
+@@ -51,6 +51,19 @@ TARGETS += $(PSFONTPROPFILE_TARGET_FILES)
+ # Copy and filter the legal files depending on what 3rd party components are
+ # bundled or linked from the OS.
+ #
++ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  # A page's JVM finds no fonts on its system: it brings its own.
++  PORT_FONTS_SRC_DIR := $(TOPDIR)/src/java.desktop/orivon/data/fonts
++
++  $(LIB_DST_DIR)/fonts/%: $(PORT_FONTS_SRC_DIR)/%
++	$(call install-file)
++
++  TARGETS += $(patsubst $(PORT_FONTS_SRC_DIR)/%, $(LIB_DST_DIR)/fonts/%, \
++      $(wildcard $(PORT_FONTS_SRC_DIR)/*.ttf))
++endif
++
++################################################################################
++
+ ifeq ($(USE_EXTERNAL_LIBJPEG), true)
+   LEGAL_EXCLUDES += jpeg.md
+ endif
+diff --git a/make/modules/java.desktop/Java.gmk b/make/modules/java.desktop/Java.gmk
+index bab6186..e8879f3 100644
+--- a/make/modules/java.desktop/Java.gmk
++++ b/make/modules/java.desktop/Java.gmk
+@@ -47,6 +47,12 @@ EXCLUDE_FILES += \
+     #
+ 
+ ifeq ($(call isTargetOs, macosx), true)
++  EXCLUDE_X11 := true
++else ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  EXCLUDE_X11 := true
++endif
++
++ifeq ($(EXCLUDE_X11), true)
+   # exclude all X11 on Mac.
+   EXCLUDES += \
+       sun/awt/screencast \
+diff --git a/make/modules/java.desktop/Lib.gmk b/make/modules/java.desktop/Lib.gmk
+index 830e055..b887ec0 100644
+--- a/make/modules/java.desktop/Lib.gmk
++++ b/make/modules/java.desktop/Lib.gmk
+@@ -37,7 +37,24 @@ $(call FillFindCache, $(wildcard $(TOPDIR)/src/java.desktop/*/native))
+ include lib/AwtLibraries.gmk
+ include lib/ClientLibraries.gmk
+ 
+-ifeq ($(call isTargetOs, aix), false)
++ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++  ##############################################################################
++  # Build libawt_wasm: windows on a web page. No libjsound: there is no ALSA.
++  ##############################################################################
++
++  $(eval $(call SetupJdkLibrary, BUILD_LIBAWT_WASM, \
++      NAME := awt_wasm, \
++      SRC := $(TOPDIR)/src/java.desktop/orivon/native/libawt_wasm, \
++      OPTIMIZATION := HIGHEST, \
++      CFLAGS := -std=gnu11, \
++      EXTRA_HEADER_DIRS := java.base:libjava, \
++      DISABLED_WARNINGS_clang := dollar-in-identifier-extension \
++          gnu-zero-variadic-macro-arguments, \
++      JDK_LIBS := java.base:libjava, \
++  ))
++
++  TARGETS += $(BUILD_LIBAWT_WASM)
++else ifeq ($(call isTargetOs, aix), false)
+   ##############################################################################
+   # Build libjsound
+   ##############################################################################
+diff --git a/make/modules/java.desktop/lib/AwtLibraries.gmk b/make/modules/java.desktop/lib/AwtLibraries.gmk
+index 887dfab..f538f87 100644
+--- a/make/modules/java.desktop/lib/AwtLibraries.gmk
++++ b/make/modules/java.desktop/lib/AwtLibraries.gmk
+@@ -201,6 +201,12 @@ ifeq ($(call isTargetOs, windows macosx), false)
+     LIBAWT_HEADLESS_ONLY_EXPORTED := true
+   endif
+ 
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    # Neither fontconfig, CUPS nor X11
++    LIBAWT_HEADLESS_EXCLUDE_FILES += CUPSfuncs.c fontpath.c \
++        X11FontScaler_md.c X11TextRenderer_md.c
++  endif
++
+   $(eval $(call SetupJdkLibrary, BUILD_LIBAWT_HEADLESS, \
+       NAME := awt_headless, \
+       EXTRA_SRC := $(LIBAWT_HEADLESS_EXTRA_SRC), \
+diff --git a/make/modules/java.desktop/lib/ClientLibraries.gmk b/make/modules/java.desktop/lib/ClientLibraries.gmk
+index 2326505..a26a862 100644
+--- a/make/modules/java.desktop/lib/ClientLibraries.gmk
++++ b/make/modules/java.desktop/lib/ClientLibraries.gmk
+@@ -380,6 +380,9 @@ else ifeq ($(call isTargetOs, macosx), true)
+       fontpath.c lcdglyph.c
+ else
+   LIBFONTMANAGER_EXCLUDE_FILES += fontpath.c lcdglyph.c
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    LIBFONTMANAGER_EXCLUDE_FILES += X11FontScaler.c X11TextRenderer.c
++  endif
+ endif
+ 
+ LIBFONTMANAGER_CFLAGS += $(X_CFLAGS) -DLE_STANDALONE -DHEADLESS
+diff --git a/src/java.desktop/share/classes/javax/swing/UIManager.java b/src/java.desktop/share/classes/javax/swing/UIManager.java
+index f6b3895..856b4a6 100644
+--- a/src/java.desktop/share/classes/javax/swing/UIManager.java
++++ b/src/java.desktop/share/classes/javax/swing/UIManager.java
+@@ -416,11 +416,7 @@ public String toString() {
+         else if (osType == OSInfo.OSType.MACOSX) {
+             iLAFs.add(new LookAndFeelInfo("Mac OS X", "com.apple.laf.AquaLookAndFeel"));
+         }
+-        else {
+-            // GTK is not shipped on Windows.
+-            iLAFs.add(new LookAndFeelInfo("GTK+",
+-                  "com.sun.java.swing.plaf.gtk.GTKLookAndFeel"));
+-        }
++        // GTK is not part of the wasm port.
+         installedLAFs = iLAFs.toArray(new LookAndFeelInfo[iLAFs.size()]);
+     }
+ 

@@ -1,0 +1,107 @@
+diff --git a/src/hotspot/cpu/zero/globals_zero.hpp b/src/hotspot/cpu/zero/globals_zero.hpp
+index f7203b6d6..b01112ca0 100644
+--- a/src/hotspot/cpu/zero/globals_zero.hpp
++++ b/src/hotspot/cpu/zero/globals_zero.hpp
+@@ -101,8 +101,9 @@ define_pd_global(bool, CompactStrings, true);
+   product(int, WasmJITRecompileExits, 50,                                   \
+           "Compile again after code met so many unresolved references")     \
+                                                                             \
+-  product(size_t, WasmEngineStackSize, 60 * M,                              \
+-          "Bytes of the engine's own stack that a thread may take")         \
++  product(size_t, WasmEngineStackSize, 800 * K,                             \
++          "Bytes of the engine's own stack that a thread may take: "        \
++          "what a Worker of Chromium has")                                  \
+                                                                             \
+   product(bool, WasmJITInline, true,                                        \
+           "Compile small methods into their callers")                       \
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index c686dc378..5d6a2ed18 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -36,15 +36,22 @@ ZeroStack::ZeroStack()
+     _shadow_pages_size = StackOverflow::stack_shadow_zone_size();
+   }
+ 
+-// The engine's stack cannot be measured from inside: no address of it is seen,
+-// and running out of it ends the program. So this counts what each kind of
+-// frame takes there at most, from what the two stacks in memory hold.
++// The engine keeps the frames of WebAssembly functions on a stack of its own,
++// which cannot be measured from inside: no address of it is seen, and running
++// out of it ends the program. So this counts what the frames take there at
++// most, from what the two stacks in memory hold. This one lies in the other.
+ bool ZeroStack::native_stack_has(int bytes) {
+   const size_t reserve = 96 * K;
+   Thread *thread = Thread::current();
+-  ZeroStack *stack = thread->is_Java_thread() ? JavaThread::cast(thread)->zero_stack() : nullptr;
+-  size_t java = stack != nullptr ? pointer_delta(stack->_top, stack->_sp, 1) : 0;
+   size_t c = pointer_delta(thread->stack_base(), &reserve, 1);
++  size_t java = 0;
++  if (thread->is_Java_thread()) {
++    ZeroStack *stack = JavaThread::cast(thread)->zero_stack();
++    if (!stack->needs_setup()) {
++      java = pointer_delta(stack->_top, stack->_sp, 1);
++      c -= MIN2(c, stack->total_words() * (size_t) wordSize);
++    }
++  }
+   return java * native_ratio + c + reserve + bytes <= WasmEngineStackSize;
+ }
+ 
+@@ -52,7 +59,7 @@ bool ZeroStack::extend(int required_words) {
+   if (available_words() < required_words) return false;
+   // The same place as before, by what can be seen quickly: the position on this
+   // stack and on that of the C++ functions, and the methods on top. The frames
+-  // of other methods may take more of the browser's stack.
++  // of other methods may take more of the engine's stack.
+   uintptr_t key = (uintptr_t) _sp * 31 + (uintptr_t) &required_words;
+   ZeroFrame *frame = JavaThread::current()->top_zero_frame();
+   for (int i = 0; i < 4 && frame != nullptr; i++, frame = frame->next()) {
+diff --git a/src/hotspot/cpu/zero/stack_zero.hpp b/src/hotspot/cpu/zero/stack_zero.hpp
+index 7fac33345..30edfbc93 100644
+--- a/src/hotspot/cpu/zero/stack_zero.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.hpp
+@@ -93,13 +93,12 @@ class ZeroStack {
+     return _sp - _base;
+   }
+ 
+-  // A browser keeps the frames of WebAssembly functions on a stack of its own.
+-  // Its size differs, there is no way to ask for it, and an overflow ends the
+-  // thread. Each Java frame takes some of both stacks, so this one gets a
+-  // limit according to what the other still has. When a call would exceed the
+-  // limit, extend finds out how much there is, and moves the limit. That holds
+-  // for the call only (ZeroStackLimitMark), since another may take more of
+-  // the browser's stack for the same place on this one.
++  // An engine keeps the frames of WebAssembly functions on a stack of its own,
++  // and running out of that ends the program. Each Java frame takes some of both
++  // stacks, so this one gets a limit according to what the other still has. When
++  // a call would exceed the limit, extend finds out how much there is, and moves
++  // the limit. That holds for the call only (ZeroStackLimitMark), since another
++  // may take more of the engine's stack for the same place on this one.
+   intptr_t *limit() const {
+     return _limit;
+   }
+@@ -108,11 +107,12 @@ class ZeroStack {
+   }
+   bool extend(int required_words);
+ 
+-  // No frame takes more than this many times its size here on the browser's
+-  // stack, or not much more. Large compiled methods see to that.
+-  enum { native_ratio = 8 };
++  // No frame takes more than this many times its size here on the engine's
++  // stack, or not much more. Large compiled methods see to that. In V8 the
++  // interpreter's take 3.5 times (a method without variables) to 4.2 times.
++  enum { native_ratio = 5 };
+ 
+-  // Whether the browser's stack has this much left, besides what the VM needs
++  // Whether the engine's stack has this much left, besides what the VM needs
+   // for its own functions.
+   static bool native_stack_has(int bytes);
+ 
+@@ -159,7 +159,7 @@ class ZeroStack {
+ };
+ 
+ 
+-// Around a call: what it found about the browser's stack is its own.
++// Around a call: what it found about the engine's stack is its own.
+ class ZeroStackLimitMark {
+   ZeroStack *_stack;
+   intptr_t  *_limit;

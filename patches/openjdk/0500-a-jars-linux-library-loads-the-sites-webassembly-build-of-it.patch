@@ -1,0 +1,112 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 1f77480..93eb637 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -1651,8 +1651,80 @@ class VM_LinuxDllLoad: public VM_Operation {
+   void* loaded_library() { return _lib; }
+ };
+ 
++#ifdef __orivon__
++// A jar brings libraries built for the machine it was made on, often written to a temporary file under a name of
++// its own making. What loads here is the site's WebAssembly build of the same library, found by that name.
++static bool is_foreign_binary(const char* path) {
++  unsigned char head[4];
++  int fd = ::open(path, O_RDONLY);
++  if (fd < 0) return false;
++  bool read_all = ::read(fd, head, sizeof head) == (ssize_t)sizeof head;
++  ::close(fd);
++  if (!read_all) return false;
++  const uint32_t magic = (uint32_t)head[0] << 24 | head[1] << 16 | head[2] << 8 | head[3];
++  return magic == 0x7f454c46                                // ELF
++      || (magic >> 16) == 0x4d5a                            // Windows
++      || magic == 0xcffaedfe || magic == 0xcafebabe;        // macOS
++}
++
++static bool is_wasm_file(const char* path) {
++  char head[4];
++  int fd = ::open(path, O_RDONLY);
++  if (fd < 0) return false;
++  bool wasm = ::read(fd, head, sizeof head) == (ssize_t)sizeof head && memcmp(head, "\0asm", sizeof head) == 0;
++  ::close(fd);
++  return wasm;
++}
++
++// The file in java.library.path that is the site's build of `file`: the longest end of its name that starts
++// with "lib" and is there ("sqlite-3.50-<uuid>-libsqlitejdbc.so" is libsqlitejdbc.so). `wanted` gets the
++// shortest such name, which is what the error tells the site to ship.
++static bool find_site_build(const char* file, const char** wanted, char* found, size_t size) {
++  const char* slash = strrchr(file, '/');
++  const char* base = slash == nullptr ? file : slash + 1;
++  *wanted = base;
++  const char* dirs = Arguments::get_java_library_path();
++  for (const char* name = base; name != nullptr; name = strstr(name + 1, "lib")) {
++    if (strncmp(name, "lib", 3) != 0) continue;
++    *wanted = name;
++    for (const char* dir = dirs; dir != nullptr && *dir != '\0'; ) {
++      const char* end = strchrnul(dir, ':');
++      jio_snprintf(found, size, "%.*s/%s", (int)(end - dir), dir, name);
++      if (strcmp(found, file) != 0 && is_wasm_file(found)) return true;
++      dir = *end == ':' ? end + 1 : end;
++    }
++  }
++  // A name that does not begin with "lib" at all.
++  if (*wanted == base && strncmp(base, "lib", 3) != 0) {
++    for (const char* dir = dirs; dir != nullptr && *dir != '\0'; ) {
++      const char* end = strchrnul(dir, ':');
++      jio_snprintf(found, size, "%.*s/%s", (int)(end - dir), dir, base);
++      if (strcmp(found, file) != 0 && is_wasm_file(found)) return true;
++      dir = *end == ':' ? end + 1 : end;
++    }
++  }
++  return false;
++}
++#endif
++
+ void * os::dll_load(const char *filename, char *ebuf, int ebuflen) {
+   void * result = nullptr;
++#ifdef __orivon__
++  char site_build[JVM_MAXPATHLEN];
++  if (is_foreign_binary(filename)) {
++    const char* wanted = nullptr;
++    if (!find_site_build(filename, &wanted, site_build, sizeof site_build)) {
++      if (ebuf != nullptr && ebuflen > 0) {
++        jio_snprintf(ebuf, ebuflen, "a native library for another processor. The site has to ship its own "
++                     "WebAssembly build of it, as %s in java.library.path (%s); scripts/jni-lib.sh of "
++                     "orivon-jvm-wasm builds one", wanted, Arguments::get_java_library_path());
++      }
++      return nullptr;
++    }
++    log_info(os)("%s is not WebAssembly: loading %s", filename, site_build);
++    filename = site_build;
++  }
++#endif
+   bool load_attempted = false;
+ 
+   log_info(os)("attempting shared library load of %s", filename);
+diff --git a/src/hotspot/share/runtime/arguments.hpp b/src/hotspot/share/runtime/arguments.hpp
+index 4367806..4665679 100644
+--- a/src/hotspot/share/runtime/arguments.hpp
++++ b/src/hotspot/share/runtime/arguments.hpp
+@@ -477,6 +477,7 @@ class Arguments : AllStatic {
+   static char* get_java_home()    { return _java_home->value(); }
+   static char* get_dll_dir()      { return _sun_boot_library_path->value(); }
+   static char* get_appclasspath() { return _java_class_path->value(); }
++  static const char* get_java_library_path() { return _java_library_path->value(); }
+   static void  fix_appclasspath();
+ 
+   // Operation modi
+diff --git a/src/java.base/share/classes/java/lang/ClassLoader.java b/src/java.base/share/classes/java/lang/ClassLoader.java
+index fdb5a80..6039bca 100644
+--- a/src/java.base/share/classes/java/lang/ClassLoader.java
++++ b/src/java.base/share/classes/java/lang/ClassLoader.java
+@@ -2319,7 +2319,9 @@ static NativeLibrary loadLibrary(Class<?> fromClass, String name) {
+ 
+         // Oops, it failed
+         throw new UnsatisfiedLinkError("no " + name +
+-                " in java.library.path: " + StaticProperty.javaLibraryPath());
++                " in java.library.path: " + StaticProperty.javaLibraryPath() +
++                " (a site ships its WebAssembly build as " + System.mapLibraryName(name) +
++                " there; scripts/jni-lib.sh of orivon-jvm-wasm builds one)");
+     }
+ 
+     /**

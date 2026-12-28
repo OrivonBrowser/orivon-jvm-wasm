@@ -1,0 +1,35 @@
+diff --git a/modules/javafx.graphics/src/main/java/com/sun/javafx/text/PrismTextLayout.java b/modules/javafx.graphics/src/main/java/com/sun/javafx/text/PrismTextLayout.java
+index 2e1666d..e230b7b 100644
+--- a/modules/javafx.graphics/src/main/java/com/sun/javafx/text/PrismTextLayout.java
++++ b/modules/javafx.graphics/src/main/java/com/sun/javafx/text/PrismTextLayout.java
+@@ -482,6 +482,16 @@ public class PrismTextLayout implements TextLayout {
+         return new Hit(charIndex, insertionIndex, leading);
+     }
+ 
++    // The next two are JavaFX's until 24. An older RichTextFX, which many programs carry, looks for them by name.
++
++    public PathElement[] getCaretShape(int offset, boolean isLeading, float x, float y) {
++        return TextUtils.getCaretPathElements(getCaretGeometry(offset, isLeading), x, y);
++    }
++
++    public PathElement[] getRange(int start, int end, int type, float x, float y) {
++        return TextUtils.getRange(this, start, end, type, x, y, 0);
++    }
++
+     @Override
+     public void getRange(int start, int end, int type, GeometryCallback client) {
+         ensureLayout();
+diff --git a/modules/javafx.graphics/src/main/java/javafx/scene/text/TextFlow.java b/modules/javafx.graphics/src/main/java/javafx/scene/text/TextFlow.java
+index 2915160..e5adcd4 100644
+--- a/modules/javafx.graphics/src/main/java/javafx/scene/text/TextFlow.java
++++ b/modules/javafx.graphics/src/main/java/javafx/scene/text/TextFlow.java
+@@ -333,7 +333,8 @@ public class TextFlow extends Pane {
+      * @since 25
+      * @see LayoutInfo#getUnderlineGeometry(int, int)
+      */
+-    public final PathElement[] getUnderlineShape(int start, int end) {
++    // Not final: an older RichTextFX, which many programs carry, has a method of this name.
++    public PathElement[] getUnderlineShape(int start, int end) {
+         return getRange(start, end, TextLayout.TYPE_UNDERLINE, true, 0.0);
+     }
+ 

@@ -1,0 +1,79 @@
+diff --git a/make/common/NativeCompilation.gmk b/make/common/NativeCompilation.gmk
+index 28e186adf..952e14daa 100644
+--- a/make/common/NativeCompilation.gmk
++++ b/make/common/NativeCompilation.gmk
+@@ -154,6 +154,15 @@ define SetupNativeCompilationBody
+ 
+   # Find all source files to compile and determine the output object file names
+   $$(eval $$(call SetupSourceFiles,$1))
++  ifeq ($(OPENJDK_TARGET_OS_ENV), linux.orivon)
++    # Nothing loads a shared library there: the program holds the static ones.
++    # What the images copy in their place is made from no code.
++    ifeq ($$($1_TYPE)-$$($1_TARGET_TYPE), LIBRARY-)
++      $1_SRCS := $(TOPDIR)/make/common/native/nothing.c
++      $1_EXTRA_OBJECT_FILES :=
++      $1_LIBS :=
++    endif
++  endif
+   $$(eval $$(call SetupOutputFiles,$1))
+ 
+   # Setup CFLAGS/CXXFLAGS based on warnings, optimizations, extra flags etc.
+diff --git a/make/common/native/nothing.c b/make/common/native/nothing.c
+new file mode 100644
+index 000000000..3002af885
+--- /dev/null
++++ b/make/common/native/nothing.c
+@@ -0,0 +1,9 @@
++/*
++ * This code is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License version 2 only, as
++ * published by the Free Software Foundation. The project designates this
++ * file as subject to the "Classpath" exception as provided in the LICENSE
++ * file that accompanied this code.
++ */
++/* Stands for a shared library that no program loads. See NativeCompilation.gmk. */
++typedef int nothing;
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 294afef22..8b460d7a3 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -136,7 +136,7 @@
+ 
+ #define MAX_PATH    (2 * K)
+ 
+-#ifdef MUSL_LIBC
++#if defined(MUSL_LIBC) && !defined(__orivon__)
+ // dlvsym is not a part of POSIX
+ // and musl libc doesn't implement it.
+ static void *dlvsym(void *handle,
+diff --git a/src/hotspot/share/utilities/compilerWarnings.hpp b/src/hotspot/share/utilities/compilerWarnings.hpp
+index 3a2a94164..e65a01775 100644
+--- a/src/hotspot/share/utilities/compilerWarnings.hpp
++++ b/src/hotspot/share/utilities/compilerWarnings.hpp
+@@ -128,7 +128,12 @@
+ 
+ // Both Linux and AIX C libraries declare functions noexcept.
+ // Neither BSD nor Windows C libraries declare functions noexcept.
++// Orivon's C library is musl with headers that carry no exception specifications.
++#ifdef __orivon__
++#define FORBIDDEN_FUNCTION_COND_NOEXCEPT_noexcept
++#else
+ #define FORBIDDEN_FUNCTION_COND_NOEXCEPT_noexcept NOT_WINDOWS(NOT_BSD(noexcept))
++#endif
+ #define FORBIDDEN_FUNCTION_COND_NOEXCEPT_
+ 
+ #ifndef FORBIDDEN_FUNCTION_IMPORT_SPEC
+diff --git a/src/hotspot/share/utilities/forbiddenFunctions.hpp b/src/hotspot/share/utilities/forbiddenFunctions.hpp
+index 9b3c65b06..799bdee2e 100644
+--- a/src/hotspot/share/utilities/forbiddenFunctions.hpp
++++ b/src/hotspot/share/utilities/forbiddenFunctions.hpp
+@@ -60,7 +60,9 @@ PRAGMA_DIAG_POP
+ 
+ // All of the following functions return raw C-heap pointers.  We generally
+ // want allocation to be done through NMT.
++#ifndef __orivon__ // the one its C library does declare as not throwing
+ FORBID_IMPORTED_C_FUNCTION(char* strdup(const char *s), noexcept, "use os::strdup");
++#endif
+ FORBID_IMPORTED_C_FUNCTION(wchar_t* wcsdup(const wchar_t *s), noexcept, "don't use");
+ 
+ // Disallow non-wrapped raw library function.

@@ -1,0 +1,3 @@
+asked HTTP_1_1 answered HTTP_1_1 HTTP/1.1
+asked HTTP_2 answered HTTP_1_1 HTTP/1.1
+refused after stop

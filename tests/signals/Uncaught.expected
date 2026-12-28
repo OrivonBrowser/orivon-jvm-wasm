@@ -1,0 +1,3 @@
+before
+hook after the failure
+[exit 1]

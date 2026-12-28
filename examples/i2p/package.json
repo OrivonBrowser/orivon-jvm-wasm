@@ -1,0 +1,29 @@
+{
+  "name": "i2p-router",
+  "private": true,
+  "version": "2.14.1",
+  "description": "The Java I2P router, unchanged, in a tab. fetch.sh makes the i2p folder.",
+  "devDependencies": {
+    "orivon-jvm-wasm": "*",
+    "orivon-sdk": "*"
+  },
+  "orivon-jvm": {
+    "jar": "i2p/start.jar",
+    "files": ["i2p"],
+    "nativeLibraries": "optional",
+    "single": true,
+    "show": "http://localhost:7657/",
+    "vmArgs": [
+      "-Djava.awt.headless=true",
+      "-Djbigi.enable=false",
+      "-Di2p.dir.base=/orivon/app/i2p",
+      "-Di2p.dir.config=/orivon/app/i2p-data",
+      "-Di2p.dir.temp=/dev/shm"
+    ],
+    "net": {
+      "tcp": { "connect": ["*:*"], "listen": { "local": ["7657", "4444"], "network": ["9000-31000"] } },
+      "udp": { "bind": { "network": ["9000-31000"] }, "send": ["*:*"] },
+      "concurrentSockets": 512
+    }
+  }
+}
