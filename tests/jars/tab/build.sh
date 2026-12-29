@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # build.sh <folder>: tab.jar in it, from Main.java, for Java 17, by the desktop javac (DESKTOP_JAVA, else the one on PATH).
 set -euo pipefail
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS JDK_JAVA_OPTIONS

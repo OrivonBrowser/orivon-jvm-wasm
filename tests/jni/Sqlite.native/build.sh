@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # build.sh <out.so>: sqlite-jdbc's native library (its NativeDB.c over SQLite, with the options of its Makefile) for this Java.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); . "$here/../fetch-source.sh"

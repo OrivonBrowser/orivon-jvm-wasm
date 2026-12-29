@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # launch.sh <root> <seconds> <java arguments>...: one start of Java, for run.sh and jtreg/run.py, the one place that knows how.
 # <root> holds app/ (what is run), work/ (the working folder), tmp/ and home/. In an argument, @APP@ is where app/ is seen.
 # With LAUNCH_JAVA that command runs here, in this machine's own file system; without it ours runs on the WASIX host, where

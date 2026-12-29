@@ -26,5 +26,5 @@ if [ -n "${FUZZ_CMD:-}" ]; then
   if [ -n "$told" ]; then echo "java -version compiles $made methods, and $refused not"; [ "$made" -gt $((refused * 20)) ] || { echo "the compiler does not work" >&2; exit 2; }; fi
 fi
 # Desktop Java as the engine gets the options FuzzRun.host gives the desktop Java it is held to, or last bits of Math and some stack traces differ.
-[ -n "${FUZZ_CMD:-}" ] || export FUZZ_PROPS="-XX:-OmitStackTraceInFastThrow -XX:+UnlockDiagnosticVMOptions -XX:-UseLibmIntrinsic -XX:DisableIntrinsic=_dsinh,_dtanh,_dcbrt,_arraycopy ${FUZZ_PROPS:-}"
+[ -n "${FUZZ_CMD:-}" ] || export FUZZ_PROPS="-XX:-OmitStackTraceInFastThrow -XX:+UnlockDiagnosticVMOptions -XX:+IgnoreUnrecognizedVMOptions -XX:-UseLibmIntrinsic -XX:DisableIntrinsic=_dsin,_dcos,_dtan,_dlog,_dlog10,_dexp,_dpow,_dsinh,_dtanh,_dcbrt,_arraycopy ${FUZZ_PROPS:-}"
 exec env FUZZ_CMD="${FUZZ_CMD:-$JDK/bin/java}" "$JDK/bin/java" ${TMPDIR:+-Djava.io.tmpdir="$TMPDIR"} -XX:ErrorFile="${TMPDIR:-/tmp}/jit-fuzz-hs_err_%p.log" -Dfuzz.build="$B" -cp "$B/tool" FuzzRun "$@"

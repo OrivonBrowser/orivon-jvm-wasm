@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # build.sh <out.so>: snappy-java's native library (its two .cpp files over Snappy and bitshuffle) for this Java.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); . "$here/../fetch-source.sh"
