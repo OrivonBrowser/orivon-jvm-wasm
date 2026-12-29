@@ -72,7 +72,7 @@ public class FuzzRun {
 
   static Result host(Path classes, String how, String[] extra, String mode, List<String> progs) throws Exception {
     return exec(TIMEOUT, list(JAVA, CRASH, words(how), "-Xmx256m", "-XX:+UseSerialGC", "-Xmn2m", "-XX:-OmitStackTraceInFastThrow",
-      "-XX:+UnlockDiagnosticVMOptions", "-XX:-UseLibmIntrinsic", "-XX:DisableIntrinsic=_dsinh,_dtanh,_dcbrt,_arraycopy",  // Math.sin and the like: fdlibm's bits, as in WjASM; C2 leaves System.arraycopy out of some traces
+      "-XX:+UnlockDiagnosticVMOptions", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseLibmIntrinsic", "-XX:DisableIntrinsic=_dsin,_dcos,_dtan,_dlog,_dlog10,_dexp,_dpow,_dsinh,_dtanh,_dcbrt,_arraycopy",  // Math.sin and the like: fdlibm's bits, as in WjASM (the first option is x86's alone); C2 leaves System.arraycopy out of some traces
       COMMON, extra, "-cp", classes.toString(), "Rt", mode, progs));
   }
   /** FUZZ_CMD: the words before java's arguments, {dir} the folder of the classes; FUZZ_CP: that folder as the engine sees it. */
