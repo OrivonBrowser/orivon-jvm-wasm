@@ -1,0 +1,75 @@
+room for the bar: true, field below it: true
+order: true
+-- an item by the mouse
+action Open... modifiers=16 source=Open...
+closed: Open... hidden
+-- a disabled item does nothing and stays open
+after it: Open... shown
+released 1
+a click elsewhere closes it: Open... hidden
+-- a checked item
+item Checked change=2 state=false
+item Checked change=1 state=true
+-- a submenu
+open: Open... shown One shown Two shown
+action second modifiers=16 source=Two
+-- pressed, dragged and released
+now: Open... hidden Cut shown
+action Copy modifiers=16 source=Edit
+-- the same menu twice closes it
+now: Open... hidden
+-- the menu's own listener hears its items
+action Cut modifiers=16 source=Edit
+-- the help menu
+action About modifiers=16 source=About
+-- shortcuts
+key Ctrl
+key O
+action Open... modifiers=2 source=Open...
+key Ctrl
+key D
+key Ctrl
+key T
+key Ctrl
+key Shift
+key T
+action second modifiers=3 source=Two
+key Ctrl
+key P
+-- the keyboard: F10, right, down, enter
+key F10
+now: Open... shown Cut hidden
+now: Open... hidden Cut shown
+action Copy modifiers=0 source=Edit
+-- into a submenu and back
+now: Open... hidden One hidden
+now: Open... shown One hidden
+action Open... modifiers=0 source=Open...
+key Down
+key Enter
+-- escape
+now: Open... hidden
+key A
+-- a popup
+pressed 3 popup
+the field lost the focus
+now: First shown Second shown
+action Second modifiers=16 source=Second
+now: First hidden
+pressed 3 popup
+action First modifiers=0 source=Popup
+pressed 3 popup
+now: First hidden
+-- changed while it is open
+now: Late shown Open another shown
+action Disabled modifiers=16 source=Disabled
+action Late modifiers=16 source=Late
+item Checked change=1 state=true
+now: Open another shown
+-- menus added and removed
+action Deep modifiers=16 source=Deep
+action Deep modifiers=16 source=Deep
+disabled: Open another hidden
+pressed 1
+released 1
+without a bar: true, field at the top: true

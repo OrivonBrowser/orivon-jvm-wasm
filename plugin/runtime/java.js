@@ -6,10 +6,15 @@ import { LaterChild } from './start-later.js'
 /** Where the shim has the app's files (orivon-shim, VIRTUAL_ROOT): a file a program is given stands below it. */
 export const APP_FILES = '/orivon/app'
 
-/** What the start puts before the app's own arguments, which win. */
-export const DEFAULTS = ['-XX:+UseSerialGC', '-Xmx512m', '-Xss1m', '-XX:-UsePerfData']
+/**
+ * What the start puts before the app's own arguments, which win. The serial collector is the program's own default: named here
+ * it would end a Java that is given another one in JAVA_TOOL_OPTIONS or a file of options.
+ */
+export const DEFAULTS = ['-Xmx512m', '-Xss1m', '-XX:-UsePerfData']
 
 export const NOT_ALLOWED = 'Java was not started: this site was not allowed what it asks for. Answer the question to start it, or press the key beside the address to allow it.'
+
+export const NO_FILES = 'Java was not started: this site was not allowed to store files, which Java needs. Press the key beside the address to allow it.'
 
 export const NOT_BUILT = 'orivon-jvm-wasm: this site was built without Java. Build it with "orivon-sdk build" (or start), with orivon-jvm-wasm in package.json'
 
@@ -28,11 +33,19 @@ export const normalize = (path) => {
 
 const resolve = (base, path) => normalize(path.startsWith('/') ? path : `${base}/${path}`)
 
-/** The arguments Java is given: two collectors end it, so one the app names takes the place of ours. */
-export function argumentsOf (data, args) {
+/**
+ * The arguments Java is given. A default is left out where the app's own options say it another way: in the environment, whose options Java
+ * reads before its arguments, or as a share of the memory, which an -Xmx would silence.
+ */
+export function argumentsOf (data, args, env = {}) {
   const own = [...(data.vmArgs ?? []), ...args]
-  const collector = own.some((arg) => /^-XX:\+Use\w*GC$/.test(arg))
-  return [...DEFAULTS.filter((arg) => !(collector && arg === '-XX:+UseSerialGC')), ...own]
+  const around = `${env.JAVA_TOOL_OPTIONS ?? ''} ${env.JDK_JAVA_OPTIONS ?? ''}`.split(/\s+/)
+  const said = {
+    '-Xmx512m': own.some((arg) => /^-XX:(?:Min|Max)RAMPercentage=/.test(arg)) || around.some((arg) => /^-(?:Xmx|XX:MaxHeapSize=|XX:(?:Min|Max)RAMPercentage=)/.test(arg)),
+    '-Xss1m': around.some((arg) => /^-(?:Xss|XX:ThreadStackSize=)/.test(arg)),
+    '-XX:-UsePerfData': around.includes('-XX:+UsePerfData')
+  }
+  return [...DEFAULTS.filter((arg) => !said[arg]), ...own]
 }
 
 /** Each path an argument names: itself, and each part of a class path. */
@@ -94,7 +107,7 @@ export function startOf (data, args, options = {}, origin = globalThis.location?
     PWD: cwd,
     ...(windows ? { ORIVON_JVM_WINDOWS: '1' } : {})
   }
-  const list = argumentsOf(data, args.map(String))
+  const list = argumentsOf(data, args.map(String), env)
   const { windows: shown, shell, stdio, argv0, inPage, ...rest } = options
   const url = (file) => ({ ...file, url: new URL(file.url, origin).pathname })
   const files = filesOf(data, cwd, list)
@@ -107,9 +120,19 @@ export function startOf (data, args, options = {}, origin = globalThis.location?
       cwd,
       env,
       stdio: stdioOf(stdio),
-      inPage: { sha256: data.program.sha256, files: files.map(url) }
+      // Where the program finds itself (`/proc/self/exe`): a Java that starts itself again by that path finds its home
+      // beside it. A host before orivon-shim 0.15.0 does not read it, and names the address of the site's file.
+      inPage: { path: `${data.home}/bin/java`, sha256: data.program.sha256, files: files.map(url) }
     }
   ]
+}
+
+/** Whether `cwd`, named by the app, is missing: the host would make it for a program in a page, and Node fails the start. */
+export function missingCwd (data, cwd, isFolder) {
+  if (!cwd.startsWith(`${data.appPath}/`)) return false
+  const within = cwd.slice(data.appPath.length + 1)
+  const shipped = [...(data.jars ?? []), ...(data.read ?? []), ...(data.writable ?? [])].some(({ path }) => path.startsWith(`${within}/`))
+  return !shipped && !isFolder(cwd)
 }
 
 /** A folder of `element`, or one over the whole page, for the windows of a program. */
@@ -122,21 +145,24 @@ function windowPlace (windows) {
 }
 
 /**
- * Why a page that is not cross-origin isolated was not started, or undefined where this is not the reason: the site asks for
- * it and the person allowed nothing of what it asks. A site that does not ask is left to the shim, which says to ask.
+ * Why Java would not start here, or undefined where this is not the reason. A page that is not cross-origin isolated was
+ * refused where the site asks for isolation and the person allowed nothing of what it asks; a site that does not ask is left
+ * to the shim, which says to ask. One whose network is allowed and whose files are not is isolated, and Java would end
+ * for want of its own files ("Failed setting boot class path").
  */
 export async function notAllowed () {
   const app = globalThis.orivon?.app
-  if (globalThis.crossOriginIsolated !== false || app === undefined) return undefined
+  if (app === undefined) return undefined
   const [manifest, grants] = await Promise.all([app.manifest(), app.grants()]).catch(() => [])
-  return manifest?.crossOriginIsolated === true && grants?.length === 0 ? NOT_ALLOWED : undefined
+  if (globalThis.crossOriginIsolated === false) return manifest?.crossOriginIsolated === true && grants?.length === 0 ? NOT_ALLOWED : undefined
+  return manifest?.capabilities?.fs !== undefined && grants !== undefined && !grants.some((grant) => grant.capability === 'fs') ? NO_FILES : undefined
 }
 
 /**
  * `java(args, options)`: a `ChildProcess`. `show(stream, element)` draws the windows where `options.windows` or the
  * project's "show": "window" asks for them; the element is gone when Java ends. `fs` is the app's `fs.promises`.
  */
-export function createJava (data, spawn, show, fs) {
+export function createJava (data, spawn, show, fs, isFolder = () => true) {
   return function java (args = [], options = {}) {
     if (data === null || data === undefined) throw new Error(NOT_BUILT)
     const [command, list, asked] = startOf(data, args, options)
@@ -148,9 +174,14 @@ export function createJava (data, spawn, show, fs) {
     const inPage = { ...asked.inPage, files, ...(answered ? {} : { ahead: true }) }
     const make = () => spawn(command, list, { ...asked, inPage })
     // Without isolation the start fails: a site that was refused says so, which only an answer of the browser can tell.
-    const child = globalThis.crossOriginIsolated === false && globalThis.orivon?.app !== undefined
+    const lost = options.cwd !== undefined && missingCwd(data, asked.cwd, isFolder)
+    const child = lost
+      ? new LaterChild(Promise.reject(new Error(`cwd ${asked.cwd} is no folder`)), [command, list, asked], null)
+      : globalThis.crossOriginIsolated === false && globalThis.orivon?.app !== undefined
       ? new LaterChild(notAllowed().then((why) => { if (why !== undefined) throw new Error(why); return make }), [command, list, asked])
       : make()
+    // Said where the app's code started it: a start is not held back to ask, as `child.pid` is there at once.
+    child.once('exit', (code) => { if (code) void notAllowed().then((why) => { if (why !== undefined) console.error(why) }) })
     const windows = options.windows ?? (data.show === 'window' ? true : undefined)
     if (windows !== undefined && windows !== false && show !== undefined && typeof document !== 'undefined') {
       const place = windowPlace(windows)

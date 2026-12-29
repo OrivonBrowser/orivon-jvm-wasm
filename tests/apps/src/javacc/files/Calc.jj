@@ -1,0 +1,10 @@
+options { STATIC = false; }
+PARSER_BEGIN(Calc)
+public class Calc { }
+PARSER_END(Calc)
+SKIP : { " " | "\t" }
+TOKEN : { < NUM: (["0"-"9"])+ > | < EOL: "\n" > }
+long line() : { long v; } { v = sum() <EOL> { return v; } }
+long sum() : { long v, w; } { v = prod() ( "+" w = prod() { v += w; } | "-" w = prod() { v -= w; } )* { return v; } }
+long prod() : { long v, w; } { v = atom() ( "*" w = atom() { v *= w; } )* { return v; } }
+long atom() : { Token t; long v; } { t = <NUM> { return Long.parseLong(t.image); } | "(" v = sum() ")" { return v; } }

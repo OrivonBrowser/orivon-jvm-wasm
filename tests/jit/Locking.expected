@@ -1,0 +1,37 @@
+aA {13=300, 4=300}
+synchronized aA {13=300, 4=300}
+abBA {121=288, 40=300, IllegalMonitorStateException=12}
+synchronized abBA {121=288, 40=300, IllegalMonitorStateException=12}
+abAB {121=288, 40=300, IllegalMonitorStateException=12}
+synchronized abAB {121=288, 40=300, IllegalMonitorStateException=12}
+aaAA {121=300, 40=300}
+synchronized aaAA {121=300, 40=300}
+aabAbBAB {3280=300, 9841=288, IllegalMonitorStateException=12}
+synchronized aabAbBAB {3280=300, 9841=288, IllegalMonitorStateException=12}
+a {IllegalMonitorStateException=600}
+synchronized a {IllegalMonitorStateException=600}
+ab {IllegalMonitorStateException=600}
+synchronized ab {IllegalMonitorStateException=600}
+aB {13=96, 4=100, IllegalMonitorStateException=404}
+synchronized aB {13=96, 4=100, IllegalMonitorStateException=404}
+A {IllegalMonitorStateException=600}
+synchronized A {IllegalMonitorStateException=600}
+aAA {IllegalMonitorStateException=600}
+synchronized aAA {IllegalMonitorStateException=600}
+aAaA {121=300, 40=300}
+synchronized aAaA {121=300, 40=300}
+ababABAB {3280=300, 9841=288, IllegalMonitorStateException=12}
+synchronized ababABAB {3280=300, 9841=288, IllegalMonitorStateException=12}
+arA {13=300, IllegalMonitorStateException=300}
+synchronized arA {13=300, IllegalMonitorStateException=300}
+abrBA {121=300, IllegalMonitorStateException=300}
+synchronized abrBA {121=300, IllegalMonitorStateException=300}
+aAr {1=300, 13=300}
+synchronized aAr {1=300, 13=300}
+abAaBA {1093=288, 364=300, IllegalMonitorStateException=12}
+synchronized abAaBA {1093=288, 364=300, IllegalMonitorStateException=12}
+aaaaaaaabbbbbbbbAAAAAAAABBBBBBBB {-250667200=300, -752001599=288, IllegalMonitorStateException=12}
+synchronized aaaaaaaabbbbbbbbAAAAAAAABBBBBBBB {-250667200=300, -752001599=288, IllegalMonitorStateException=12}
+contended 16000 16000 27435432 [6407771, 6407771, 6407771, 6407771] false
+by turns 1200 [7933044136695616088, -4970234864895980712, 573230207221974104]
+ended 138

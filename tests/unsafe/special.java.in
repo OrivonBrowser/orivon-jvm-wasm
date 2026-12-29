@@ -1,0 +1,70 @@
+    static final class Init { static int v; static { System.out.println("Init initialised"); v = 4; } }
+    static class NoCtor { int a = 5; String b; NoCtor(int x) { System.out.println("constructor ran"); } }
+    static long sum(Object base, long off, int n) { long h = 0; for (int q = 0; q < n; q++) h = h * 31 + U.getByte(base, off + q); return h; }
+    static void special() throws Throwable {
+        long a = U.allocateMemory(100), h = 0;
+        U.setMemory(a, 100, (byte) 7);
+        for (int q = 0; q < 100; q++) U.putByte(a + q, (byte) q);
+        a = U.reallocateMemory(a, 100000);
+        System.out.println("realloc " + sum(null, a, 100));
+        for (int i = 0; i < 5000; i++) {
+            U.setMemory(null, a + 200, 64 + (i % 7), (byte) i);
+            U.copyMemory(a, a + 1000, 50);
+            U.copyMemory(null, a, aByte, slot(byte[].class, 0), 40);
+            U.copyMemory(aByte, slot(byte[].class, 0), null, a + 2000, 40);
+            U.copyMemory(a + 2000, a + 2003, 30);
+            U.copySwapMemory(a, a + 3000, 40, 2);
+            U.copySwapMemory(null, a, null, a + 3100, 40, 4);
+            U.copySwapMemory(a, a + 3200, 40, 8);
+            h = h * 31 + sum(null, a + 200, 70) + sum(null, a + 1000, 50) + sum(null, a + 2000, 40) + sum(null, a + 3000, 40) + sum(null, a + 3100, 40) + sum(null, a + 3200, 40);
+        }
+        System.out.println("memory " + h);
+        for (long[] bad : new long[][] {{-1, 0}, {1L << 62, 0}}) {
+            try { U.allocateMemory(bad[0]); System.out.println("allocated " + bad[0]); }
+            catch (IllegalArgumentException e) { System.out.println("allocate " + bad[0] + " IllegalArgumentException"); }
+            catch (OutOfMemoryError e) { System.out.println("allocate " + bad[0] + " OutOfMemoryError"); }
+        }
+        try { U.allocateMemory(3L << 30); System.out.println("3 GB given"); } catch (OutOfMemoryError e) { System.out.println("3 GB refused"); }
+        U.freeMemory(a); U.freeMemory(0);
+        System.out.println("allocate 0 " + U.allocateMemory(0));
+        System.out.println("shouldBeInitialized " + U.shouldBeInitialized(Init.class));
+        U.ensureClassInitialized(Init.class);
+        System.out.println("then " + U.shouldBeInitialized(Init.class));
+        for (int i = 0; i < 3000; i++) { NoCtor n = (NoCtor) U.allocateInstance(NoCtor.class); h += n.a + (n.b == null ? 1 : 0); }
+        System.out.println("allocateInstance " + h);
+        try { U.allocateInstance(Runnable.class); } catch (InstantiationException e) { System.out.println("allocateInstance of an interface: InstantiationException"); }
+        h = 0;
+        for (int i = 0; i < 3000; i++) {
+            for (Class<?> c : new Class<?>[] {boolean.class, byte.class, char.class, short.class, int.class, long.class, float.class, double.class}) {
+                Object arr = U.allocateUninitializedArray(c, i % 9);
+                h = h * 31 + Array.getLength(arr) + arr.getClass().getName().hashCode();
+            }
+        }
+        System.out.println("allocateUninitializedArray " + h);
+        for (Class<?> c : new Class<?>[] {boolean[].class, byte[].class, char[].class, short[].class, int[].class, long[].class, float[].class, double[].class, Object[].class, String[].class, int[][].class})
+            System.out.println("scale " + c.getSimpleName() + " " + (c == Object[].class || c == String[].class || c == int[][].class ? U.arrayIndexScale(c) > 0 ? "some" : "none" : "" + U.arrayIndexScale(c)) + " base " + (U.arrayBaseOffset(c) > 0));
+        try { U.arrayBaseOffset(String.class); System.out.println("no"); } catch (Throwable e) { System.out.println("arrayBaseOffset of String: " + e.getClass().getSimpleName()); }
+        System.out.println("static " + (U.getInt(SB, S_Int) == Holder.sInt) + " reflect " + (U.objectFieldOffset(field("fInt")) == F_Int));
+        System.out.println("base " + (U.staticFieldBase(field("sReference")) == SB));
+        System.out.println("address size is " + (U.addressSize() == 4 || U.addressSize() == 8) + " page " + (U.pageSize() >= 4096) + " big " + U.isBigEndian() + " unaligned " + U.unalignedAccess());
+        System.out.println("line " + (U.dataCacheLineFlushSize() >= 0));
+        double[] load = new double[3];
+        System.out.println("load " + (U.getLoadAverage(load, 3) <= 3));
+        for (int i = 0; i < 20000; i++) { U.loadFence(); U.storeFence(); U.fullFence(); U.loadLoadFence(); U.storeStoreFence(); }
+        System.out.println("fences");
+        U.unpark(Thread.currentThread()); U.park(false, 0);
+        long t0 = System.nanoTime(); U.park(false, 30_000_000); System.out.println("parked " + (System.nanoTime() - t0 >= 20_000_000));
+        t0 = System.currentTimeMillis(); U.park(true, t0 + 30); System.out.println("parked until " + (System.currentTimeMillis() - t0 >= 20));
+        Thread p = new Thread(() -> { U.park(false, 0); System.out.println("unparked"); }); p.start(); Thread.sleep(50); U.unpark(p); p.join();
+        for (int i = 0; i < 2000; i++) try { U.throwException(new java.io.IOException("x" + i)); } catch (Throwable e) { if (!(e instanceof java.io.IOException) || !e.getMessage().equals("x" + i)) throw e; }
+        System.out.println("throwException");
+        byte[] code = Main.class.getResourceAsStream("Main$Init.class").readAllBytes();
+        Class<?> d = U.defineClass("Main$Init", code, 0, code.length, new ClassLoader() {}, null);
+        System.out.println("defineClass " + d.getName() + " " + (d != Init.class));
+        d = U.defineClass0("Main$Init", code, 0, code.length, new ClassLoader() {}, null);
+        System.out.println("defineClass0 " + d.getName());
+        java.nio.ByteBuffer b = java.nio.ByteBuffer.allocateDirect(16);
+        U.invokeCleaner(b);
+        System.out.println("cleaned");
+        try { U.invokeCleaner(java.nio.ByteBuffer.allocate(1)); } catch (IllegalArgumentException e) { System.out.println("heap buffer refused"); }
+    }

@@ -1,0 +1,260 @@
+
+JNIEXPORT void JNICALL Java_JniTable_init(JNIEnv *env, jclass cls, jclass base, jclass sub, jobject t) {
+    baseClass = F(NewGlobalRef)(env, base); subClass = F(NewGlobalRef)(env, sub); target = F(NewGlobalRef)(env, t);
+}
+static jlong mix1(jlong h, jlong v) { return h * 31 + v; }
+JNIEXPORT jlong JNICALL Java_JniTable_classes(JNIEnv *env, jclass cls, jint i, jclass string, jclass list, jobject s) {
+    jlong h = F(GetVersion)(env);
+    jclass o = F(FindClass)(env, i & 1 ? "java/lang/String" : "java/util/ArrayList");
+    h = mix1(h, F(IsSameObject)(env, o, i & 1 ? string : list));
+    jclass sup = F(GetSuperclass)(env, o);
+    h = mix1(h, F(IsAssignableFrom)(env, o, sup));
+    h = mix1(h, F(IsAssignableFrom)(env, sup, o));
+    h = mix1(h, F(GetSuperclass)(env, F(FindClass)(env, "java/lang/Object")) == NULL);
+    jclass got = F(GetObjectClass)(env, s);
+    h = mix1(h, F(IsInstanceOf)(env, s, got));
+    h = mix1(h, F(IsInstanceOf)(env, s, list));
+    h = mix1(h, F(IsInstanceOf)(env, NULL, list));
+    jclass none = F(FindClass)(env, "no/such/Class");
+    jthrowable t = F(ExceptionOccurred)(env);
+    F(ExceptionClear)(env);
+    h = mix1(h, (none == NULL) + 2 * (t != NULL));
+    F(FindClass)(env, "[[Ljava/lang/String;");
+    h = mix1(h, F(ExceptionCheck)(env));
+    return h;
+}
+JNIEXPORT jlong JNICALL Java_JniTable_reflected(JNIEnv *env, jclass cls, jint i, jobject m, jobject f, jobject c, jobject sf) {
+    jmethodID mid = F(FromReflectedMethod)(env, m), cid = F(FromReflectedMethod)(env, c);
+    jfieldID fid = F(FromReflectedField)(env, f), sfid = F(FromReflectedField)(env, sf);
+    jclass made = F(FindClass)(env, "JniTable$Made");
+    jobject o = F(NewObject)(env, made, cid);
+    jlong h = F(CallIntMethod)(env, o, mid, i);
+    h = mix1(h, F(GetIntField)(env, o, fid));
+    h = mix1(h, F(GetStaticIntField)(env, made, sfid));
+    jobject m2 = F(ToReflectedMethod)(env, made, mid, JNI_FALSE), c2 = F(ToReflectedMethod)(env, made, cid, JNI_FALSE);
+    jobject f2 = F(ToReflectedField)(env, made, fid, JNI_FALSE), sf2 = F(ToReflectedField)(env, made, sfid, JNI_TRUE);
+    jclass oc = F(FindClass)(env, "java/lang/Object");
+    jmethodID eq = F(GetMethodID)(env, oc, "equals", "(Ljava/lang/Object;)Z");
+    h = mix1(h, F(CallBooleanMethod)(env, m2, eq, m)); h = mix1(h, F(CallBooleanMethod)(env, c2, eq, c));
+    h = mix1(h, F(CallBooleanMethod)(env, f2, eq, f)); h = mix1(h, F(CallBooleanMethod)(env, sf2, eq, sf));
+    h = mix1(h, F(GetMethodID)(env, made, "nothing", "()V") == NULL); F(ExceptionClear)(env);
+    h = mix1(h, F(GetFieldID)(env, made, "nothing", "I") == NULL); F(ExceptionClear)(env);
+    h = mix1(h, F(GetStaticMethodID)(env, made, "nothing", "()V") == NULL); F(ExceptionClear)(env);
+    h = mix1(h, F(GetStaticFieldID)(env, made, "nothing", "I") == NULL); F(ExceptionClear)(env);
+    return h;
+}
+static jobject newv(JNIEnv *env, jclass k, jmethodID id, ...) { va_list ap; va_start(ap, id); jobject r = F(NewObjectV)(env, k, id, ap); va_end(ap); return r; }
+JNIEXPORT jlong JNICALL Java_JniTable_objects(JNIEnv *env, jclass cls, jint i, jclass made) {
+    static jmethodID ctor, how;
+    if (!ctor) { ctor = F(GetMethodID)(env, made, "<init>", "(IJDLjava/lang/String;)V"); how = F(GetMethodID)(env, made, "how", "()Ljava/lang/String;"); }
+    jstring s = F(NewStringUTF)(env, "q");
+    jlong h = 0;
+    jobject a = F(NewObject)(env, made, ctor, i, (jlong)i << 33, i * 0.5, s);
+    jobject b = newv(env, made, ctor, i, (jlong)i << 33, i * 0.5, s);
+    jvalue v[4]; v[0].i = i; v[1].j = (jlong)i << 33; v[2].d = i * 0.5; v[3].l = s;
+    jobject c = F(NewObjectA)(env, made, ctor, v);
+    jobject d = F(AllocObject)(env, made);
+    h = mix1(h, str_hash(env, F(CallObjectMethod)(env, a, how)));
+    h = mix1(h, str_hash(env, F(CallObjectMethod)(env, b, how)));
+    h = mix1(h, str_hash(env, F(CallObjectMethod)(env, c, how)));
+    h = mix1(h, F(CallObjectMethod)(env, d, how) == NULL);
+    jclass abs = F(FindClass)(env, "java/util/AbstractList");
+    jobject n = F(NewObject)(env, abs, F(GetMethodID)(env, abs, "<init>", "()V"));
+    h = mix1(h, n == NULL); F(ExceptionClear)(env);
+    return h;
+}
+JNIEXPORT void JNICALL Java_JniTable_pend(JNIEnv *env, jclass cls, jint how) {
+    jclass ae = F(FindClass)(env, "java/lang/ArithmeticException");
+    if (how == 0) F(ThrowNew)(env, ae, "from C \xc3\xa9");
+    if (how == 1) { F(ThrowNew)(env, ae, NULL); }
+    if (how == 2) { jthrowable t = (jthrowable)F(NewObject)(env, ae, F(GetMethodID)(env, ae, "<init>", "()V")); F(Throw)(env, t); }
+    if (how == 3) { F(ThrowNew)(env, ae, "first"); jthrowable t = F(ExceptionOccurred)(env); F(ExceptionClear)(env); F(Throw)(env, t); }
+}
+JNIEXPORT jlong JNICALL Java_JniTable_throwing(JNIEnv *env, jclass cls, jint i, jthrowable t) {
+    jlong h = F(Throw)(env, t);
+    h = mix1(h, F(ExceptionCheck)(env));
+    jthrowable got = F(ExceptionOccurred)(env);
+    h = mix1(h, F(IsSameObject)(env, got, t));
+    F(ExceptionClear)(env);
+    h = mix1(h, F(ExceptionCheck)(env));
+    h = mix1(h, F(ExceptionOccurred)(env) == NULL);
+    /* An exception thrown by Java code called from C, left and then cleared; natives may be called on with it cleared. */
+    jclass c = F(FindClass)(env, "java/lang/Integer");
+    jmethodID parse = F(GetStaticMethodID)(env, c, "parseInt", "(Ljava/lang/String;)I");
+    jint r = F(CallStaticIntMethod)(env, c, parse, F(NewStringUTF)(env, i & 1 ? "17" : "no"));
+    h = mix1(h, F(ExceptionCheck)(env));
+    F(ExceptionClear)(env);
+    return mix1(h, i & 1 ? r : 0);
+}
+JNIEXPORT void JNICALL Java_JniTable_describe(JNIEnv *env, jclass cls) {
+    F(ExceptionDescribe)(env);
+    F(ThrowNew)(env, F(FindClass)(env, "java/lang/RuntimeException"), "described");
+    F(ExceptionDescribe)(env);
+    printf("after describe pending %d\n", F(ExceptionCheck)(env)); fflush(stdout);
+    F(ExceptionClear)(env);
+}
+JNIEXPORT jlong JNICALL Java_JniTable_refs(JNIEnv *env, jclass cls, jint i, jobject o) {
+    jlong h = F(EnsureLocalCapacity)(env, 32);
+    h = mix1(h, F(PushLocalFrame)(env, 16));
+    jobject l = F(NewLocalRef)(env, o), g = F(NewGlobalRef)(env, l);
+    jobject w = F(NewWeakGlobalRef)(env, o);
+    h = mix1(h, F(IsSameObject)(env, l, o)); h = mix1(h, F(IsSameObject)(env, g, o)); h = mix1(h, F(IsSameObject)(env, w, o));
+    h = mix1(h, F(IsSameObject)(env, NULL, o)); h = mix1(h, F(IsSameObject)(env, NULL, NULL));
+    h = mix1(h, F(GetObjectRefType)(env, l)); h = mix1(h, F(GetObjectRefType)(env, g)); h = mix1(h, F(GetObjectRefType)(env, w)); h = mix1(h, F(GetObjectRefType)(env, NULL));
+    h = mix1(h, F(NewLocalRef)(env, NULL) == NULL);
+    F(DeleteLocalRef)(env, l); F(DeleteGlobalRef)(env, g); F(DeleteWeakGlobalRef)(env, w);
+    jobject kept = F(NewStringUTF)(env, "kept");
+    jobject out = F(PopLocalFrame)(env, kept);
+    h = mix1(h, str_hash(env, out));
+    return h;
+}
+JNIEXPORT jlong JNICALL Java_JniTable_manyRefs(JNIEnv *env, jclass cls, jint n, jobject o) {
+    jobject *g = malloc(n * sizeof *g), *w = malloc(n * sizeof *w);
+    jlong h = F(PushLocalFrame)(env, n);
+    for (int k = 0; k < n; k++) {
+        char s[24]; snprintf(s, sizeof s, "r%d", k);
+        jstring l = F(NewStringUTF)(env, s);
+        g[k] = F(NewGlobalRef)(env, l); w[k] = F(NewWeakGlobalRef)(env, l);
+    }
+    for (int k = 0; k < n; k += 997) h = mix1(h, F(IsSameObject)(env, g[k], w[k]));
+    F(PopLocalFrame)(env, NULL);
+    jclass sys = F(FindClass)(env, "java/lang/System");
+    F(CallStaticVoidMethod)(env, sys, F(GetStaticMethodID)(env, sys, "gc", "()V"));
+    for (int k = 0; k < n; k += 997) h = mix1(h, F(GetStringLength)(env, g[k]) * 10 + !F(IsSameObject)(env, w[k], NULL));
+    for (int k = 0; k < n; k++) { F(DeleteGlobalRef)(env, g[k]); F(DeleteWeakGlobalRef)(env, w[k]); }
+    free(g); free(w);
+    return h;
+}
+static jweak kept_weak;
+JNIEXPORT jlong JNICALL Java_JniTable_weak(JNIEnv *env, jclass cls, jint i, jobject o) {
+    jweak w = F(NewWeakGlobalRef)(env, o);
+    jlong h = F(IsSameObject)(env, w, o) * 10 + F(IsSameObject)(env, w, NULL);
+    F(DeleteWeakGlobalRef)(env, w);
+    return h;
+}
+JNIEXPORT void JNICALL Java_JniTable_weakKeep(JNIEnv *env, jclass cls, jobject o) { kept_weak = F(NewWeakGlobalRef)(env, o); }
+JNIEXPORT jlong JNICALL Java_JniTable_weakState(JNIEnv *env, jclass cls) {
+    if (F(IsSameObject)(env, kept_weak, NULL)) { return F(NewLocalRef)(env, kept_weak) == NULL ? 0 : 2; }
+    return 1;
+}
+JNIEXPORT jlong JNICALL Java_JniTable_strings(JNIEnv *env, jclass cls, jint i, jstring s) {
+    jsize n = F(GetStringLength)(env, s), u = F(GetStringUTFLength)(env, s);
+    jlong h = mix1(n, u);
+    h = mix1(h, F(GetStringUTFLengthAsLong)(env, s));
+    jboolean copy;
+    const jchar *cs = F(GetStringChars)(env, s, &copy);
+    for (jsize k = 0; k < n; k++) h = mix1(h, cs[k]);
+    jstring back = F(NewString)(env, cs, n);
+    F(ReleaseStringChars)(env, s, cs);
+    const char *us = F(GetStringUTFChars)(env, s, NULL);
+    for (jsize k = 0; k < u; k++) h = mix1(h, (unsigned char)us[k]);
+    jstring back2 = F(NewStringUTF)(env, us);
+    F(ReleaseStringUTFChars)(env, s, us);
+    h = mix1(h, F(GetStringLength)(env, back) * 1000 + F(GetStringLength)(env, back2));
+    jchar buf[500]; char ubuf[1500];
+    F(GetStringRegion)(env, s, 0, n, buf);
+    for (jsize k = 0; k < n; k++) h = mix1(h, buf[k]);
+    memset(ubuf, 0, sizeof ubuf);
+    F(GetStringUTFRegion)(env, s, 0, n, ubuf);
+    h = mix1(h, strlen(ubuf));
+    if (n > 2) { memset(ubuf, 0, sizeof ubuf); F(GetStringUTFRegion)(env, s, 1, n - 2, ubuf); for (char *p = ubuf; *p; p++) h = mix1(h, (unsigned char)*p); }
+    F(GetStringRegion)(env, s, n, 1, buf);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    F(GetStringUTFRegion)(env, s, -1, 1, ubuf);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    const jchar *cr = F(GetStringCritical)(env, s, NULL);
+    jlong sum = 0;
+    for (jsize k = 0; k < n; k++) sum += cr[k];
+    R(ReleaseStringCritical)(env, s, cr);
+    return mix1(h, sum);
+}
+JNIEXPORT jlong JNICALL Java_JniTable_objArrays(JNIEnv *env, jclass cls, jint i, jstring fill) {
+    jclass str = F(FindClass)(env, "java/lang/String");
+    jsize n = 1 + i % 17;
+    jobjectArray a = F(NewObjectArray)(env, n, str, fill);
+    jlong h = F(GetArrayLength)(env, a);
+    F(SetObjectArrayElement)(env, a, i % n, NULL);
+    for (jsize k = 0; k < n; k++) { jobject e = F(GetObjectArrayElement)(env, a, k); h = mix1(h, e == NULL ? -1 : F(IsSameObject)(env, e, fill)); }
+    F(SetObjectArrayElement)(env, a, 0, a);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    F(GetObjectArrayElement)(env, a, n);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    F(SetObjectArrayElement)(env, a, -1, fill);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    return h;
+}
+static jint JNICALL impl3(JNIEnv *env, jclass k, jint x) { return x * 3; }
+static jint JNICALL impl5(JNIEnv *env, jclass k, jint x) { return x * 5; }
+JNIEXPORT jlong JNICALL Java_JniTable_register(JNIEnv *env, jclass cls, jclass c, jint i) {
+    JNINativeMethod m = { "f", "(I)I", i & 1 ? (void *)impl3 : (void *)impl5 };
+    jlong h = F(RegisterNatives)(env, c, &m, 1);
+    jmethodID f = F(GetStaticMethodID)(env, c, "f", "(I)I");
+    h = mix1(h, F(CallStaticIntMethod)(env, c, f, 14));
+    h = mix1(h, F(UnregisterNatives)(env, c));
+    JNINativeMethod bad = { "nothing", "()V", (void *)impl3 };
+    h = mix1(h, F(RegisterNatives)(env, c, &bad, 1) != 0);
+    h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    return h;
+}
+JNIEXPORT jlong JNICALL Java_JniTable_monitors(JNIEnv *env, jclass cls, jint i, jobject o) {
+    jlong h = F(MonitorEnter)(env, o);
+    h = mix1(h, F(MonitorEnter)(env, o));
+    jclass th = F(FindClass)(env, "java/lang/Thread");
+    h = mix1(h, F(CallStaticBooleanMethod)(env, th, F(GetStaticMethodID)(env, th, "holdsLock", "(Ljava/lang/Object;)Z"), o));
+    h = mix1(h, F(MonitorExit)(env, o)); h = mix1(h, F(MonitorExit)(env, o));
+    jint r = F(MonitorExit)(env, o);
+    h = mix1(h, r < 0); h = mix1(h, F(ExceptionCheck)(env)); F(ExceptionClear)(env);
+    return h;
+}
+JNIEXPORT void JNICALL Java_JniTable_add(JNIEnv *env, jclass cls, jlongArray box, jobject lock, jint n) {
+    for (int k = 0; k < n; k++) {
+        F(MonitorEnter)(env, lock);
+        jlong v; F(GetLongArrayRegion)(env, box, 0, 1, &v); v++; F(SetLongArrayRegion)(env, box, 0, 1, &v);
+        F(MonitorExit)(env, lock);
+    }
+}
+JNIEXPORT jlong JNICALL Java_JniTable_vm(JNIEnv *env, jclass cls, jint i) {
+    JavaVM *vm; jlong h = F(GetJavaVM)(env, &vm);
+    void *e = NULL;
+    h = mix1(h, (*vm)->GetEnv(vm, &e, JNI_VERSION_1_8));
+    h = mix1(h, e == (void *)env);
+    h = mix1(h, (*vm)->GetEnv(vm, &e, 0x00990000));
+    h = mix1(h, (*vm)->AttachCurrentThread(vm, &e, NULL));
+    h = mix1(h, e == (void *)env);
+    h = mix1(h, (*vm)->AttachCurrentThreadAsDaemon(vm, &e, NULL));
+    h = mix1(h, (*vm)->DetachCurrentThread(vm) != 0);
+    return h;
+}
+JNIEXPORT jlong JNICALL Java_JniTable_direct(JNIEnv *env, jclass cls, jint i, jobject b) {
+    unsigned char *p = F(GetDirectBufferAddress)(env, b);
+    jlong h = F(GetDirectBufferCapacity)(env, b);
+    p[i & 255] = (unsigned char)i;
+    h = mix1(h, p[i & 255]);
+    static unsigned char own[64];
+    own[5] = (unsigned char)i;
+    jobject w = F(NewDirectByteBuffer)(env, own, 64);
+    h = mix1(h, F(GetDirectBufferAddress)(env, w) == own);
+    h = mix1(h, F(GetDirectBufferCapacity)(env, w));
+    jstring s = F(NewStringUTF)(env, "not a buffer");
+    h = mix1(h, F(GetDirectBufferAddress)(env, s) == NULL);
+    h = mix1(h, F(GetDirectBufferCapacity)(env, s));
+    return h;
+}
+JNIEXPORT jobject JNICALL Java_JniTable_wrapOwn(JNIEnv *env, jclass cls, jint n) {
+    char *p = calloc(n, 1); p[5] = 55; return F(NewDirectByteBuffer)(env, p, n);
+}
+JNIEXPORT jlong JNICALL Java_JniTable_module(JNIEnv *env, jclass cls, jclass c, jobject t) {
+    jobject m = F(GetModule)(env, c);
+    jclass mc = F(FindClass)(env, "java/lang/Module");
+    jstring name = F(CallObjectMethod)(env, m, F(GetMethodID)(env, mc, "getName", "()Ljava/lang/String;"));
+    return str_hash(env, name) * 31 + F(IsVirtualThread)(env, t) + 2 * F(IsVirtualThread)(env, NULL);
+}
+JNIEXPORT jclass JNICALL Java_JniTable_define(JNIEnv *env, jclass cls, jstring name, jobject loader, jbyteArray bytes) {
+    jsize n = F(GetArrayLength)(env, bytes);
+    jbyte *b = F(GetByteArrayElements)(env, bytes, NULL);
+    const char *s = F(GetStringUTFChars)(env, name, NULL);
+    jclass c = F(DefineClass)(env, s, loader, b, n);
+    F(ReleaseStringUTFChars)(env, name, s);
+    F(ReleaseByteArrayElements)(env, bytes, b, JNI_ABORT);
+    return c;
+}

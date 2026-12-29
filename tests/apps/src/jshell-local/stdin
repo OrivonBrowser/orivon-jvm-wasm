@@ -1,0 +1,21 @@
+int fib(int n) { return n < 2 ? n : fib(n-1) + fib(n-2); }
+fib(24)
+var m = new java.util.TreeMap<String,Integer>()
+for (var w : "a b c a b a".split(" ")) m.merge(w, 1, Integer::sum);
+m
+record P(String n, int a) {}
+new P("x", 3)
+interface Sh { double area(); }
+Sh s = () -> 2.5
+s.area()
+int y = undefinedThing + 1
+1/0
+java.util.stream.IntStream.range(0, 100000).parallel().filter(i -> i % 3 == 0).sum()
+enum C { R, G }
+C.valueOf("G")
+"""
+  text
+  block"""
+/list -start
+/vars
+/exit

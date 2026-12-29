@@ -5,7 +5,7 @@
 
 Without --java it is ours on the WASIX host (the same variables as ../run.sh). --record runs desktop Java and writes into
 list.txt whether each passed here. A test listed `fail` is not counted against ours. --choose <n> writes a new list:
-candidates spread over the areas, run on desktop Java until n of them pass.
+candidates spread over the areas, run on desktop Java until n of them pass. SHARD=<k>/<n> runs the k-th of n shares (from 1).
 
 The sources are $JTREG_SRC (a jdk source tree's test/ folder), else $JV_ROOT/jdksrc/test, else they are fetched from the
 pinned source in deps.json into ~/.cache/orivon-jtreg.
@@ -249,6 +249,9 @@ def main():
         listed = [(v, rel) for v, rel in listed if not parts or any(p in rel for p in parts)]
         if mode != 'record':
             listed = [(v, rel) for v, rel in listed if v == 'pass']
+        if os.environ.get('SHARD'):
+            k, n = map(int, os.environ['SHARD'].split('/'))
+            listed = listed[k - 1::n]
         results = list(zip(listed, pool.map(lambda x: one(src, x[1], out, 'ours' if mode == 'ours' else mode, java), listed)))
     ok = [rel for (_, rel), r in results if r == 'pass']
     for area in [*AREAS, 'other']:

@@ -1,0 +1,37 @@
+-- moved
+recognised: move
+target: enter, move true
+source: enter, move
+target: drop, true cargo
+source: end, true move
+-- over it and away, dropped on nothing
+recognised: move
+target: enter, move true
+source: enter, move
+target: exit
+source: exit
+source: end, false none
+-- refused
+recognised: move
+target: enter, move true
+source: end, false none
+target: exit
+-- escape
+recognised: move
+target: enter, move true
+source: enter, move
+source: exit
+source: end, false none
+target: exit
+-- a drag after it
+recognised: move
+target: enter, move true
+source: enter, move
+target: drop, true cargo
+source: end, true move
+-- text from field to field
+fields: [ text] [some]
+-- a row of a list
+list: [two, three, one]
+-- from one window into another
+list: [again, two, three, one] field: []

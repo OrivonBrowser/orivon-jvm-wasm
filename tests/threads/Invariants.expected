@@ -1,0 +1,50 @@
+synchronized 2 ok 8 ok 64 ok
+ReentrantLock 2 ok 8 ok 64 ok
+ReentrantLock fair 2 ok 8 ok 64 ok
+ReentrantLock tryLock 2 ok 8 ok 64 ok
+Semaphore 1 2 ok 8 ok 64 ok
+Semaphore 3 2 ok 8 ok 64 ok
+spin CAS 2 ok 8 ok 64 ok
+StampedLock write 2 ok 8 ok 64 ok
+StampedLock optimistic 2 ok 8 ok 64 ok
+ReentrantReadWriteLock 2 ok 8 ok 64 ok
+ReentrantReadWriteLock fair 2 ok 8 ok 64 ok
+StampedLock as ReadWriteLock 2 ok 8 ok 64 ok
+Condition 2 ok 8 ok 64 ok
+ArrayBlockingQueue 2 ok 8 ok 64 ok
+ArrayBlockingQueue fair 2 ok 8 ok 64 ok
+LinkedBlockingQueue 2 ok 8 ok 64 ok
+LinkedBlockingDeque 2 ok 8 ok 64 ok
+SynchronousQueue 2 ok 8 ok 64 ok
+SynchronousQueue fair 2 ok 8 ok 64 ok
+LinkedTransferQueue 2 ok 8 ok 64 ok
+PriorityBlockingQueue 2 ok 8 ok 64 ok
+DelayQueue 2 ok 8 ok 64 ok
+ConcurrentLinkedQueue 2 ok 8 ok 64 ok
+ConcurrentLinkedDeque 2 ok 8 ok 64 ok
+ConcurrentSkipListSet 2 ok 8 ok 64 ok
+ConcurrentHashMap 2 ok 8 ok 64 ok
+ConcurrentSkipListMap 2 ok 8 ok 64 ok
+CopyOnWriteArrayList 2 ok 8 ok 64 ok
+Atomics 2 ok 8 ok 64 ok
+Exchanger 2 ok 8 ok 64 ok
+CyclicBarrier 2 ok 8 ok 64 ok
+Phaser 2 ok 8 ok 64 ok
+Phaser tiered 2 ok 8 ok 64 ok
+CountDownLatch 2 ok 8 ok 64 ok
+Pool fixed 2 ok 8 ok 64 ok
+Pool cached 2 ok 8 ok 64 ok
+Pool stealing 2 ok 8 ok 64 ok
+Pool scheduled 2 ok 8 ok 64 ok
+Pool single 2 ok 8 ok 64 ok
+ThreadPoolExecutor full 2 ok 8 ok 64 ok
+Scheduled rate 2 ok 8 ok 64 ok
+ForkJoinPool 2 ok 8 ok 64 ok
+Parallel streams 2 ok 8 ok 64 ok
+CompletableFuture 2 ok 8 ok 64 ok
+Flow 2 ok 8 ok 64 ok
+LockSupport 2 ok 8 ok 64 ok
+Interrupts 2 ok 8 ok 64 ok
+Published objects 2 ok 8 ok 64 ok
+ThreadLocal 2 ok 8 ok 64 ok
+wrong 0

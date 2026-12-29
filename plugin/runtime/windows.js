@@ -10,6 +10,7 @@ const DECORATED = { top: 28, left: 4, bottom: 4, right: 4 };
 const NONE = { top: 0, left: 0, bottom: 0, right: 0 };
 const ICONIFIED = 1, MAXIMIZED = 6;
 const FRAME_KIND = 1;
+const CURSOR_PICTURE = 16; // of OP.CURSOR: the text is the picture's address
 const CLICKED_AFTER_MS = 500, CLICK_SLACK = 5, LONG_PRESS_MS = 500, TOUCH_SLACK = 10;
 const PRESSED = 501, RELEASED = 502, MOVED = 503, ENTERED = 504, EXITED = 505, DRAGGED = 506;
 const KEY_PRESSED = 401, KEY_RELEASED = 402;
@@ -19,8 +20,11 @@ const FILL_TRIES = 3;
 const ACTIVATION_MS = 1000;
 const MAX_SCALE = 400;
 
-const BUTTONS = [1, 2, 3]; // DOM button 0, 1, 2 -> Java's left, middle, right
-const BIT_OF = [1, 4, 2]; // ... and their bit in `buttons`
+const BUTTONS = [1, 2, 3, 4, 5]; // DOM button 0, 1, 2 -> Java's left, middle, right; 3, 4 -> back, forward
+const BIT_OF = [1, 4, 2, 8, 16]; // ... and their bit in `buttons`
+const JAVA_BIT_OF = [MOD.BUTTON1, MOD.BUTTON2, MOD.BUTTON3, MOD.BUTTON4, MOD.BUTTON5];
+const BARE_KIND = 3; // a window of JavaFX's that may be see-through: a popup with its shadow
+const SEEN_ALPHA = 128; // a fainter place of one is the window's below it
 
 function element(name, className, attributes = {}) {
   const node = document.createElement(name);
@@ -78,6 +82,7 @@ export function showWindows(stream, host, options = {}) {
 
   // ---- to Java ----
 
+  let locks = 0; // the keys that lock (seeLocks)
   let congested = false;
   let heldMove = null; // the newest mouse move while Java does not read
   let writable = true;
@@ -143,7 +148,7 @@ export function showWindows(stream, host, options = {}) {
       limits: null, onTop: false, opacity: 1, blocked: false, active: false, node, canvas, context: null, image: null, name: null, ratio: 1,
     };
     if (decorated) win.name = addFrame(win);
-    node.addEventListener('pointerleave', () => hover(null, win), { signal });
+    node.addEventListener('pointerleave', (event) => { if (pressed || windowUnder(event).win !== win) hover(null, win, event); }, { signal });
     windows.set(id, win);
     order.push(id);
     root.append(node);
@@ -167,9 +172,6 @@ export function showWindows(stream, host, options = {}) {
     frame.append(title);
     for (const edge of ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se']) frame.append(element('div', 'orv-edge', { 'data-edge': edge }));
     win.node.append(frame);
-    title.addEventListener('dblclick', (e) => {
-      if (win.resizable && !e.target.closest('button')) titleButton(win, 'max');
-    }, { signal });
     return name;
   }
 
@@ -202,7 +204,9 @@ export function showWindows(stream, host, options = {}) {
     const single = win === primary;
     const edge = insets(win);
     win.node.classList.toggle('orv-single', single);
-    win.node.classList.toggle('orv-fixed', !win.resizable || (win.state & MAXIMIZED) === MAXIMIZED);
+    win.node.classList.toggle('orv-fixed', !win.resizable);
+    // A maximised window keeps its button, which puts it back, and loses the edges.
+    win.node.classList.toggle('orv-maximized', (win.state & MAXIMIZED) === MAXIMIZED);
     const style = win.node.style;
     style.left = `${single ? -edge.left : win.x}px`;
     style.top = `${single ? -edge.top : win.y}px`;
@@ -390,7 +394,11 @@ export function showWindows(stream, host, options = {}) {
 
   function command({ op, window: id, a, b, c, d, text }) {
     if (op === OP.CREATE) return void createWindow(id, a, b);
-    if (op === OP.CURSOR) return void (root.dataset.cursor = a === -1 ? 'none' : CURSOR_NAMES[a] ?? 'default');
+    if (op === OP.CURSOR) {
+      const own = a === CURSOR_PICTURE && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(text ?? '');
+      if (own) root.style.setProperty('--orv-cursor', `url("${text}") ${b} ${c}, default`);
+      return void (root.dataset.cursor = own ? 'own' : a === -1 ? 'none' : CURSOR_NAMES[a] ?? 'default');
+    }
     if (op === OP.BEEP) return beep();
     if (op === OP.CLIPBOARD) {
       copied = text ?? '';
@@ -516,7 +524,8 @@ export function showWindows(stream, host, options = {}) {
           canvas.style.height = `${height / ratio}px`;
           sharpness(win);
         }
-        win.context ??= canvas.getContext('2d');
+        // clear() asks a popup for a pixel at every move over it.
+        win.context ??= canvas.getContext('2d', { willReadFrequently: win.kind === BARE_KIND });
         win.context.putImageData(win.image, x, y);
         win.node.classList.remove('orv-blank');
       }
@@ -531,10 +540,28 @@ export function showWindows(stream, host, options = {}) {
   let pressed = null; // {win, button, pointer}: the window that has the buttons
   let hovered = null;
   let drag = null; // a window's frame being moved or resized
+  let titlePress = null; // the last press of a title bar
   let click = { count: 0 };
   let middleAt = -1e9;
 
   const windowOf = (target) => (target instanceof Element ? windows.get(Number(target.closest('.orv-window')?.dataset.window)) : undefined);
+  /** Where the user points: the window and the element, below what a popup leaves clear of itself. */
+  function windowUnder(event) {
+    if (![...windows.values()].some((win) => win.kind === BARE_KIND && win.visible)) return { win: windowOf(event.target), target: event.target };
+    for (const target of root.getRootNode().elementsFromPoint(event.clientX, event.clientY)) {
+      if (!root.contains(target)) continue;
+      const win = windowOf(target);
+      if (!win || win.kind !== BARE_KIND || !clear(win, event)) return { win, target };
+    }
+    return { win: undefined, target: root };
+  }
+
+  function clear(win, event) {
+    if (!win.context || !win.canvas.width) return true;
+    const [x, y] = place(win, event);
+    return win.context.getImageData(Math.floor((x + 0.5) * win.ratio), Math.floor((y + 0.5) * win.ratio), 1, 1).data[3] < SEEN_ALPHA;
+  }
+
   const inCanvas = (target) => target instanceof Element && !target.closest('.orv-frame');
 
   function place(win, event) {
@@ -545,13 +572,19 @@ export function showWindows(stream, host, options = {}) {
     return [Math.floor((event.clientX - box.left) * sx + 0.01), Math.floor((event.clientY - box.top) * sy + 0.01)];
   }
 
+  /** The keys that lock, as the last event had them, for a program that asks: 1 capitals, 2 numbers, 4 scroll; 8: they are known. */
+  function seeLocks(event) {
+    if (event.getModifierState) locks = 8 | (event.getModifierState('CapsLock') ? 1 : 0) | (event.getModifierState('NumLock') ? 2 : 0) | (event.getModifierState('ScrollLock') ? 4 : 0);
+  }
+  for (const name of ['pointerdown', 'pointermove', 'keydown', 'keyup']) root.addEventListener(name, seeLocks, { signal, capture: true });
+
   function mouseModifiers(event, buttons = event.buttons) {
     return (event.shiftKey ? MOD.SHIFT : 0) | (event.ctrlKey ? MOD.CTRL : 0) | (event.metaKey ? MOD.META : 0)
-      | (event.altKey ? MOD.ALT : 0) | (buttons & 1 ? MOD.BUTTON1 : 0) | (buttons & 4 ? MOD.BUTTON2 : 0) | (buttons & 2 ? MOD.BUTTON3 : 0);
+      | (event.altKey ? MOD.ALT : 0) | BIT_OF.reduce((bits, bit, i) => (buttons & bit ? bits | JAVA_BIT_OF[i] : bits), 0);
   }
 
   function mouse(win, id, button, [x, y], modifiers, clicks = 0, popup = false) {
-    const data = [KIND.MOUSE, win.id, id, button, x, y, modifiers, clicks, popup ? 1 : 0];
+    const data = [KIND.MOUSE, win.id, id, button, x, y, modifiers, clicks, popup ? 1 : 0, locks];
     if ((id === MOVED || id === DRAGGED) && congested) return void (heldMove = eventMessage(data));
     send(data);
   }
@@ -596,12 +629,18 @@ export function showWindows(stream, host, options = {}) {
     mouse(win, RELEASED, button, place(win, event), 0, click.count);
   }
 
-  function frameDown(win, event) {
-    if (event.button !== 0 || event.target.closest('button')) return;
-    event.preventDefault();
+  function frameDown(win, event, target) {
+    if (event.button !== 0) return;
+    if (event.pointerType !== 'mouse') event.preventDefault();
     focusInput();
     send([KIND.FRAME, win.id]);
-    const edge = event.target.closest('.orv-edge')?.dataset.edge ?? '';
+    const edge = target.closest('.orv-edge')?.dataset.edge ?? '';
+    // Two presses of the title bar maximise and restore. Told apart here: the capture below takes a `dblclick`
+    // away from the title.
+    const again = !edge && titlePress && titlePress.win === win && event.timeStamp - titlePress.at <= CLICKED_AFTER_MS
+      && Math.abs(event.clientX - titlePress.x) <= CLICK_SLACK && Math.abs(event.clientY - titlePress.y) <= CLICK_SLACK;
+    titlePress = edge || again ? null : { win, at: event.timeStamp, x: event.clientX, y: event.clientY };
+    if (again && win.resizable) return titleButton(win, 'max');
     if (edge ? !win.resizable : (win.state & MAXIMIZED) === MAXIMIZED) return;
     drag = { win, edge, pointer: event.pointerId, fromX: event.clientX, fromY: event.clientY, start: { ...win }, pending: null, frame: 0 };
     try {
@@ -766,10 +805,11 @@ export function showWindows(stream, host, options = {}) {
     writeClipboard();
     touched = event.pointerType === 'touch';
     if (event.target === keyboardButton) return event.preventDefault();
-    const win = windowOf(event.target);
-    if (!win || event.target.closest('button')) return;
-    if (!inCanvas(event.target)) return frameDown(win, event);
-    event.preventDefault();
+    const { win, target } = windowUnder(event);
+    if (!win || event.target.closest('button') || target.closest('button')) return;
+    if (!inCanvas(target)) return frameDown(win, event, target);
+    // A mouse's own events are cancelled below: with this one cancelled the page would not get them.
+    if (event.pointerType !== 'mouse') event.preventDefault();
     if (event.pointerType !== 'touch') {
       input.style.left = `${event.clientX - root.getBoundingClientRect().left}px`;
       input.style.top = `${event.clientY - root.getBoundingClientRect().top}px`;
@@ -783,7 +823,7 @@ export function showWindows(stream, host, options = {}) {
     }
     if (event.pointerType === 'touch') return touchDown(win, event);
     if (event.button === 1) middleAt = event.timeStamp;
-    if (event.button > 2) return;
+    if (event.button >= BUTTONS.length) return;
     hover(win, null, event);
     mouseDown(win, BUTTONS[event.button], event);
   }, { signal });
@@ -792,7 +832,7 @@ export function showWindows(stream, host, options = {}) {
     if (drag) return dragged(event);
     if (event.pointerType === 'touch') return touchMove(event);
     // A second button pressed or released while one is down arrives as a move.
-    if (event.button >= 0 && event.button <= 2 && pressed) {
+    if (event.button >= 0 && event.button < BUTTONS.length && pressed) {
       if (event.buttons & BIT_OF[event.button]) mouseDown(pressed.win, BUTTONS[event.button], event);
       else mouseUp(BUTTONS[event.button], event);
       return;
@@ -803,8 +843,8 @@ export function showWindows(stream, host, options = {}) {
       hover(inside ? pressed.win : null, null, event);
       return mouse(pressed.win, DRAGGED, pressed.button, at, mouseModifiers(event));
     }
-    const win = windowOf(event.target);
-    const over = win && inCanvas(event.target) ? win : null;
+    const { win, target } = windowUnder(event);
+    const over = win && inCanvas(target) ? win : null;
     hover(over, null, event);
     if (over) mouse(over, MOVED, 0, place(over, event), mouseModifiers(event));
   }, { signal });
@@ -813,7 +853,7 @@ export function showWindows(stream, host, options = {}) {
     if (event.button === 1) middleAt = event.timeStamp;
     if (drag?.pointer === event.pointerId) return endDrag();
     if (event.pointerType === 'touch') return touchEnd(event, false);
-    if (event.button >= 0 && event.button <= 2) mouseUp(BUTTONS[event.button], event);
+    if (event.button >= 0 && event.button < BUTTONS.length) mouseUp(BUTTONS[event.button], event);
   }, { signal });
 
   root.addEventListener('pointercancel', (event) => {
@@ -823,8 +863,8 @@ export function showWindows(stream, host, options = {}) {
   }, { signal });
 
   root.addEventListener('wheel', (event) => {
-    const win = windowOf(event.target);
-    if (!win || !inCanvas(event.target) || event.ctrlKey) return; // Control is the browser's zoom
+    const { win, target } = windowUnder(event);
+    if (!win || !inCanvas(target) || event.ctrlKey) return; // Control is the browser's zoom
     event.preventDefault();
     let { deltaX, deltaY } = event;
     if (event.shiftKey && !deltaX) [deltaX, deltaY] = [deltaY, 0];
@@ -834,6 +874,13 @@ export function showWindows(stream, host, options = {}) {
   root.addEventListener('contextmenu', (event) => {
     if (windowOf(event.target)) event.preventDefault();
   }, { signal });
+  // The buttons back and forward are the program's over its windows: there they do not leave the page.
+  for (const name of ['mousedown', 'mouseup', 'auxclick']) {
+    root.addEventListener(name, (event) => {
+      const mine = windowOf(event.target) || pressed;
+      if (mine && (event.button > 2 || name === 'mousedown') && !event.target.closest?.('button')) event.preventDefault();
+    }, { signal });
+  }
   // Pictures are dragged by Java, not by the browser.
   root.addEventListener('dragstart', (event) => event.preventDefault(), { signal });
   keyboardButton.addEventListener('click', () => showKeyboard(input.getAttribute('inputmode') !== 'text' || focused() !== input), { signal });
@@ -846,7 +893,7 @@ export function showWindows(stream, host, options = {}) {
   let escapedAt = -1e9;
 
   function key(win, id, code, char, modifiers, location) {
-    send([KIND.KEY, win.id, id, code, char, modifiers, location]);
+    send([KIND.KEY, win.id, id, code, char, modifiers, location, locks]);
   }
 
   /** `all`: also those that no window has got yet, whose release will not be seen here. */

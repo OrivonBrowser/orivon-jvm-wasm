@@ -23,7 +23,7 @@ const EDGES = `
 .orv-edge[data-edge=ne] { right: 0; top: 0; width: 8px; height: 8px; cursor: ne-resize; }
 .orv-edge[data-edge=sw] { left: 0; bottom: 0; width: 8px; height: 8px; cursor: sw-resize; }
 .orv-edge[data-edge=se] { right: 0; bottom: 0; width: 8px; height: 8px; cursor: se-resize; }
-.orv-fixed .orv-edge { display: none; }`;
+.orv-fixed .orv-edge, .orv-maximized .orv-edge { display: none; }`;
 
 export const CSS = `
 .orv-windows { position: absolute; inset: 0; overflow: hidden; isolation: isolate; -webkit-user-select: none; user-select: none;
@@ -63,4 +63,5 @@ ${EDGES}
 .orv-error { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 1000002; padding: 10px; border: 2px solid #dc2626;
   border-radius: 6px; background: var(--orv-face); color: var(--orv-frame-text); -webkit-user-select: text; user-select: text; }
 ${Object.entries(CURSORS).map(([name, css]) => `.orv-windows[data-cursor=${name}] .orv-canvas { cursor: ${css}; }`).join('\n')}
+.orv-windows[data-cursor=own] .orv-canvas { cursor: var(--orv-cursor); }
 `;

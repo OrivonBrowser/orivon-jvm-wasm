@@ -1,0 +1,271 @@
+diff --git a/src/hotspot/cpu/zero/vm_version_zero.cpp b/src/hotspot/cpu/zero/vm_version_zero.cpp
+index ff7bce1..adbdc59 100644
+--- a/src/hotspot/cpu/zero/vm_version_zero.cpp
++++ b/src/hotspot/cpu/zero/vm_version_zero.cpp
+@@ -24,6 +24,7 @@
+  */
+ 
+ #include "asm/assembler.inline.hpp"
++#include "logging/log.hpp"
+ #include "memory/resourceArea.hpp"
+ #include "runtime/arguments.hpp"
+ #include "runtime/globals_extension.hpp"
+@@ -47,7 +48,9 @@ static bool orders_as_x86() {
+ 
+ void VM_Version::initialize() {
+ #ifdef __wasm__
+-  wasm_orders_weakly = WasmWeakMemory || !orders_as_x86();
++  const bool as_x86 = orders_as_x86();
++  wasm_orders_weakly = WasmWeakMemory || !as_x86;
++  log_info(os)("Memory: 0/0 says a processor that orders as %s; barriers are %s", as_x86 ? "x86" : "ARM", wasm_orders_weakly ? "in" : "out");
+   // The engine sees to these.
+   if (FLAG_IS_DEFAULT(UseUnalignedAccesses)) FLAG_SET_DEFAULT(UseUnalignedAccesses, true);
+ #else
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index bf017b9..2263ee4 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -406,6 +406,10 @@ int ZeroInterpreter::native_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   // Get the signature handler
+   InterpreterRuntime::SignatureHandler *handler; {
+     address handlerAddr = method->signature_handler();
++#ifdef __wasm__
++    // Written after the function's address, which is read below.
++    if (wasm_orders_weakly) OrderAccess::loadload();
++#endif
+     if (handlerAddr == nullptr) {
+       CALL_VM_NOCHECK(InterpreterRuntime::prepare_native_call(thread, method));
+       if (HAS_PENDING_EXCEPTION)
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index 90c4cf5..ea13ebe 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -301,6 +301,16 @@ JRT_END
+ #define REWRITE_AT_PC(val) \
+     *pc = val;
+ 
++// Another thread rewrites a bytecode once its entry is resolved. Whoever finds the new
++// bytecode may still have read the entry as it was before, where memory is ordered
++// weakly: so it looks for the mark that is written last, and takes the rest after it.
++// For a write to a field too it is the mark for reading: a final field may never get the one for writing.
++#ifdef __wasm__
++#define RESOLVED_BEFORE(entry, code) if (wasm_orders_weakly) while (!entry->is_resolved(code)) {}
++#else
++#define RESOLVED_BEFORE(entry, code)
++#endif
++
+ #define METHOD istate->method()
+ #define GET_METHOD_COUNTERS(res)
+ // Without a poll here, a loop that calls no method would hold up every
+@@ -2559,6 +2569,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_agetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2574,6 +2585,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_bgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2588,6 +2600,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_cgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2602,6 +2615,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_dgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2617,6 +2631,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_fgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2631,6 +2646,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_igetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2645,6 +2661,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_lgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2660,6 +2677,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_sgetfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = STACK_OBJECT(-1);
+@@ -2674,6 +2692,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_aputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2689,6 +2708,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_bputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2704,6 +2724,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_zputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2719,6 +2740,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_cputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2734,6 +2756,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_dputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-3);
+         CHECK_NULL(obj);
+@@ -2749,6 +2772,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_fputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2764,6 +2788,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_iputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2779,6 +2804,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_lputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-3);
+         CHECK_NULL(obj);
+@@ -2794,6 +2820,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_sputfield): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+ 
+         oop obj = STACK_OBJECT(-2);
+         CHECK_NULL(obj);
+@@ -2816,6 +2843,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_aaccess_0): {
+         u2 index = Bytes::get_native_u2(pc+2);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
+@@ -2833,6 +2861,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_iaccess_0): {
+         u2 index = Bytes::get_native_u2(pc+2);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
+@@ -2849,6 +2878,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_faccess_0): {
+         u2 index = Bytes::get_native_u2(pc+2);
+         ResolvedFieldEntry* entry = cp->resolved_field_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_getfield);
+         int field_offset = entry->field_offset();
+ 
+         oop obj = LOCALS_OBJECT(0);
+@@ -2865,6 +2895,7 @@ void BytecodeInterpreter::run(interpreterState istate) {
+       CASE(_fast_invokevfinal): {
+         u2 index = Bytes::get_native_u2(pc+1);
+         ResolvedMethodEntry* entry = cp->resolved_method_entry_at(index);
++        RESOLVED_BEFORE(entry, Bytecodes::_invokevirtual);
+ 
+         assert(entry->is_resolved(Bytecodes::_invokevirtual), "Should be resolved before rewriting");
+ 
+diff --git a/src/hotspot/share/oops/method.hpp b/src/hotspot/share/oops/method.hpp
+index 5276118..feaed5c 100644
+--- a/src/hotspot/share/oops/method.hpp
++++ b/src/hotspot/share/oops/method.hpp
+@@ -33,6 +33,7 @@
+ #include "oops/methodFlags.hpp"
+ #include "oops/oop.hpp"
+ #include "utilities/accessFlags.hpp"
++#include "runtime/orderAccess.hpp"
+ #include "utilities/align.hpp"
+ #include "utilities/growableArray.hpp"
+ #include "utilities/macros.hpp"
+@@ -113,7 +114,7 @@ class Method : public Metadata {
+   void set_wasm_entries(struct WasmEntry* entries)       { _wasm_entries = entries; }
+   struct WasmEntry* volatile* wasm_entries_addr()        { return &_wasm_entries; }
+   void* wasm_call() const                                { return _wasm_call; }
+-  void set_wasm_call(void* call)                         { _wasm_call = call; }
++  void set_wasm_call(void* call)                         { if (wasm_orders_weakly) OrderAccess::release(); _wasm_call = call; }
+   static ByteSize wasm_call_offset()                     { return byte_offset_of(Method, _wasm_call); }
+   int* wasm_calls_addr()                                 { return &_wasm_calls; }
+   int* wasm_loops_addr()                                 { return &_wasm_loops; }
+diff --git a/src/hotspot/share/runtime/javaThread.inline.hpp b/src/hotspot/share/runtime/javaThread.inline.hpp
+index 5b4556b..405215f 100644
+--- a/src/hotspot/share/runtime/javaThread.inline.hpp
++++ b/src/hotspot/share/runtime/javaThread.inline.hpp
+@@ -142,6 +142,8 @@ inline JavaThreadState JavaThread::thread_state() const    {
+   // Use membars when accessing volatile _thread_state. See
+   // Threads::create_vm() for size checks.
+   return AtomicAccess::load_acquire(&_thread_state);
++#elif defined(__wasm__)
++  return AtomicAccess::load_acquire(&_thread_state);
+ #else
+   return AtomicAccess::load(&_thread_state);
+ #endif
+@@ -154,6 +156,9 @@ inline void JavaThread::set_thread_state(JavaThreadState s) {
+   // Use membars when accessing volatile _thread_state. See
+   // Threads::create_vm() for size checks.
+   AtomicAccess::release_store(&_thread_state, s);
++#elif defined(__wasm__)
++  // On x86 the ordered store would be an exchange, and the plain one is as good.
++  if (wasm_orders_weakly) AtomicAccess::release_store(&_thread_state, s); else AtomicAccess::store(&_thread_state, s);
+ #else
+   AtomicAccess::store(&_thread_state, s);
+ #endif

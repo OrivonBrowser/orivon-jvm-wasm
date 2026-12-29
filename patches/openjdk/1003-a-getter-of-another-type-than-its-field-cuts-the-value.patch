@@ -1,0 +1,15 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index aa28d7e..cd8a5fe 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -645,6 +645,10 @@ int ZeroInterpreter::getter_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   if (!entry->is_resolved(Bytecodes::_getfield)) {
+     return normal_entry(method, 0, THREAD);
+   }
++  // A method may return an int field as a byte: its return bytecode cuts the value.
++  if (as_TosState(method->result_type()) != entry->tos_state()) {
++    return normal_entry(method, 0, THREAD);
++  }
+ 
+   ZeroStack* stack = thread->zero_stack();
+   intptr_t* topOfStack = stack->sp();

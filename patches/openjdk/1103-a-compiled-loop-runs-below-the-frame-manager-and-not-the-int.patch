@@ -1,0 +1,74 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index 03b6891..218f87c 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -215,6 +215,7 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+     } else {
+       assert(istate->msg() == BytecodeInterpreter::call_method ||
+              istate->msg() == BytecodeInterpreter::more_monitors ||
++             istate->msg() == BytecodeInterpreter::compiled_loop ||
+              istate->msg() == BytecodeInterpreter::throwing_exception,
+              "Should be one of these otherwise");
+     }
+@@ -274,6 +275,18 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+       // Resume the interpreter
+       istate->set_msg(BytecodeInterpreter::got_monitors);
+     }
++    else if (istate->msg() == BytecodeInterpreter::compiled_loop) {
++      int result;
++      {
++        ZeroStackLimitMark mark(stack);
++        result = WasmJit::enter_loop(istate);
++      }
++      fixup_after_potential_safepoint();
++      thread->reset_last_Java_frame();
++      // It goes on where the loop left the frame, which is where it was if nothing ran.
++      istate->set_msg(result == WasmJit::exception ? BytecodeInterpreter::method_resume
++                                                   : BytecodeInterpreter::deopt_resume2);
++    }
+     else if (istate->msg() == BytecodeInterpreter::return_from_method) {
+       // Copy the result into the caller's frame
+       result_slots = type2size[method->result_type()];
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index 8949741..ec00006 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -310,12 +310,11 @@ JRT_END
+       RETURN_SAFEPOINT;                                     \
+       if (!JVMTI_ENABLED && UseWasmJIT &&                   \
+           ++*METHOD->wasm_loops_addr() >= WasmJITLoopThreshold) { \
++        /* From the frame manager: what the loop calls would have \
++           this function's own frame below it at each level. */  \
+         DECACHE_STATE();                                    \
+-        int result = WasmJit::enter_loop(istate);           \
+-        if (result >= 0) {                                  \
+-          CACHE_STATE();                                    \
+-          if (result == WasmJit::exception) goto handle_exception; \
+-        }                                                   \
++        istate->set_msg(compiled_loop);                     \
++        return;                                             \
+       }                                                     \
+     }
+ 
+@@ -3334,6 +3333,7 @@ const char* BytecodeInterpreter::C_msg(BytecodeInterpreter::messages msg) {
+      case BytecodeInterpreter::throwing_exception:  return("throwing_exception");
+      case BytecodeInterpreter::popping_frame:  return("popping_frame");
+      case BytecodeInterpreter::do_osr:  return("do_osr");
++     case BytecodeInterpreter::compiled_loop:  return("compiled_loop");
+      // deopt
+      case BytecodeInterpreter::deopt_resume:  return("deopt_resume");
+      case BytecodeInterpreter::deopt_resume2:  return("deopt_resume2");
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
+index 0bcf9fc..f3da069 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.hpp
+@@ -99,7 +99,8 @@ friend class WasmCompiler;
+          throwing_exception,        // unwind stack and rethrow
+          popping_frame,             // unwind call and retry call
+          do_osr,                    // request this invocation be OSR's
+-         early_return               // early return as commanded by jvmti
++         early_return,              // early return as commanded by jvmti
++         compiled_loop              // run the loop at the bcp with WasmJit::enter_loop
+     };
+ 
+ private:

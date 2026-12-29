@@ -1,0 +1,6 @@
+true true none none
+[one BLOCKED for one of two holds 1+0, three BLOCKED for one of one holds 1+0, two BLOCKED for one of three holds 1+0]
+[one BLOCKED for one of two holds 1+0, three BLOCKED for one of one holds 1+0, two BLOCKED for one of three holds 1+0]
+[five WAITING for one of four holds 0+1, four WAITING for one of five holds 0+1, one BLOCKED for one of two holds 1+0, three BLOCKED for one of one holds 1+0, two BLOCKED for one of three holds 1+0]
+[one BLOCKED for one of two holds 1+0, three BLOCKED for one of one holds 1+0, two BLOCKED for one of three holds 1+0]
+Deadlock.both(Deadlock.java:8) 4

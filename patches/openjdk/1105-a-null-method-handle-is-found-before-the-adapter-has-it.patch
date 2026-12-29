@@ -1,0 +1,14 @@
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index ec00006..90c4cf5 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -2238,6 +2238,9 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         Method* method = entry->method();
+         if (VerifyOops) method->verify();
+ 
++        // Before the adapter has it, whose words would be about its own variable.
++        CHECK_NULL(STACK_OBJECT(-(entry->number_of_parameters() - (entry->has_appendix() ? 1 : 0))));
++
+         if (entry->has_appendix()) {
+           constantPoolHandle cp(THREAD, METHOD->constants());
+           SET_STACK_OBJECT(cp->cache()->appendix_if_resolved(entry), 0);

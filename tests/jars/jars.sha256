@@ -46,3 +46,7 @@ efb20997729f32bfa6c8a8319037c353f7ad460d5d49f336bf232998ea2358db  org/eclipse/je
 411dfe5f345301ba3597a6dfc5c5c2fb1b0f4d37f347c915e77323ff1625039b  org/eclipse/jetty/websocket/websocket-core-server/11.0.25/websocket-core-server-11.0.25.jar
 e3c658125a6faf6399baa84bb4418c739f4eab8266be9648c0c1a0df97ec2c0f org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar
 50485d06037fea3d6e40c968386feeca6338cc9872e25549593ff3eb352cefcc org/xerial/snappy/snappy-java/1.1.10.8/snappy-java-1.1.10.8.jar
+d74a3334fb35195009b338a951f918203d6bbca3d1d359033dc33edd1cadc9ef org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+e122143e2abb041b6384e43c9a79980fe3d2ff3d9610ea20b29231ea518772b2 com/github/luben/zstd-jni/1.5.6-9/zstd-jni-1.5.6-9.jar
+2e5e775a9dc58ffa6bbd6aa6f099d62f8b62dcdeb4c3c3bbbe5cf2301bc2dcc1 org/fusesource/jansi/jansi/2.4.1/jansi-2.4.1.jar
+3f5233589a799eb66dc2969afa3433fb56859d3d787c58b9bc7dd9e86f0a250c net/java/dev/jna/jna/5.16.0/jna-5.16.0.jar

@@ -1,0 +1,16 @@
+diff --git a/src/hotspot/share/runtime/arguments.cpp b/src/hotspot/share/runtime/arguments.cpp
+index e607699..33cc008 100644
+--- a/src/hotspot/share/runtime/arguments.cpp
++++ b/src/hotspot/share/runtime/arguments.cpp
+@@ -2657,6 +2657,11 @@ jint Arguments::finalize_vm_init_args() {
+   UNSUPPORTED_OPTION(ProfileInterpreter);
+ #endif // !COMPILER2
+ 
++#ifdef ZERO
++  // Every virtual thread is a thread of its own there.
++  UNSUPPORTED_OPTION(VMContinuations);
++#endif
++
+   // Parse the CompilationMode flag
+   if (!CompilationModeFlag::initialize()) {
+     return JNI_ERR;

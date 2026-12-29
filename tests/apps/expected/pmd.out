@@ -1,0 +1,11 @@
+10 UseEqualsToCompareStrings
+10 UseStringBufferForStringAppends
+11 AvoidReassigningParameters
+11 IdempotentOperations
+11 PrimitiveWrapperInstantiation
+11 UnusedAssignment
+12 UselessOperationOnImmutable
+5 UnusedPrivateField
+6 SuspiciousEqualsMethodName
+8 EmptyCatchBlock
+0 errors

@@ -279,6 +279,8 @@ final class WasmApplication extends Application {
             case 1 -> MouseEvent.BUTTON_LEFT;
             case 2 -> MouseEvent.BUTTON_OTHER;
             case 3 -> MouseEvent.BUTTON_RIGHT;
+            case 4 -> MouseEvent.BUTTON_BACK;
+            case 5 -> MouseEvent.BUTTON_FORWARD;
             default -> MouseEvent.BUTTON_NONE;
         };
         x -= window.left;
@@ -294,7 +296,9 @@ final class WasmApplication extends Application {
             | ((m & 256) != 0 ? KeyEvent.MODIFIER_WINDOWS : 0) | ((m & 512) != 0 ? KeyEvent.MODIFIER_ALT : 0)
             | ((m & 1024) != 0 ? KeyEvent.MODIFIER_BUTTON_PRIMARY : 0)
             | ((m & 2048) != 0 ? KeyEvent.MODIFIER_BUTTON_MIDDLE : 0)
-            | ((m & 4096) != 0 ? KeyEvent.MODIFIER_BUTTON_SECONDARY : 0);
+            | ((m & 4096) != 0 ? KeyEvent.MODIFIER_BUTTON_SECONDARY : 0)
+            | ((m & 16384) != 0 ? KeyEvent.MODIFIER_BUTTON_BACK : 0)
+            | ((m & 32768) != 0 ? KeyEvent.MODIFIER_BUTTON_FORWARD : 0);
     }
 
     /** From java.awt.event.KeyEvent's, which are nearly all the same. */
@@ -603,7 +607,7 @@ final class WasmApplication extends Application {
     // ---- javafx.scene.robot: works on this program's windows only ----
 
     private final class Robot extends GlassRobot {
-        private static final int LEFT = 1024, MIDDLE = 2048, RIGHT = 4096;
+        private static final int LEFT = 1024, MIDDLE = 2048, RIGHT = 4096, BACK = 16384, FORWARD = 32768;
         private int modifiers; // java.awt.event.InputEvent's
         private WasmWindow under, held;
 
@@ -664,7 +668,8 @@ final class WasmApplication extends Application {
             mouseX = (int) x;
             mouseY = (int) y;
             if (held != null) {
-                send(held, 506, (modifiers & LEFT) != 0 ? 1 : (modifiers & RIGHT) != 0 ? 3 : 2);
+                send(held, 506, (modifiers & LEFT) != 0 ? 1 : (modifiers & RIGHT) != 0 ? 3 : (modifiers & MIDDLE) != 0 ? 2
+                    : (modifiers & BACK) != 0 ? 4 : 5);
                 return;
             }
             WasmWindow window = WasmWindow.at(mouseX, mouseY);
@@ -690,7 +695,7 @@ final class WasmApplication extends Application {
             for (MouseButton b : buttons) {
                 modifiers &= ~mask(b);
                 if (held != null && !held.isClosed()) send(held, 502, number(b));
-                if ((modifiers & (LEFT | MIDDLE | RIGHT)) == 0) held = null;
+                if ((modifiers & (LEFT | MIDDLE | RIGHT | BACK | FORWARD)) == 0) held = null;
             }
         }
 
@@ -699,11 +704,25 @@ final class WasmApplication extends Application {
         }
 
         private static int mask(MouseButton b) {
-            return b == MouseButton.PRIMARY ? LEFT : b == MouseButton.SECONDARY ? RIGHT : b == MouseButton.MIDDLE ? MIDDLE : 0;
+            return switch (b) {
+                case PRIMARY -> LEFT;
+                case SECONDARY -> RIGHT;
+                case MIDDLE -> MIDDLE;
+                case BACK -> BACK;
+                case FORWARD -> FORWARD;
+                case NONE -> 0;
+            };
         }
 
         private static int number(MouseButton b) {
-            return b == MouseButton.PRIMARY ? 1 : b == MouseButton.SECONDARY ? 3 : 2;
+            return switch (b) {
+                case NONE -> 0;
+                case PRIMARY -> 1;
+                case MIDDLE -> 2;
+                case SECONDARY -> 3;
+                case BACK -> 4;
+                case FORWARD -> 5;
+            };
         }
 
         @Override

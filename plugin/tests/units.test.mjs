@@ -2,8 +2,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { javaLine } from '../runtime/command-line.js'
-import { argumentsOf, filesOf, isJava, localeOf, startOf } from '../runtime/java.js'
-import { classPathOf, libraryName } from '../jars.js'
+import { classHead, makeJar } from './make-jar.mjs'
+import { checkProgram } from '../checks.js'
+import { modulesByName, packagesNamed } from '../needed.js'
+import { readFileSync } from 'node:fs'
+import { argumentsOf, filesOf, isJava, localeOf, missingCwd, startOf } from '../runtime/java.js'
+import { classPathOf, findFiles, findJars, inspect, libraryName } from '../jars.js'
+import { join } from 'node:path'
+import { temporary, writeFiles } from './support.mjs'
 import { frameAddress } from '../pages/web-address.js'
 import { manifestOf, readSettings, webPage } from '../settings.js'
 
@@ -18,12 +24,14 @@ test('a command line that starts Java', () => {
   assert.deepEqual(javaLine('"${JAVA_HOME}/bin/java" -version 2>&1', env), { command: '/j/bin/java', args: ['-version'], env: {}, merge: true })
   assert.deepEqual(javaLine('cd server && X=1 java -jar s.jar', env), { command: 'java', args: ['-jar', 's.jar'], cwd: 'server', env: { X: '1' }, merge: false })
   for (const line of ['java -jar a.jar | cat', 'java -jar a.jar > log', 'java -jar a.jar; echo done', 'java -jar `ls`', 'java -jar a.jar &']) assert.ok(javaLine(line, env).refused, line)
-  for (const line of ['echo java', 'ls | grep jar', 'javac A.java', 'cd x && ls']) assert.equal(javaLine(line, env), undefined, line)
+  for (const line of ['echo before && java -jar a.jar', 'ls | java -jar a.jar', 'true; X=1 java -version', 'cd x && ls && java -version']) assert.ok(javaLine(line, env).refused, line)
+  for (const line of ['echo java', 'echo x > java', 'ls | grep java', 'ls | grep jar', 'javac A.java', 'cd x && ls']) assert.equal(javaLine(line, env), undefined, line)
 })
 
 test('the arguments and files of a start', () => {
-  assert.deepEqual(argumentsOf({}, ['-jar', 'a.jar']), ['-XX:+UseSerialGC', '-Xmx512m', '-Xss1m', '-XX:-UsePerfData', '-jar', 'a.jar'])
-  assert.ok(!argumentsOf({}, ['-XX:+UseG1GC']).includes('-XX:+UseSerialGC'))
+  assert.deepEqual(argumentsOf({}, ['-jar', 'a.jar']), ['-Xmx512m', '-Xss1m', '-XX:-UsePerfData', '-jar', 'a.jar'])
+  assert.deepEqual(argumentsOf({}, ['-XX:MaxRAMPercentage=10']), ['-Xss1m', '-XX:-UsePerfData', '-XX:MaxRAMPercentage=10'])
+  assert.deepEqual(argumentsOf({}, ['A'], { JAVA_TOOL_OPTIONS: '-Xmx1g -XX:+UseG1GC', JDK_JAVA_OPTIONS: '-Xss2m' }), ['-XX:-UsePerfData', 'A'])
   const file = (url) => ({ url, sha256: url })
   const data = { home: '/usr/lib/jvm/orivon', appPath: '/orivon/app', program: file('p'), files: [{ path: '/usr/lib/jvm/orivon/lib/modules', ...file('m') }], jars: [{ path: 'lib/a.jar', ...file('a') }] }
   assert.deepEqual(filesOf(data, '/orivon/app/sub', ['-cp', 'lib/a.jar:x', 'Main']).map((one) => one.path), [
@@ -66,4 +74,88 @@ test('a library of the site covers the one a jar carries for a computer', () => 
   assert.equal(libraryName('sqlite-3.55-0f1-libsqlitejdbc.so'), 'libsqlitejdbc')
   assert.equal(libraryName('natives/libz.so.1.3'), 'libz')
   assert.equal(libraryName('jna1234.tmp'), undefined)
+})
+
+test('a setting that cannot mean what was written is said', () => {
+  const said = (options) => readSettings('/nowhere', options).findings.map((one) => `${one.level}: ${one.what}`)
+  for (const vmArgs of [['Main'], ['-jar'], ['hello', '-Xmx1g']]) assert.match(said({ vmArgs })[0] ?? '', /^problem: "orivon-jvm"\.vmArgs/, JSON.stringify(vmArgs))
+  for (const vmArgs of [[], ['-Xmx1g'], ['--add-opens', 'java.base/java.lang=ALL-UNNAMED'], ['@options']]) assert.deepEqual(said({ vmArgs }), [], JSON.stringify(vmArgs))
+  const root = temporary()
+  writeFiles(root, { 'package.json': JSON.stringify({ 'orivon-jvm': 'app.jar' }), 'lib/a.txt': '' })
+  assert.match(readSettings(root).findings[0]?.what ?? '', /^"orivon-jvm" is "app\.jar": settings such as/)
+  writeFiles(root, { 'package.json': '{}' })
+  assert.match(readSettings(root, { jar: 'lib' }).findings[0]?.what ?? '', /not of a folder/)
+  for (const jar of ['./app.jar', 'lib/../app.jar', join(root, 'app.jar')]) assert.equal(readSettings(root, { jar }).settings.jar, 'app.jar', jar)
+  assert.equal(readSettings(root, { jar: '../app.jar' }).settings.jar, '../app.jar')
+})
+
+test('a folder outside the project is refused without being looked through', () => {
+  const root = temporary()
+  writeFiles(root, { 'project/package.json': '{}', 'other/a.jar': '', 'other/b.txt': '' })
+  const dir = join(root, 'project')
+  for (const found of [findFiles(dir, { files: ['..'] }, []), findJars(dir, { jars: ['../other'] }, [])]) {
+    assert.deepEqual(found.findings.map((one) => one.what.includes('outside the project')), [true])
+  }
+})
+
+test('a working folder that is not there is missed, but not one the site ships files in', () => {
+  const data = { appPath: '/orivon/app', jars: [{ path: 'lib/a.jar' }] }
+  const none = () => false
+  assert.ok(missingCwd(data, '/orivon/app/nothere', none))
+  for (const cwd of ['/orivon/app', '/orivon/app/lib', '/tmp/x']) assert.ok(!missingCwd(data, cwd, none), cwd)
+  assert.ok(!missingCwd(data, '/orivon/app/made', () => true))
+})
+
+test('a program that asks for something by a string gets the module that has it', () => {
+  // A class file that is only a constant pool: the call of `method` of `type`, and the strings.
+  const calling = (type, method, strings = []) => {
+    const pool = []
+    const add = (bytes) => { pool.push(Buffer.from(bytes)); return pool.length }
+    const utf = (text) => add([1, 0, Buffer.byteLength(text), ...Buffer.from(text)])
+    const owner = add([7, 0, utf(type)])
+    add([10, 0, owner, 0, add([12, 0, utf(method), 0, utf('()V')])])
+    for (const text of strings) add([8, 0, utf(text)])
+    return Buffer.concat([Buffer.from([0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 61, 0, pool.length + 1]), ...pool])
+  }
+  const root = temporary()
+  const of = (bytes) => { const jar = join(root, 'a.jar'); makeJar(jar, { 'Main.class': bytes }); return modulesByName([jar]).sort() }
+  assert.deepEqual(of(calling('java/nio/charset/Charset', 'forName')), ['jdk.charsets'])
+  assert.deepEqual(of(calling('javax/tools/ToolProvider', 'getSystemJavaCompiler')), ['jdk.compiler'])
+  assert.deepEqual(of(calling('java/util/spi/ToolProvider', 'findFirst', ['jar', 'x'])), ['jdk.jartool'])
+  assert.deepEqual(of(calling('javax/naming/InitialContext', '<init>', ['dns://host/name'])), ['jdk.naming.dns'])
+  assert.deepEqual(of(calling('java/security/Security', 'getProvider', ['XMLDSig'])), ['java.xml.crypto'])
+  assert.deepEqual(of(calling('java/nio/charset/StandardCharsets', 'x', ['jar', 'dns:'])), [])
+})
+
+test('the jars a fat jar holds are read with it', () => {
+  const root = temporary()
+  const inner = join(root, 'inner.jar')
+  const native = 'linux/libq.so'
+  // A class file of release 21 that names java.sql.Date.
+  const name = Buffer.from('java/sql/Date')
+  const type = Buffer.concat([Buffer.from([0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 65, 0, 3, 1, 0, name.length]), name, Buffer.from([7, 0, 1])])
+  makeJar(inner, { 'lib/Q.class': type, [native]: 'x' })
+  const outer = join(root, 'outer.jar')
+  makeJar(outer, { 'BOOT-INF/classes/app/Main.class': classHead(61), 'BOOT-INF/lib/inner.jar': readFileSync(inner) })
+  const facts = inspect(outer)
+  assert.deepEqual([facts.natives, facts.newest], [[native], 65])
+  assert.ok(packagesNamed(outer).includes('java.sql'))
+})
+
+test('a jar that also plays films may show its windows, one without its toolkit may not', { skip: process.env.JAVA_HOME_IMAGE === undefined && 'JAVA_HOME_IMAGE names no Java' }, () => {
+  const image = readFileSync(join(process.env.JAVA_HOME_IMAGE, 'lib/modules'))
+  // A class whose constant pool is the names it uses, each a CONSTANT_Utf8.
+  const naming = (...names) => {
+    const head = Buffer.from(classHead(61))
+    head.writeUInt16BE(names.length + 1, 8)
+    return Buffer.concat([head, ...names.map((name) => Buffer.concat([Buffer.from([1, 0, name.length]), Buffer.from(name)]))])
+  }
+  const said = (show, ...names) => {
+    const folder = temporary()
+    makeJar(join(folder, 'a.jar'), { 'META-INF/MANIFEST.MF': 'Main-Class: app.Main\n', 'app/Main.class': naming(...names) })
+    return checkProgram([{ path: 'a.jar', file: join(folder, 'a.jar') }], { show }, image).filter((one) => /does not have/.test(one.what))
+  }
+  const films = ['javafx/scene/media/MediaPlayer', 'javafx/scene/web/WebView']
+  assert.deepEqual(said('window', 'javafx/application/Application', ...films).map((one) => one.level), ['warning'])
+  assert.deepEqual(said('window', ...films, 'javafx/nowhere/Stage').map((one) => one.level), ['problem'])
 })

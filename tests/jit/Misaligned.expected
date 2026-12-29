@@ -1,0 +1,13 @@
+getInt: wrong 0
+getLong: wrong 0
+getIntVolatile: wrong 0
+getLongVolatile: wrong 0
+getShortVolatile: wrong 0
+getCharVolatile: wrong 0
+getByteVolatile: wrong 0
+putIntVolatile: wrong 0
+putLongVolatile: wrong 0
+compareAndSwapInt: wrong 0
+compareAndSwapLong: wrong 0
+getAndAddInt: wrong 0
+getAndSetLong: wrong 0

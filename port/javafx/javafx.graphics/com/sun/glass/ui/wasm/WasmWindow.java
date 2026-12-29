@@ -133,6 +133,9 @@ final class WasmWindow extends Window {
     @Override
     protected void _updateViewSize(long ptr) {
         resizeView(getView());
+        // Called once a new view knows its window: its scene learns here where in the window it is, or on a window that is shown already it
+        // would stay at 0,0.
+        if (getView() instanceof WasmView v) v.notifyView(com.sun.glass.events.ViewEvent.MOVE);
     }
 
     @Override

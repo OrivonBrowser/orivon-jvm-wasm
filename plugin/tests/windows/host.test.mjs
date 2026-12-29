@@ -69,9 +69,9 @@ test('a program on the host: its window drawn, the input of the page arriving, i
   for (const line of [
     'event 1 1 501 1 40 60 1024 1 0',
     'event 1 1 502 1 40 60 0 1 0',
-    'event 3 1 401 65 97 0 1 0 0',
+    'event 3 1 401 65 97 0 1 8 0',
     'event 4 1 0 0 0 0 0 0 0 text 0061',
-    'event 3 1 402 65 97 0 1 0 0',
+    'event 3 1 402 65 97 0 1 8 0',
     'event 9 0 0 0 0 0 0 0 0 text 0070 0061 0073 0074 0065 0064 0020 d83d de00',
     'event 10 1 0 0 0 0 0 0 0',
   ]) assert.ok(lines.includes(line), `${line} in:\n${lines.join('\n')}`);

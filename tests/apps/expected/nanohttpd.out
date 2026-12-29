@@ -1,0 +1,4 @@
+200 nano /a
+700
+child: 200 nano /a
+child exit 0

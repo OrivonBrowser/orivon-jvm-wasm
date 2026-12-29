@@ -1,0 +1,38 @@
+down 1 1 1
+down 10 10 10
+down 100 100 100
+down 1000 1000 1000
+down hot 1000 -1970047251576121081
+java.lang.IllegalStateException: bottom
+java.lang.IllegalStateException: bottom
+java.lang.IllegalStateException: bottom
+threw hot
+trace 202 javaDownThrow downThrow javaDownThrow
+StackOverflowError
+after 50
+StackOverflowError
+after 50
+java.lang.Error: an error
+java.io.IOException: checked, from a method that declares none
+java.lang.UnsupportedOperationException: from the thrower
+java.lang.UnsupportedOperationException: from the thrower
+java.lang.UnsupportedOperationException: from the thrower
+swallowed
+java.lang.UnsupportedOperationException: from the thrower
+java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "<local0>" is null
+java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
+held 1 2
+held hot 300000
+holds after throw false
+still inside, BLOCKED
+other got the lock
+java.lang.UnsatisfiedLinkError: 'void JniDeep.missing()'
+java.lang.UnsatisfiedLinkError: 'int JniDeep.missing(int, long, java.lang.String)'
+java.lang.UnsatisfiedLinkError: 'void JniDeep.missing_under_score(int[])'
+java.lang.UnsatisfiedLinkError: 'void JniDeep$In_ner.not_there(java.lang.String[][], double)'
+missing hot
+java.lang.UnsatisfiedLinkError: no nothinghere in java.library.path
+java.lang.UnsatisfiedLinkError: Expecting an absolute path of the library: relative/path.so
+java.lang.UnsatisfiedLinkError: Can't load library: /no/such/file.so
+libfoo.so
+nulls 33334

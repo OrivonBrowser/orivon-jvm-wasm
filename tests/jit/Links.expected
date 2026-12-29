@@ -1,0 +1,38 @@
+constant 2d474dfcb31af31e
+changing 2c9f47fbdeb0154a
+with a list 1491ed71046bf360
+with types to change 79ab789e4d1256a4
+fields c691530b73a54a28
+combined 3e51bdf2e734c604
+null receiver java.lang.NullPointerException Cannot invoke Links$Side.side(int)int/invokeInterface with null receiver
+null for a virtual java.lang.NullPointerException
+null handle none
+wrong type java.lang.invoke.WrongMethodTypeException handle's method type (Side,int)int but found (Side,int)long
+not a P java.lang.ClassCastException Cannot cast java.lang.String to Links$Side
+text of an interface P[x=1, y=2]
+hash 104
+by Links$P 10
+twice Links$P 13
+text Links$P P[x=5, y=6]
+handle Links$P 10
+by java.lang.String java.lang.IncompatibleClassChangeError Class java.lang.String does not implement the requested interface Links$Side
+twice java.lang.String java.lang.IncompatibleClassChangeError Class java.lang.String does not implement the requested interface Links$Side
+text java.lang.String java.lang.IncompatibleClassChangeError Class java.lang.String does not implement the requested interface Links$Side
+handle java.lang.String java.lang.IncompatibleClassChangeError Receiver class java.lang.String does not implement the requested interface Links$Side
+by Links$A 5
+twice Links$A 12
+handle Links$A 5
+by [I java.lang.IncompatibleClassChangeError Class [I does not implement the requested interface Links$Side
+twice [I java.lang.IncompatibleClassChangeError Class [I does not implement the requested interface Links$Side
+handle [I java.lang.IncompatibleClassChangeError Receiver class [I does not implement the requested interface Links$Side
+by lambda java.lang.IncompatibleClassChangeError Class Links$$Lambda/ does not implement the requested interface Links$Side
+twice lambda java.lang.IncompatibleClassChangeError Class Links$$Lambda/ does not implement the requested interface Links$Side
+handle lambda java.lang.IncompatibleClassChangeError Receiver class Links$$Lambda/ does not implement the requested interface Links$Side
+by Links$C -2
+twice Links$C -4
+handle Links$C -2
+by null java.lang.NullPointerException Cannot invoke "Links$Side.side(int)" because "<parameter1>" is null
+twice null java.lang.NullPointerException Cannot invoke "Links$Side.twice(long)" because "<parameter1>" is null
+text null java.lang.NullPointerException Cannot invoke "Links$Side.toString()" because "<parameter1>" is null
+handle null java.lang.NullPointerException Cannot invoke Links$Side.side(int)int/invokeInterface with null receiver
+in turns c2184cc3c515c808

@@ -1,0 +1,3 @@
+toString: first public, then not: [mine, IllegalAccessError]
+own: first public, then not: [own, IllegalAccessError]
+own: first public, then an array: [own, IncompatibleClassChangeError]

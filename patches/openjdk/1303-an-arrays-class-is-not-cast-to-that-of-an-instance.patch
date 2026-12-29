@@ -1,0 +1,15 @@
+diff --git a/src/hotspot/share/oops/instanceKlass.cpp b/src/hotspot/share/oops/instanceKlass.cpp
+index fd1cf1b..23cd6b6 100644
+--- a/src/hotspot/share/oops/instanceKlass.cpp
++++ b/src/hotspot/share/oops/instanceKlass.cpp
+@@ -1667,8 +1667,9 @@ instanceOop InstanceKlass::allocate_instance(oop java_class, TRAPS) {
+     ResourceMark rm(THREAD);
+     THROW_(vmSymbols::java_lang_InstantiationException(), nullptr);
+   }
++  // An array's class is told by this, and is no InstanceKlass.
++  k->check_valid_for_instantiation(false, CHECK_NULL);
+   InstanceKlass* ik = cast(k);
+-  ik->check_valid_for_instantiation(false, CHECK_NULL);
+   ik->initialize(CHECK_NULL);
+   return ik->allocate_instance(THREAD);
+ }

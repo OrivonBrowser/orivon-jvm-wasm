@@ -5,8 +5,17 @@
  * file as subject to the "Classpath" exception as provided in the LICENSE
  * file that accompanied this code.
  */
+#include "utilities/debug.hpp"
 #include "utilities/globalDefinitions.hpp"
+#include "runtime/atomicAccess.hpp"
+#include "runtime/javaThread.inline.hpp"
+#include "runtime/os.hpp"
+#include "runtime/safepointMechanism.inline.hpp"
+#include "wasmJit.hpp"
 #include "wasmJitHost.hpp"
+
+#include <errno.h>
+#include <wasix/closure.h>
 
 #define ORV(name) extern "C" __attribute__((import_module("orivon_32v1"), import_name(#name)))
 ORV(syscall)      int64_t orivon_syscall(int number, int64_t a, int64_t b, int64_t c, int64_t d, int64_t e, int64_t f);
@@ -56,6 +65,78 @@ bool WasmJitHost::fill(int first, int count, void* function) {
   return orivon_code_install(module, sizeof(module), imports, 1, nullptr, 0) == 0;
 }
 
-bool WasmJitHost::install(const unsigned char* bytes, int length) {
-  return orivon_code_install(bytes, length, nullptr, 0, nullptr, 0) == 0;
+void WasmJitHost::put(int first, int count, void* function) {
+  int result = orivon_code_fill(first, count, function);
+  // What is there belongs to a method that is gone, and another will be called there.
+  guarantee(result == 0, "a slot of the function table was not written: %d", result);
+}
+
+WasmJitHost::Answer WasmJitHost::install(const unsigned char* bytes, int length) {
+  int result = orivon_code_install(bytes, length, nullptr, 0, nullptr, 0);
+  return result == 0 ? installed : result == -ENOMEM ? no_room : refused;
+}
+
+volatile int HostWait::_pending = 0;
+volatile int HostWait::_hurry_until = 0;
+
+// A thread that begins to compute after this has armed the polls hears of it from the ticker.
+void HostWait::begin() {
+  // One that waits long, for a thread in C code that computes or for a library's
+  // constructor, must not keep the others at their polls.
+  AtomicAccess::store(&_hurry_until, WasmJit::ticks() + 3);
+  AtomicAccess::inc(&_pending);
+  // Threads that C code made are no threads of the VM and cannot look through its list.
+  if (Thread::current_or_null() == nullptr) return;
+  WasmJit::arm_computing_threads();
+}
+
+void HostWait::end() { AtomicAccess::dec(&_pending); }
+
+bool HostWait::look() {
+  // Asks the kernel nothing: the host answers it in the thread's own Worker, and looks
+  // there at what others have for this thread.
+  os::naked_yield();
+  return pending() && _hurry_until - WasmJit::ticks() > 0;
+}
+
+// For the program's dlopen and dlsym, which port/gen_dlfcn.py writes.
+extern "C" __attribute__((visibility("default"), used)) void orivon_host_wait(int begins) {
+  int saved = errno;
+  if (begins != 0) HostWait::begin(); else HostWait::end();
+  errno = saved;
+}
+
+// libffi's own calls for the functions it makes (port/build.sh has them come here), and
+// those of a library that carries a libffi of its own (scripts/jni-lib.sh).
+extern "C" {
+int __real_wasix_closure_allocate(wasix_function_pointer_t* closure);
+int __real_wasix_closure_free(wasix_function_pointer_t closure);
+int __real_wasix_closure_prepare(wasix_function_pointer_t function, wasix_function_pointer_t closure,
+                                 const wasix_value_type_t* arguments, size_t argument_count,
+                                 const wasix_value_type_t* results, size_t result_count, void* data);
+
+#define FOR_LIBRARIES __attribute__((visibility("default"), used))
+
+FOR_LIBRARIES int __wrap_wasix_closure_allocate(wasix_function_pointer_t* closure) {
+  orivon_host_wait(1);
+  int result = __real_wasix_closure_allocate(closure);
+  orivon_host_wait(0);
+  return result;
+}
+
+FOR_LIBRARIES int __wrap_wasix_closure_free(wasix_function_pointer_t closure) {
+  orivon_host_wait(1);
+  int result = __real_wasix_closure_free(closure);
+  orivon_host_wait(0);
+  return result;
+}
+
+FOR_LIBRARIES int __wrap_wasix_closure_prepare(wasix_function_pointer_t function, wasix_function_pointer_t closure,
+                                               const wasix_value_type_t* arguments, size_t argument_count,
+                                               const wasix_value_type_t* results, size_t result_count, void* data) {
+  orivon_host_wait(1);
+  int result = __real_wasix_closure_prepare(function, closure, arguments, argument_count, results, result_count, data);
+  orivon_host_wait(0);
+  return result;
+}
 }

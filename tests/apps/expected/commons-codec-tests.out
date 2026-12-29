@@ -1,0 +1,15 @@
+| | | +-- [1] org/apache/commons/codec/bla.tar, fbb5c8d1 [X] URI is not hierarchical
+| | | +-- [2] org/apache/commons/codec/bla.tar.xz, 4106a208 [X] URI is not hierarchical
+| | | '-- [3] org/apache/commons/codec/small.bin, f66c26f8 [X] URI is not hierarchical
+| |   +-- [1] org/apache/commons/codec/bla.tar, fbb5c8d1 [X] URI is not hierarchical
+| |   +-- [2] org/apache/commons/codec/bla.tar.xz, 4106a208 [X] URI is not hierarchical
+| |   '-- [3] org/apache/commons/codec/small.bin, f66c26f8 [X] URI is not hierarchical
+| | +-- testSha224_PathAsHex() [X] src/test/resources/org/apache/commons/codec/empty.bin
+| | +-- testDigestAs() [X] src/test/resources/org/apache/commons/codec/empty.bin (No such file or directory)
+| | +-- testSha224_FileAsHex() [X] src/test/resources/org/apache/commons/codec/empty.bin (No such file or directory)
+[      1718 tests found           ]
+[         1 tests skipped         ]
+[         5 tests aborted         ]
+[      1703 tests successful      ]
+[         9 tests failed          ]
+[exit 1]

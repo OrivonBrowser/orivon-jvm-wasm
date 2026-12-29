@@ -25,7 +25,6 @@ struct WasmEntry {
   int index;      // 0: not compiled, -1: cannot be
   int exits;      // how often the code met something not resolved in time
   int compiles;
-  int leaves;     // to get into better code, see WasmJitTicker
   int frame_words;
   unsigned char* bytes;
   int length;
@@ -66,9 +65,22 @@ class WasmJit : AllStatic {
   // Called in the VM by a Java thread that is about to wait.
   static void before_wait();
 
+  // Called by each Java thread after a safepoint and before it runs Java again.
+  static void after_safepoint();
+
+  // Has every thread that runs Java get to its poll. And how often that was done,
+  // which is every 20 ms.
+  static void arm_computing_threads();
+  static int ticks();
+
   // Changes whenever classes are unloaded, or a method is. The interpreter
   // notes the class of a call's receiver together with it.
   static int unloads() { return _unloads; }
+
+  // Math.fma, whose own body goes by BigDecimal: that takes a microsecond compiled and
+  // a hundred interpreted.
+  static float fmaF(float a, float b, float c);
+  static double fmaD(double a, double b, double c);
 
   // Method::wasm_call for a method that is not compiled.
   static void* default_call();

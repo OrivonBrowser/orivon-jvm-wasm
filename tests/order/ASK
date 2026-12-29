@@ -1,0 +1,15 @@
+# What a round on ARM is to answer, for ask.sh: job | minutes | what | options of Java | flags of Node | why
+# what: order/<Name> <arguments>: that program again and again; fuzz/<set of options>: the random programs 2241 to 2252 (again.sh)
+# Every row has to be clean. x86 orders memory by itself, so only a processor that does not says anything here.
+1 | 2 | order/QuickFields 300 4 | | | does a quick bytecode find its entry resolved? One wrong answer says no
+1 | 2 | order/QuickFields 300 4 | | --liftoff-only | the same in V8's quick compiler alone
+1 | 3 | order/NativeRoots 8000 4 | | | does the collector see all that a thread wrote before a native?
+1 | 3 | order/NativeRoots 8000 4 | -XX:-UseWasmJIT | | the same with nothing compiled
+1 | 3 | order/NativeRoots 8000 4 | -XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1 | | all compiled
+1 | 2 | order/FinalFields 8000 3 | | | are final fields set when another thread sees the object? Constructors are copied into their callers here
+1 | 2 | order/FinalFields 8000 3 | -XX:-UseWasmJIT | | the interpreter's constructors
+1 | 2 | order/FinalFields 8000 3 | -XX:-WasmJITInline | | constructors that are called
+2 | 45 | fuzz/inline | | | methods copied into their callers: 300 clean runs say with 95 of 100 that less than 1 in 100 fails
+3 | 15 | fuzz/eager | | | all compiled at the first call
+4 | 15 | fuzz/eager | | --no-liftoff | V8's optimising compiler alone: a fault of its code would show in most runs
+4 | 15 | fuzz/eager | | --liftoff-only | V8's quick compiler alone: with this clean and the row before red, the fault is V8's

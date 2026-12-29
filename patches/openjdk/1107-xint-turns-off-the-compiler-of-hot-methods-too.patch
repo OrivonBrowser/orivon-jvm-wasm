@@ -1,0 +1,29 @@
+diff --git a/src/hotspot/share/runtime/abstract_vm_version.cpp b/src/hotspot/share/runtime/abstract_vm_version.cpp
+index 37c5815f6..21dadcc6c 100644
+--- a/src/hotspot/share/runtime/abstract_vm_version.cpp
++++ b/src/hotspot/share/runtime/abstract_vm_version.cpp
+@@ -143,6 +143,9 @@ const char* Abstract_VM_Version::vm_vendor() {
+ // have been fully processed. And we want to avoid dynamic memory allocation which will cause ASAN
+ // report error, so we enumerate all the cases by static const string value.
+ const char* Abstract_VM_Version::vm_info_string() {
++#ifdef __wasm__
++  if (UseWasmJIT) return "mixed mode, static";
++#endif
+   switch (Arguments::mode()) {
+     case Arguments::_int:
+       if (is_vm_statically_linked()) {
+diff --git a/src/hotspot/share/runtime/arguments.cpp b/src/hotspot/share/runtime/arguments.cpp
+index 7160e682c..e6076995f 100644
+--- a/src/hotspot/share/runtime/arguments.cpp
++++ b/src/hotspot/share/runtime/arguments.cpp
+@@ -2288,6 +2288,10 @@ jint Arguments::parse_each_vm_init_arg(const JavaVMInitArgs* args, JVMFlagOrigin
+     } else if (match_option(option, "-Xint")) {
+           set_mode_flags(_int);
+           mode_flag_cmd_line = true;
++#ifdef __wasm__
++          // Zero is in this mode anyway: what the user asks for is that nothing is compiled.
++          if (FLAG_SET_CMDLINE(UseWasmJIT, false) != JVMFlag::SUCCESS) return JNI_EINVAL;
++#endif
+     // -Xmixed
+     } else if (match_option(option, "-Xmixed")) {
+           set_mode_flags(_mixed);

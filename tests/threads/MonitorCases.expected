@@ -1,0 +1,29 @@
+synchronized method 100000
+synchronized method 100000
+synchronized method 100000
+free true
+block 100000
+block 100000
+block 100000
+free true
+contended block 100000
+then the other one
+a frame with 8,000 free true
+{held twice IllegalMonitorStateExceptiontrue=100, keeps IllegalMonitorStateExceptionfalse=3000, never IllegalMonitorStateExceptionfalse=3000, twice IllegalMonitorStateExceptionfalse=3000} free true
+{own IllegalMonitorStateExceptionfalse=3000} free true
+{notify IllegalMonitorStateException=2000, notifyAll IllegalMonitorStateException=2000, null NullPointerException=2000, wait IllegalMonitorStateException=2000}
+of another: IllegalMonitorStateException IllegalMonitorStateException false
+IllegalArgumentException IllegalArgumentException nothing
+{ArithmeticException=1334, ArrayIndexOutOfBoundsException=2000, IllegalArgumentException=2000, IllegalStateException=4000, NullPointerException=2000, nothing=8666} free truetruetrue
+without end: StackOverflowError held false
+without end: StackOverflowError held false
+free true deep true
+one loop 1086667459084430157 held false free true
+left 200010003 1 held false free true
+hashes that changed 0
+owners 2600000
+levels 200 told true held false
+InterruptedException flag false
+flag stays true
+all woke 20 alive 0
+handed over 20000 199990000 left 0

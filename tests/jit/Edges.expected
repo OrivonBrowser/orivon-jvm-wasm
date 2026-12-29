@@ -1,0 +1,91 @@
+getter of null 0 {NullPointerException=2000}
+object of null 0 {NullPointerException=2000}
+two of null 0 {NullPointerException=2000}
+nothing of null 0 {NullPointerException=2000}
+linked getter of null 0 {NullPointerException=2000}
+linked object of null 0 {NullPointerException=2000}
+linked two of null 0 {NullPointerException=2000}
+open getter of null 0 {NullPointerException=2000}
+open two of null 0 {NullPointerException=2000}
+private of null 0 {NullPointerException=2000}
+getter 23f29ea69552900
+object db290e83b86f9300
+two a2bc390c994954fe
+nothing 32ef71482f913b00
+linked a2572ba1d8c12fd8
+open 656e60ecc20556a8
+private 20ced448ec45e600
+a field of null 0 {NullPointerException=2000}
+a field of this ce11dd30a0d630d6
+hashCode of 1 1872f2646ffdff00
+equals of 1 71849959d5d639c0
+toString of 1 92a3ca8f66e5ee80
+finalize of 1 92338bb4477c5d19
+clone of 1 c3a417cae7037400
+hashCode of 4 3a25ac9c507091f8
+equals of 4 15ed8a9bf57320a0
+toString of 4 a35c49bb5e9a99c
+finalize of 4 1a8c1cf600dd0f5e
+clone of 4 973048e42e8aa5c6
+an abstract one 0 {InstantiationException=2000}
+an interface 0 {InstantiationException=2000}
+a class 0 {IllegalAccessException=2000}
+an array 0 {InstantiationException=2000}
+a plain one fde83da0be757000
+copies 56ddf1d9184fd600
+ended 3000 4
+puts 7332699417c28d00 {ArrayIndexOutOfBoundsException=1000}
+adds 7332699417c28d00 {ArrayIndexOutOfBoundsException=1000}
+shifts 951ef2efab36dd5b
+top d3454d58e7d9a901 {ArrayIndexOutOfBoundsException=1000}
+top the other way d3454d58e7d9a901 {ArrayIndexOutOfBoundsException=1000}
+counted 3000 3000 2000 2000
+together 400000
+cold 100
+getters e3a1c64bc12972b6
+getters of -1 a6f93266ec03dfe7
+spins 5
+spins 4
+a loop after a call 7543eef9cf274ce5
+ways with a stack 9367e649fca12921
+a method that is not there be3e332e047dbabf {AbstractMethodError=1000}
+and by a handle be3e332e047dbabf {AbstractMethodError=1000}
+spins 5
+spins 6
+into a loop 8951554e7487c3b9
+after a safe one b0c00e43b6d33100 {NullPointerException=1000}
+after a safe null 0 {NullPointerException=3000}
+the other one 260a3a3710204e00 {NullPointerException=1000}
+the other null 0 {NullPointerException=3000}
+below f310ecd7afa02c00 {NullPointerException=600}
+mASTORE 0 {NullPointerException=1500}
+mASTORE_W 0 {NullPointerException=1500}
+mASTORE_0 0 {NullPointerException=1500}
+wrong ones 0
+not of the interface 92192cc8b5c5296c {IncompatibleClassChangeError=500}
+Object's own method 78a48f0d97ff35a {IncompatibleClassChangeError=500}
+never of it 0 {IncompatibleClassChangeError=2000}
+small stores 351c69900d268f49
+a store and a throw 9fbef37cfad91400 {ArrayIndexOutOfBoundsException=1500}
+[1125, 1125, 1125, 1125, 1125, 1125, 1125, 1125]
+first double cfe42bd9d1e51dd4
+first float ea78d9f295e3eab9
+first long bdb198b11bf3d6ef
+first object f578ea9236d50e80
+made b53a5ccca6a7c151
+made 15000
+switch [0, 1, 2, 18] b4060ac183f555ef
+switch [0, 1, 2, 19] d7c4888179607479
+switch [0, 1, 2, 20] 11094788a68078b2
+switch [-5, 0, 7, 13, 17] a87cfa7649b9b26a
+switch [-5, 0, 7, 13, 18] 741b2c167918f303
+switch [-5, 0, 7, 13, 19] 47ac3a731b189d9d
+switch [-2147483648, 0, 1, 2147483647] f5c9d3ebb51ece92
+switch [1, 2, 3] 918abe9d96b24311
+switch [1, 2, 3, 4] a8ebea70fa514c3
+switch [1, 2, 3, 4, 400] 2fb4a8bc9b89e703
+blocks 748 5289e34d91b93b01
+blocks 749 5289e34d91b93b01
+blocks 750 5289e34d91b93b01
+blocks 751 5289e34d91b93b01
+blocks 900 c83a9507cd117a2b

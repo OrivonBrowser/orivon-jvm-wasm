@@ -1,0 +1,6 @@
+without a monitor: 0 of 100 ended in a StackOverflowError
+in a synchronized block: 0 of 100 ended in a StackOverflowError
+in two of them: 0 of 100 ended in a StackOverflowError
+on the way back: 0 of 100 ended in a StackOverflowError
+held: false false
+free for others

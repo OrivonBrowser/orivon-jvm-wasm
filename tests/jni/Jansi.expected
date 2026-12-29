@@ -1,0 +1,6 @@
+library true terminal 0
+sizes true true
+tcgetattr -1 ioctl -1
+ESC[2JESC[31mHelloESC[32;1m WorldESC[m
+Hello World
+Redirected Strip

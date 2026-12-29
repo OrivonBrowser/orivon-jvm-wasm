@@ -54,7 +54,9 @@ final class WasmWindow implements PlatformWindow {
     private Window target;
     private LWWindowPeer peer;
     private WasmWindow owner;
-    private Insets insets;
+    private Insets frame;             // what the page draws around it
+    private volatile Insets insets;   // that, and the menu bar
+    private volatile WasmMenu menuBar;
     private volatile Rectangle bounds = new Rectangle(0, 0, 1, 1);
     private Rectangle normalBounds; // while maximized
     private Rectangle maximizedBounds;
@@ -71,8 +73,13 @@ final class WasmWindow implements PlatformWindow {
     private StateTracker shown;
 
     WasmWindow() {
+        id = nextId();
+    }
+
+    /** A number for a window on the page; an open menu is one too. */
+    static int nextId() {
         synchronized (windows) {
-            id = ++lastId;
+            return ++lastId;
         }
     }
 
@@ -80,6 +87,21 @@ final class WasmWindow implements PlatformWindow {
         synchronized (windows) {
             return windows.get(id);
         }
+    }
+
+    /** The topmost window at a place of the screen, or null. Menus are not looked at. */
+    static WasmWindow at(Point p) {
+        WasmWindow best = null;
+        synchronized (windows) {
+            // The one activated last is on top, but what a window owns is above it.
+            for (WasmWindow w : windows.values()) {
+                if (!w.visible || (w.state & Frame.ICONIFIED) != 0 || !w.bounds.contains(p)) continue;
+                boolean below = false;
+                for (WasmWindow o = best; o != null; o = o.owner) below |= o == w;
+                if (!below) best = w;
+            }
+        }
+        return best;
     }
 
     private void send(int op, int a) {
@@ -95,7 +117,7 @@ final class WasmWindow implements PlatformWindow {
         this.owner = (WasmWindow) owner;
         boolean decorated = target instanceof Frame f && !f.isUndecorated()
             || target instanceof Dialog d && !d.isUndecorated();
-        insets = decorated ? DECORATED : PLAIN;
+        insets = frame = decorated ? DECORATED : PLAIN;
         synchronized (windows) {
             windows.put(id, this);
         }
@@ -108,6 +130,7 @@ final class WasmWindow implements PlatformWindow {
     @Override
     public void dispose() {
         visible = false;
+        WasmMenu.windowGone(this);
         synchronized (windows) {
             windows.remove(id);
         }
@@ -125,7 +148,10 @@ final class WasmWindow implements PlatformWindow {
         if (visible) {
             if (!peer.isSimpleWindow() && target.isAutoRequestFocus()) peer.requestWindowFocus(FocusEvent.Cause.ACTIVATION);
             peer.notifyExpose(new Rectangle(0, 0, bounds.width, bounds.height));
-        } else deactivate();
+        } else {
+            WasmMenu.windowGone(this);
+            deactivate();
+        }
     }
 
     // ---- geometry ----
@@ -139,6 +165,7 @@ final class WasmWindow implements PlatformWindow {
     void reshape(int x, int y, int w, int h, boolean tell) {
         bounds = new Rectangle(x, y, w, h);
         if (tell) WasmDisplay.send(WasmDisplay.BOUNDS, id, x, y, w, h, null);
+        layoutMenuBar();
         peer.notifyReshape(x, y, w, h);
     }
 
@@ -405,8 +432,57 @@ final class WasmWindow implements PlatformWindow {
     public void updateIconImages() {
     }
 
+    // ---- the menu bar: AWT's, inside the insets ----
+
     @Override
     public void setMenuBar(MenuBar bar) {
+        WasmMenu.windowGone(this);
+        menuBar = bar == null ? null : WasmMenu.bar(bar, target, this);
+        menuBarChanged();
+    }
+
+    WasmMenu menuBar() {
+        return menuBar;
+    }
+
+    static WasmMenu barOf(MenuBar bar) {
+        synchronized (windows) {
+            for (WasmWindow w : windows.values()) if (w.menuBar != null && w.menuBar.isOf(bar)) return w.menuBar;
+        }
+        return null;
+    }
+
+    private void layoutMenuBar() {
+        WasmMenu bar = menuBar;
+        if (bar != null) bar.layoutBar(frame.left, frame.top, bounds.width - frame.left - frame.right);
+    }
+
+    /** It is another, or its menus are: what is below it may have to move. */
+    void menuBarChanged() {
+        layoutMenuBar();
+        WasmMenu bar = menuBar;
+        int top = frame.top + (bar == null ? 0 : bar.barBounds().height);
+        if (top == insets.top) return;
+        insets = new Insets(top, frame.left, frame.bottom, frame.right);
+        peer.notifyReshape(bounds.x, bounds.y, bounds.width, bounds.height);
+    }
+
+    @Override
+    public Rectangle getMenuBounds() {
+        WasmMenu bar = menuBar;
+        return bar == null ? null : bar.barBounds();
+    }
+
+    @Override
+    public void repaintMenu() {
+        WasmMenu bar = menuBar;
+        if (bar != null) bar.repaint();
+    }
+
+    @Override
+    public void menuKey() {
+        WasmMenu bar = menuBar;
+        if (bar != null) bar.takeKeyboard();
     }
 
     @Override

@@ -1,0 +1,112 @@
+# Tests no run of ours can answer: <test> 0 generic-all, as jtreg's own lists of problems. The comment above a group is the reason.
+
+# Starts jcmd or a tool like it, which a site does not have (notes/docs/java.mdx): through compilercontrol's Scenario, or itself.
+compiler/compilercontrol/commands/ExcludeTest.java 0 generic-all
+compiler/compilercontrol/jcmd/AddCompileOnlyTest.java 0 generic-all
+compiler/compilercontrol/mixed/RandomValidCommandsTest.java 0 generic-all
+runtime/CommandLine/PrintClasses.java#id0 0 generic-all
+runtime/NMT/JcmdBaselineDetail.java 0 generic-all
+runtime/NMT/SummaryDiffThreadCount.java 0 generic-all
+runtime/NMT/ReleaseNoCommit.java 0 generic-all
+runtime/Thread/TestThreadDumpMonitorContention.java 0 generic-all
+runtime/jcmd/JcmdCmdLine.java 0 generic-all
+runtime/NMT/ThreadedMallocTestType.java 0 generic-all
+runtime/NMT/VirtualAllocTestType.java 0 generic-all
+compiler/compilercontrol/jcmd/AddLogTest.java 0 generic-all
+
+# Asks whether, or by which of HotSpot's compilers, a method was compiled.
+compiler/intrinsics/mathexact/OverflowTest.java#id6 0 generic-all
+compiler/intrinsics/mathexact/sanity/DecrementExactIntTest.java 0 generic-all
+compiler/longcountedloops/TestShortRunningLongCountedLoop.java 0 generic-all
+compiler/c2/Test6857159.java 0 generic-all
+compiler/codecache/stress/OverloadCompileQueueTest.java 0 generic-all
+compiler/intrinsics/mathexact/sanity/AddExactIntTest.java 0 generic-all
+compiler/intrinsics/mathexact/sanity/SubtractExactIntTest.java 0 generic-all
+compiler/whitebox/DeoptimizeAllTest.java 0 generic-all
+compiler/intrinsics/TestCheckIndex.java 0 generic-all
+compiler/allocation/TestFailedAllocationBadGraph.java 0 generic-all
+compiler/intrinsics/mathexact/sanity/MultiplyExactLongTest.java 0 generic-all
+compiler/intrinsics/mathexact/sanity/NegateExactLongTest.java 0 generic-all
+compiler/whitebox/DeoptimizeFramesTest.java 0 generic-all
+compiler/longcountedloops/TestLoopNestTooManyTraps.java 0 generic-all
+
+# C2 leaves the loops out: without that 10^12 and more empty rounds.
+compiler/loopopts/TestRemoveEmptyLoop.java 0 generic-all
+compiler/loopopts/parallel_iv/TestParallelIvInIntCountedLoop.java 0 generic-all
+
+# Changes a field marked @Stable and wants the old value: HotSpot's compilers fold it, ours reads it.
+compiler/stable/TestStableLong.java 0 generic-all
+
+# Gives a number of 64 bits to an option as wide as an address, and wants it refused.
+compiler/compilercontrol/commands/CompileLevelParseTest.java 0 generic-all
+
+# Waits until C2 has compiled the method (VectorizationTestRunner), for ever: two of them ran out of time in that loop.
+compiler/vectorization/runner/ArrayCopyTest.java 0 generic-all
+compiler/vectorization/runner/ArrayIndexFillTest.java 0 generic-all
+compiler/vectorization/runner/ArrayInvariantFillTest.java 0 generic-all
+compiler/vectorization/runner/ArrayShiftOpTest.java 0 generic-all
+compiler/vectorization/runner/ArrayTypeConvertTest.java 0 generic-all
+compiler/vectorization/runner/ArrayUnsafeOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicBooleanOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicByteOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicCharOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicDoubleOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicFloatOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicIntOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicLongOpTest.java 0 generic-all
+compiler/vectorization/runner/BasicShortOpTest.java 0 generic-all
+compiler/vectorization/runner/LoopArrayIndexComputeTest.java 0 generic-all
+compiler/vectorization/runner/LoopCombinedOpTest.java 0 generic-all
+compiler/vectorization/runner/LoopControlFlowTest.java 0 generic-all
+compiler/vectorization/runner/LoopLiveOutNodesTest.java 0 generic-all
+compiler/vectorization/runner/LoopRangeStrideTest.java 0 generic-all
+compiler/vectorization/runner/LoopReductionOpTest.java 0 generic-all
+compiler/vectorization/runner/MultipleLoopsTest.java 0 generic-all
+compiler/vectorization/runner/StripMinedLoopTest.java 0 generic-all
+
+# Reads what HotSpot's compilers print, or sets how many threads they have.
+compiler/inlining/TestDuplicatedLateInliningOutput.java 0 generic-all
+compiler/membars/DekkerTest.java 0 generic-all
+compiler/print/CompileCommandPrintMemStat.java#c1 0 generic-all
+compiler/profiling/TestPrintMethodData.java 0 generic-all
+compiler/arguments/CheckCompileThresholdScaling.java 0 generic-all
+compiler/runtime/TestConstantsInError.java 0 generic-all
+compiler/runtime/TestDontCompileHugeMethods.java 0 generic-all
+
+# Is about the parts of the cache of HotSpot's compiled code, which ours does not have.
+compiler/codecache/MHIntrinsicAllocFailureTest.java 0 generic-all
+compiler/codecache/cli/TestSegmentedCodeCacheOption.java 0 generic-all
+
+# Throws some 10^9 exceptions in a loop. C2 throws one made beforehand; ours, as HotSpot's interpreter and first compiler, makes each.
+compiler/loopopts/TestDivZeroCheckControl.java 0 generic-all
+compiler/loopopts/TestLoopPredicationDivZeroCheck.java 0 generic-all
+
+# Wants pages of memory that nobody may touch, which WebAssembly does not have.
+runtime/memory/ReserveMemory.java 0 generic-all
+runtime/logging/ThreadLoggingTest.java 0 generic-all
+
+# Calls a method until the VM says it is compiled (cha/Utils.compile), for ever.
+compiler/cha/StrengthReduceInterfaceCall.java 0 generic-all
+
+# Catches a class of jdk.management.agent, which no module of ours asks for: desktop Java has it for jdk.jconsole, which is not built.
+compiler/exceptions/TestAccessErrorInCatch.java 0 generic-all
+
+# Starts a second Java with options a 32-bit machine or one that takes the serial collector by itself does not have (notes/docs/java.mdx).
+gc/TestUseGCOverheadLimit.java#G1 0 generic-all
+gc/arguments/TestParallelGCThreads.java#DefaultValue 0 generic-all
+
+# Gives the cache of HotSpot's compiled code too little room, and waits for it to say so.
+compiler/startup/SmallCodeCacheStartup.java 0 generic-all
+# Calls a method until the VM says it is compiled (cha/Utils.compile), for ever.
+
+# Catches a class of jdk.management.agent, which no module of ours asks for: desktop Java has it for jdk.jconsole, which is not built.
+>>>>>>>>> Temporary merge branch 2
+
+# Reads the libraries of the JDK as Linux's.
+runtime/execstack/TestCheckJDK.java 0 generic-all
+
+# Holds 400 threads at once, 6 GB of the machine's memory here (14 MB each, measured with 200 and 400 short threads, given back as they end).
+serviceability/jvmti/DynamicCodeGenerated/DynamicCodeGeneratedTest.java 0 generic-all
+
+# Wants a wrong number of HotSpot's compiler threads refused, which nothing here looks at.
+compiler/arguments/CheckCICompilerCount.java 0 generic-all

@@ -172,6 +172,8 @@ mkdir -p "$WORK/obj"
   for f in "$NATIVE"/native-prism-sw/*.c; do echo "sw $f -DINLINE=inline -I$NATIVE/native-prism-sw"; done
   for f in "$NATIVE"/native-prism/*.c; do echo "common $f"; done
   echo "font $NATIVE/native-font/freetype.c -D__linux__ -D_ENABLE_HARFBUZZ=1 -I$DESKTOP/libfreetype/include"
+  # Linked to the HarfBuzz and the FreeType in the JDK's libraries.
+  echo "font $HERE/native/shape.c -I$DESKTOP/libfreetype/include -I$DESKTOP/libharfbuzz"
   # javax.imageio has functions of the same names.
   renamed=
   for f in init_source fill_input_buffer skip_input_data term_source; do renamed+=" -Dimageio_$f=javafx_imageio_$f"; done

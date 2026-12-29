@@ -1,0 +1,5 @@
+null 10000 49995000
+deflate 10000 49995000
+bzip2 10000 49995000
+snappy: AvroRuntimeException
+zstandard: ClassNotFoundException

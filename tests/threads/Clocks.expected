@@ -1,0 +1,21 @@
+nanoTime went back 0
+currentTimeMillis went back 0
+new threads off 0
+steps under 1 ms true
+clocks agree true
+sleep 1000 us: soon after
+sleep 5000 us: soon after
+sleep 20000 us: soon after
+sleep 100000 us: soon after
+sleep 300 us: soon after
+parkNanos 50 us: soon after
+parkNanos 500 us: soon after
+parkNanos 5000 us: soon after
+wait 1000 us: soon after
+wait 5000 us: soon after
+wait 20000 us: soon after
+Condition.await 2000 us: soon after
+poll 2000 us: soon after
+tryAcquire 2000 us: soon after
+early none
+a fixed rate keeps up true

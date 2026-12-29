@@ -51,7 +51,9 @@ export function checkProgram (jars, settings, image) {
     if (packages.length === 0) findings.push(problem('package.json', `"orivon-jvm".modules names ${module}, which this Java does not have`))
     else {
       const what = `the jars use ${module} (${packages.slice(0, SHOWN).join(', ')}), which this Java does not have`
-      findings.push(settings.show === 'window' ? problem('package.json', `${what}, so no window can be drawn`) : warning('package.json', `${what}: the program fails where it reaches them`))
+      // Films and web pages are parts of a window; without the rest of JavaFX there is none.
+      const whole = settings.show === 'window' && !packages.every((name) => /^javafx\.scene\.(?:media|web)(?:\.|$)/.test(name))
+      findings.push(whole ? problem('package.json', `${what}, so no window can be drawn`) : warning('package.json', `${what}: the program fails where it reaches them`))
     }
   }
   const lost = unheld(image, files)

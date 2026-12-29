@@ -3,6 +3,9 @@
 // by name. Every other line goes to the shim's own shell.
 import { isJava } from './java.js'
 
+/** The operators after which the next word is a command. */
+const STARTS = /^(?:\|\|?|&&?|;|\()$/
+
 const OPERATOR = /^(?:\|\|?|&&?|;|\d?>>?(?:&\d)?|<|\(|\))/
 
 /**
@@ -87,7 +90,11 @@ export function javaLine (line, env) {
     own[words[from].slice(0, at)] = words[from].slice(at + 1)
     from += 1
   }
-  if (!isJava(words[from])) return undefined
+  if (!isJava(words[from])) {
+    // Java behind another command of the line would otherwise reach the shim's shell, which finds no `java`.
+    const later = operators.find((operator) => STARTS.test(operator.text) && isJava(words.slice(operator.before).find((word) => !/^[A-Za-z_]\w*=/.test(word))))
+    return later === undefined ? undefined : { refused: later.text }
+  }
   const rest = operators.filter((operator) => !(operator.before === 2 && from >= 2 && cwd !== undefined && operator.text === '&&'))
   const merge = rest.length === 1 && rest[0].text === '2>&1'
   if (rest.length > 0 && !merge) return { refused: rest[0].text }

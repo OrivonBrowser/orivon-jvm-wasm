@@ -1,0 +1,18 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index aa28d7e..30f80a3 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -248,9 +248,10 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+     else if (istate->msg() == BytecodeInterpreter::more_monitors) {
+       int monitor_words = frame::interpreter_frame_monitor_size();
+ 
+-      // Allocate the space
+-      stack->overflow_check(monitor_words, THREAD);
+-      if (HAS_PENDING_EXCEPTION) {
++      // Allocate the space. It takes nothing of the engine's stack, which the stack's
++      // limit is about, so what counts is this one's memory.
++      if (stack->available_words() < monitor_words) {
++        ZeroStack::handle_overflow(THREAD);
+         // The frame may hold others already: it handles the exception, or gives them
+         // back, as for one that a call has thrown.
+         istate->set_msg(BytecodeInterpreter::method_resume);

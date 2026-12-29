@@ -51,8 +51,11 @@ sigaction statx unlinkat
 """
 
 # By Java programs, through Linker.nativeLinker().defaultLookup(): on Linux all
-# of libc and libm; here the functions of standard C, and those of POSIX that
-# need no structure whose layout a program would have to know from Linux.
+# of libc and libm; here the functions of standard C and those of POSIX and Linux
+# that programs name. A structure of theirs is laid out as on a Linux of 32 bits.
+# Not alarm, setitimer, timer_create, shm_open, sem_open, shmat: a program that names
+# one is rewritten by the host, a check in each loop or a second memory behind each
+# access, and java.wasm grows by 0.3 or 14 MB and slows down for everybody.
 LIBC_PROGRAMS = """
 memchr memcmp memcpy memmove memset strcat strchr strcmp strcoll strcpy strcspn
 strerror strlen strncat strncmp strncpy strpbrk strrchr strspn strstr strtok
@@ -92,7 +95,7 @@ wcsrchr wcsrtombs wcsspn wcsstr wcstod wcstof wcstok wcstol wcstoll wcstoul
 wcstoull wcsxfrm wmemchr wmemcmp wmemcpy wmemmove wmemset wprintf iswalnum
 iswalpha iswblank iswcntrl iswctype iswdigit iswgraph iswlower iswprint iswpunct
 iswspace iswupper iswxdigit towctrans towlower towupper wctrans wctype
-access alarm chdir chmod chown close creat dup dup2 dup3 execv execve execvp
+access chdir chmod chown close creat dup dup2 dup3 execv execve execvp
 fchdir fchmod fchown fcntl fdatasync flock fsync ftruncate getcwd getegid
 geteuid getgid gethostname getlogin getpagesize getpgid getpgrp getpid getppid
 getsid getuid ioctl isatty lchown link lseek mkdir mkfifo open openat pause pipe
@@ -106,14 +109,43 @@ gai_strerror eventfd epoll_create1 epoll_ctl epoll_wait
 madvise mmap mprotect msync munmap getauxval getpriority getrlimit
 getrusage prctl sched_yield setpriority setrlimit sysinfo opendir readdir
 closedir stat fstat lstat fstatat statvfs utimensat futimens
+getgroups getgrouplist getpwuid getpwuid_r getpwnam getpwnam_r getgrgid getgrgid_r
+getgrnam getgrnam_r seteuid setegid getresuid getresgid getlogin_r
+tcgetattr tcsetattr tcdrain tcflow tcflush tcsendbreak tcgetpgrp tcsetpgrp
+cfmakeraw cfgetispeed cfgetospeed cfsetispeed cfsetospeed ttyname_r openpty
+posix_openpt grantpt unlockpt ptsname ptsname_r
+regcomp regexec regerror regfree glob globfree fnmatch getopt getopt_long nftw
+iconv_open iconv iconv_close nl_langinfo newlocale uselocale freelocale
+strptime strlcpy strlcat ffs memrchr rawmemchr bcmp bcopy bzero index rindex
+reallocarray malloc_usable_size secure_getenv clearenv mkostemp mkstemps
+drand48 srand48 lrand48 strtoimax strtoumax wcwidth wcswidth wcsdup mbsnrtowcs
+wcsnrtombs exp10 sincos j0 j1 jn y0 y1 yn timespec_get basename dirname
+__errno_location syscall pthread_self pthread_kill sigemptyset sigfillset
+sigaddset sigdelset sigismember sigprocmask pthread_sigmask sigpending
+sigsuspend sigwait sigtimedwait killpg clock_nanosleep getloadavg get_nprocs
+sched_getaffinity sched_setaffinity posix_spawn posix_spawnp waitid wait3 wait4
+pselect ppoll epoll_create epoll_pwait timerfd_create timerfd_settime
+timerfd_gettime signalfd inotify_init1 inotify_add_watch inotify_rm_watch
+memfd_create sem_init sem_destroy sem_wait sem_trywait
+sem_timedwait sem_post sem_getvalue
+gethostbyname getnameinfo getservbyname inet_aton inet_ntoa if_nametoindex
+if_indextoname getifaddrs freeifaddrs sendmsg recvmsg sendfile
+mlock munlock mincore posix_fallocate posix_fadvise fallocate lockf preadv
+pwritev readlinkat symlinkat linkat mkdirat fchmodat fchownat faccessat
+scandir alphasort dirfd rewinddir seekdir telldir pathconf fpathconf confstr
+statfs fstatfs fstatvfs utime utimes futimes getxattr setxattr listxattr
+removexattr lgetxattr fgetxattr fsetxattr syslog openlog closelog dladdr
 """
 LIBC = {**{n: n for n in (LIBC_JDK + LIBC_PROGRAMS).split()}, **LIBC_ALIASES}
 LIBC_HEADERS = """
-arpa/inet.h ctype.h dirent.h fcntl.h locale.h math.h netdb.h poll.h pthread.h
-sched.h signal.h stdio.h stdlib.h string.h sys/auxv.h sys/epoll.h sys/eventfd.h
-sys/file.h sys/ioctl.h sys/mman.h sys/prctl.h sys/random.h sys/resource.h
-sys/select.h sys/socket.h sys/stat.h sys/statvfs.h sys/sysinfo.h sys/time.h
-sys/uio.h sys/utsname.h sys/wait.h time.h unistd.h wchar.h wctype.h
+arpa/inet.h ctype.h dirent.h dlfcn.h errno.h fcntl.h fnmatch.h ftw.h getopt.h
+glob.h grp.h iconv.h ifaddrs.h inttypes.h langinfo.h libgen.h locale.h malloc.h
+math.h net/if.h netdb.h poll.h pthread.h pty.h pwd.h regex.h sched.h
+semaphore.h signal.h spawn.h stdio.h stdlib.h string.h strings.h sys/auxv.h sys/epoll.h sys/eventfd.h
+sys/file.h sys/inotify.h sys/ioctl.h sys/mman.h sys/prctl.h sys/random.h sys/resource.h
+sys/select.h sys/sendfile.h sys/signalfd.h sys/socket.h sys/stat.h
+sys/statfs.h sys/statvfs.h sys/sysinfo.h sys/time.h sys/timerfd.h
+sys/uio.h sys/utsname.h sys/wait.h sys/xattr.h syslog.h termios.h time.h unistd.h utime.h wchar.h wctype.h
 """.split()
 
 C_TYPES = {0x7F: "int", 0x7E: "long long", 0x7D: "float", 0x7C: "double"}
@@ -348,9 +380,31 @@ void* __real_dlopen(const char* file, int mode);
 void* __real_dlsym(void* restrict handle, const char* restrict name);
 int __real_dlclose(void* handle);
 
+// These two return once every thread has heard of them, which one that computes does
+// not by itself: HotSpot sees to that between a 1 and a 0 (port/jit/wasmJitHost.hpp).
+void orivon_host_wait(int begins);
+
+static void* load(const char* file, int mode) {
+  orivon_host_wait(1);
+  void* handle = __real_dlopen(file, mode);
+  orivon_host_wait(0);
+  return handle;
+}
+
+static void* find(void* handle, const char* name) {
+  orivon_host_wait(1);
+  void* address = __real_dlsym(handle, name);
+  orivon_host_wait(0);
+  return address;
+}
+
+// What a library of the site calls as dlopen and dlsym (port/trim_exports.py).
+__attribute__((visibility("default"), used)) void* orivon_library_dlopen(const char* file, int mode) { return load(file, mode); }
+__attribute__((visibility("default"), used)) void* orivon_library_dlsym(void* handle, const char* name) { return find(handle, name); }
+
 // dlopen(NULL) is the program; a file is the loader's.
 void* __wrap_dlopen(const char* file, int mode) {
-  return file == NULL ? SELF : __real_dlopen(file, mode);
+  return file == NULL ? SELF : load(file, mode);
 }
 
 int __wrap_dlclose(void* handle) { return handle == SELF ? 0 : __real_dlclose(handle); }
@@ -367,7 +421,7 @@ void* __wrap_dlsym(void* restrict handle, const char* restrict name) {
     }
     if (handle == SELF) handle = RTLD_DEFAULT;
   }
-  return __real_dlsym(handle, name);
+  return find(handle, name);
 }
 """
 

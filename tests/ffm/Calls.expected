@@ -1,0 +1,45 @@
+b -100 -99
+s -30000 -29999
+c 65000 65001
+z true false
+f -2.5 -7.5
+l -5000000000 -15000000000
+d 1.0E300 3.3333333333333335E299
+exact 8846599575349906224
+wide 540260646669418552 sum20 -1.5188103870236988E16
+void 4498500
+pointer 4 0 0
+upcalls 9999900000
+sorted 3739356077499436439
+sorted -8948762267558855346
+sorted 5666758920825952666
+sorted -4186228131255756746
+sorted 1315185238292739901
+from 8 threads 3199840000
+from virtual threads
+from threads of C 3199840000
+recursion 10 200
+closed stub: IllegalStateException
+variadic 3.298534888987006E15 99738 2999 -8997000000000 428.429 stré|
+printf says 42 0.125 -1
+printf wrote 24
+errno 6427409197804776464
+open -1 No such file or directory
+states true
+critical heap=false 3343091614343563012
+critical heap=true 3343091614343563012 4500 2983500
+strlen 550000
+not found: no_such_function
+looked up
+pow 100496.6209287787
+getenv HOME matches true
+arena closed IllegalStateException alive false
+arena closed IllegalStateException alive false
+arena cannot close 7 alive true
+arena cannot close 7 alive true
+confined: WrongThreadException
+close: WrongThreadException
+shared closed under readers
+close while held 2
+closed after
+end

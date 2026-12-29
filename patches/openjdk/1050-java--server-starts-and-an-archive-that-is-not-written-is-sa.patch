@@ -1,0 +1,66 @@
+diff --git a/src/hotspot/share/runtime/arguments.cpp b/src/hotspot/share/runtime/arguments.cpp
+index 5123de3..7160e68 100644
+--- a/src/hotspot/share/runtime/arguments.cpp
++++ b/src/hotspot/share/runtime/arguments.cpp
+@@ -3409,6 +3409,15 @@ jint Arguments::parse(const JavaVMInitArgs* initial_cmd_args) {
+       "DumpLoadedClassList is not supported in this VM\n");
+     return JNI_ERR;
+   }
++  if (AOTMode != nullptr && strcmp(AOTMode, "create") == 0) {
++    // This makes the cache and ends, without running the program.
++    jio_fprintf(defaultStream::error_stream(),
++      "-XX:AOTMode=create is not supported in this VM\n");
++    return JNI_ERR;
++  }
++  if (ArchiveClassesAtExit != nullptr || AOTCacheOutput != nullptr || AOTConfiguration != nullptr || AutoCreateSharedArchive) {
++    warning("Shared spaces are not supported in this VM: no archive or AOT cache is written");
++  }
+   if ((CDSConfig::is_using_archive() && xshare_auto_cmd_line) ||
+       log_is_enabled(Info, cds) || log_is_enabled(Info, aot)) {
+     warning("Shared spaces are not supported in this VM");
+diff --git a/src/java.base/unix/native/libjli/java_md.c b/src/java.base/unix/native/libjli/java_md.c
+index 4c4461b..66aca25 100644
+--- a/src/java.base/unix/native/libjli/java_md.c
++++ b/src/java.base/unix/native/libjli/java_md.c
+@@ -296,6 +296,33 @@ MarkOwnProgramsExecutable(void)
+         }
+     }
+ }
++
++/*
++ * lib/jvm.cfg names the VMs a launcher takes, and CheckJvmType() removes the option that picks one. A static launcher
++ * reads neither, and the VM then refuses "-server", which start scripts give. These are the names jvm.cfg of Zero has.
++ */
++static void
++DropVMTypes(int *pargc, char **argv) {
++    int from = 1, to = 1, argc = *pargc;
++    while (from < argc && argv[from][0] == '-') {
++        if (IsWhiteSpaceOption(argv[from])) {
++            argv[to++] = argv[from++];
++            if (from < argc) {
++                argv[to++] = argv[from++];
++            }
++        } else if (JLI_StrCmp(argv[from], "-server") == 0 || JLI_StrCmp(argv[from], "-client") == 0 ||
++                   JLI_StrCmp(argv[from], "-zero") == 0) {
++            from++;
++        } else {
++            argv[to++] = argv[from++];
++        }
++    }
++    while (from < argc) {
++        argv[to++] = argv[from++];
++    }
++    argv[to] = NULL;
++    *pargc = to;
++}
+ #endif
+ 
+ void
+@@ -313,6 +340,7 @@ CreateExecutionEnvironment(int *pargc, char ***pargv,
+         // 'jvmcfg' are not used by the caller for static builds. Simply return.
+ #ifdef __orivon__
+         MarkOwnProgramsExecutable();
++        DropVMTypes(pargc, *pargv);
+ #endif
+         return;
+     }

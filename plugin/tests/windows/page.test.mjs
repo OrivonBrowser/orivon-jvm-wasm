@@ -292,6 +292,50 @@ describe('the mouse', () => {
     assert.deepEqual((await events()).map((m) => [m[2], m[3]]), [[501, 1], [501, 3], [502, 3], [502, 1]]);
   });
 
+  test('back and forward are the program\'s fourth and fifth button, and do not leave the page', async () => {
+    const press = async (x, y, button, bit) => {
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button, buttons: bit, clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button, buttons: 0, clickCount: 1 });
+    };
+    const address = page.url();
+    await page.goto('about:blank');
+    await browser.goto();
+    await page.waitForFunction(() => window.T);
+    await start();
+    await frameWindow();
+    await sent();
+    const [x, y] = at(50, 60);
+    await press(x, y, 'back', 8);
+    await press(x, y, 'forward', 16);
+    assert.deepEqual((await events()).map((e) => e.slice(2, 7)), [[501, 4, 50, 60, 16384], [502, 4, 50, 60, 0], [501, 5, 50, 60, 32768], [502, 5, 50, 60, 0]]);
+    await new Promise((r) => setTimeout(r, 500));
+    assert.equal(page.url(), address);
+  });
+
+  test('over what a popup of JavaFX\'s leaves clear, the mouse is the window\'s below', async () => {
+    await start();
+    await frameWindow();
+    // 60x40 at 40,50 of the window: a shadow of 10 round what is solid.
+    await command('CREATE', 2, 3, 1);
+    await command('BOUNDS', 2, 140, 100, 60, 40);
+    await command('SHOW', 2, 1);
+    await page.evaluate(() => T.java.pixels(2, 60, 40, 0, 0, 60, 40, new Uint8Array(60 * 40 * 4).map((v, k) => {
+      const x = (k >> 2) % 60, y = Math.floor((k >> 2) / 60);
+      return k % 4 !== 3 ? 90 : x < 10 || y < 10 || x >= 50 || y >= 30 ? 60 : 255;
+    })));
+    await frame();
+    const moves = async () => (await sent(true)).filter((m) => m.type === 'event' && m.data[0] === 1).map((m) => m.data.slice(1, 3).join());
+    await page.mouse.move(...at(20, 60));
+    await moves();
+    await page.mouse.move(...at(44, 60));
+    assert.deepEqual(await moves(), ['1,503']);
+    await page.mouse.down();
+    await page.mouse.up();
+    assert.deepEqual(await moves(), ['1,501', '1,502']);
+    await page.mouse.move(...at(60, 70));
+    assert.deepEqual(await moves(), ['1,505', '2,504', '2,503']);
+  });
+
   test('the frame\'s press is FRAME, not a mouse event', async () => {
     await start();
     await frameWindow();
@@ -323,7 +367,7 @@ describe('the mouse', () => {
 });
 
 describe('the keyboard', () => {
-  const key = (id, code, char, modifiers = 0, location = 1) => [3, 1, id, code, char, modifiers, location, 0, 0];
+  const key = (id, code, char, modifiers = 0, location = 1) => [3, 1, id, code, char, modifiers, location, 8, 0]; // 8: the keys that lock are known, and none is on
   async function ready() {
     await start();
     await frameWindow();

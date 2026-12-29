@@ -1,0 +1,21 @@
+getThreadInfo with a depth
+  app//OtherThreads.sleep(OtherThreads.java:23)
+  app//OtherThreads.middle(OtherThreads.java:17)
+  app//OtherThreads.hold(OtherThreads.java:11)
+getThreadInfo with locks
+  app//OtherThreads.sleep(OtherThreads.java:23)
+  app//OtherThreads.middle(OtherThreads.java:17)
+  app//OtherThreads.hold(OtherThreads.java:11)
+  holds a java.lang.StringBuilder since app//OtherThreads.middle(OtherThreads.java:17)
+  holds a java.lang.StringBuilder since app//OtherThreads.hold(OtherThreads.java:11)
+dumpAllThreads
+  app//OtherThreads.sleep(OtherThreads.java:23)
+  app//OtherThreads.middle(OtherThreads.java:17)
+  app//OtherThreads.hold(OtherThreads.java:11)
+  holds a java.lang.StringBuilder since app//OtherThreads.middle(OtherThreads.java:17)
+  holds a java.lang.StringBuilder since app//OtherThreads.hold(OtherThreads.java:11)
+getStackTrace
+  OtherThreads.sleep(OtherThreads.java:23)
+  OtherThreads.middle(OtherThreads.java:17)
+  OtherThreads.hold(OtherThreads.java:11)
+woken

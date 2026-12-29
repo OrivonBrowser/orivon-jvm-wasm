@@ -69,6 +69,11 @@ final class WasmGraphicsConfig extends GraphicsConfiguration implements LWGraphi
     }
 
     @Override
+    public boolean isTranslucencyCapable() {
+        return true;
+    }
+
+    @Override
     public Rectangle getBounds() {
         return device.getBounds();
     }

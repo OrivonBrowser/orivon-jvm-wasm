@@ -1,0 +1,49 @@
+diff --git a/src/hotspot/share/runtime/arguments.cpp b/src/hotspot/share/runtime/arguments.cpp
+index e607699..e994348 100644
+--- a/src/hotspot/share/runtime/arguments.cpp
++++ b/src/hotspot/share/runtime/arguments.cpp
+@@ -1681,6 +1681,18 @@ bool Arguments::create_numbered_module_property(const char* prop_base_name, cons
+   return false;
+ }
+ 
++#ifdef __orivon__
++// The heap is one piece of the 4 GB a program has at most, and more of them than this
++// is not free in one piece. Scripts that start a program say -Xmx2g and -Xmx4g to a
++// Java that takes memory as it needs it: here one starts too, with less.
++static void limit_heap_option(const char* option, julong* size, bool too_big) {
++  const julong most = 1900 * M;
++  if (!too_big && *size <= most) return;
++  warning("%s is more than a WebAssembly program can have in one piece: the heap gets 1900 MB", option);
++  *size = most;
++}
++#endif
++
+ Arguments::ArgsRange Arguments::parse_memory_size(const char* s,
+                                                   julong* long_arg,
+                                                   julong min_size,
+@@ -2108,6 +2120,12 @@ jint Arguments::parse_each_vm_init_arg(const JavaVMInitArgs* args, JVMFlagOrigin
+       julong size = 0;
+       // an initial heap size of 0 means automatically determine
+       ArgsRange errcode = parse_memory_size(tail, &size, 0);
++#ifdef __orivon__
++      if (errcode == arg_too_big || errcode == arg_in_range) {
++        limit_heap_option(option->optionString, &size, errcode == arg_too_big);
++        errcode = arg_in_range;
++      }
++#endif
+       if (errcode != arg_in_range) {
+         jio_fprintf(defaultStream::error_stream(),
+                     "Invalid initial heap size: %s\n", option->optionString);
+@@ -2124,6 +2142,12 @@ jint Arguments::parse_each_vm_init_arg(const JavaVMInitArgs* args, JVMFlagOrigin
+     } else if (match_option(option, "-Xmx", &tail) || match_option(option, "-XX:MaxHeapSize=", &tail)) {
+       julong long_max_heap_size = 0;
+       ArgsRange errcode = parse_memory_size(tail, &long_max_heap_size, 1);
++#ifdef __orivon__
++      if (errcode == arg_too_big || errcode == arg_in_range) {
++        limit_heap_option(option->optionString, &long_max_heap_size, errcode == arg_too_big);
++        errcode = arg_in_range;
++      }
++#endif
+       if (errcode != arg_in_range) {
+         jio_fprintf(defaultStream::error_stream(),
+                     "Invalid maximum heap size: %s\n", option->optionString);

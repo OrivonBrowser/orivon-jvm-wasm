@@ -1,0 +1,23 @@
+diff --git a/src/hotspot/share/oops/resolvedMethodEntry.hpp b/src/hotspot/share/oops/resolvedMethodEntry.hpp
+index 87ae194..4ab96cf 100644
+--- a/src/hotspot/share/oops/resolvedMethodEntry.hpp
++++ b/src/hotspot/share/oops/resolvedMethodEntry.hpp
+@@ -132,11 +132,15 @@ class ResolvedMethodEntry {
+   };
+ 
+ #ifdef __wasm__
++  // Another thread that finds the number must find a class that was there then, not the one of before,
++  // which may be gone: so the class is written first, and the number read first.
+   void see_class(Klass* klass, int unloads) {
+-    _seen_class = klass;
+-    _seen_unloads = unloads;
++    if (_seen_class != klass) AtomicAccess::store(&_seen_class, klass);
++    if (_seen_unloads != unloads) AtomicAccess::release_store(&_seen_unloads, unloads);
++  }
++  Klass* seen_class(int unloads) const {
++    return AtomicAccess::load_acquire(&_seen_unloads) == unloads ? AtomicAccess::load(&_seen_class) : nullptr;
+   }
+-  Klass* seen_class(int unloads) const { return _seen_unloads == unloads ? _seen_class : nullptr; }
+ #endif
+ 
+   // Flags

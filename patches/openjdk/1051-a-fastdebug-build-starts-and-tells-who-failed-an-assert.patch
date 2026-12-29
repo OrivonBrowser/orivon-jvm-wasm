@@ -1,0 +1,79 @@
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index a0185e3..1dcc9ff 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -52,7 +52,8 @@ bool ZeroStack::native_stack_has(int bytes) {
+   if (thread->is_Java_thread()) {
+     ZeroStack *stack = JavaThread::cast(thread)->zero_stack();
+     if (!stack->needs_setup()) {
+-      java = pointer_delta(stack->_segment_top, stack->_sp, 1);
++      // A method handle's call takes arguments off the stack that the caller of the segment put there.
++      java = stack->_sp < stack->_segment_top ? pointer_delta(stack->_segment_top, stack->_sp, 1) : 0;
+       c = stack->_segment != nullptr ? pointer_delta(stack->_segment_base, &reserve, 1)
+                                      : c - MIN2(c, stack->total_words() * (size_t) wordSize);
+     }
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index b2412e9..5cdccba 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -1650,7 +1650,12 @@ bool os::dll_address_to_library_name(address addr, char* buf,
+       jio_snprintf(buf, buflen, "%s", dlinfo.dli_fname);
+     }
+     if (dlinfo.dli_fbase != nullptr && offset != nullptr) {
++#ifdef __wasm__
++      // A function's address is its place in a table, which lies below every module's. Who has the offset takes it off again.
++      *offset = (int) ((uintptr_t) addr - (uintptr_t) dlinfo.dli_fbase);
++#else
+       *offset = pointer_delta_as_int(addr, (address)dlinfo.dli_fbase);
++#endif
+     }
+     return true;
+   }
+diff --git a/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp b/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
+index 810bcdc..95e0629 100644
+--- a/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
++++ b/src/hotspot/os_cpu/linux_zero/os_linux_zero.cpp
+@@ -355,6 +355,11 @@ void os::current_stack_base_and_size(address* base, size_t* size) {
+     // The block of memory returned by pthread_attr_getstack() includes
+     // guard pages where present.  We need to trim these off.
+     size_t page_bytes = os::vm_page_size();
++#ifdef __wasm__
++    // Memory has no protection there, so a stack has no guard pages and need not begin at a page.
++    pthread_attr_destroy(&attr);
++    return;
++#endif
+     assert(((intptr_t) bottom & (page_bytes - 1)) == 0, "unaligned stack");
+ 
+     size_t guard_bytes;
+diff --git a/src/hotspot/share/prims/jni.cpp b/src/hotspot/share/prims/jni.cpp
+index 46e2e7b..5bedde2 100644
+--- a/src/hotspot/share/prims/jni.cpp
++++ b/src/hotspot/share/prims/jni.cpp
+@@ -1796,6 +1796,7 @@ JNI_END
+ // are not local have a tag in their lowest bits.
+ template <typename T>
+ static inline bool jni_get_field_fast(jobject obj, jfieldID fieldID, T* value) {
++  if (VerifyJNIFields) return false;  // it needs the object's class
+   uint64_t* counter = (uint64_t*) SafepointSynchronize::safepoint_counter_addr();
+   uint64_t before = __atomic_load_n(counter, __ATOMIC_SEQ_CST);
+   if ((before & 1) != 0 || !is_aligned(obj, sizeof(oop)) || JvmtiExport::should_post_field_access()) return false;
+diff --git a/src/hotspot/share/utilities/debug.cpp b/src/hotspot/share/utilities/debug.cpp
+index 23e8281..7cacc2d 100644
+--- a/src/hotspot/share/utilities/debug.cpp
++++ b/src/hotspot/share/utilities/debug.cpp
+@@ -192,6 +192,15 @@ void report_vm_error(const char* file, int line, const char* error_msg, const ch
+   const void* context = nullptr;
+   const void* siginfo = nullptr;
+ 
++#if defined(__orivon__) && defined(ASSERT)
++  // No address of a function is seen from inside. A trap is told by the engine with the names of all functions on its stack.
++  if (getenv("ORIVON_TRAP_ON_ASSERT") != nullptr) {
++    ::fprintf(stderr, "%s:%d: %s: ", file, line, error_msg);
++    ::vfprintf(stderr, detail_fmt, detail_args);
++    ::fputc('\n', stderr);
++    __builtin_trap();
++  }
++#endif
+ #ifdef CAN_SHOW_REGISTERS_ON_ASSERT
+   if (os::current_thread_id() == g_asserting_thread.load_relaxed()) {
+     context = os::get_saved_assert_context(&siginfo);

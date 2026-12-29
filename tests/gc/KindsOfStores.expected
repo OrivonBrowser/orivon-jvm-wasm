@@ -1,0 +1,41 @@
+young putfield: broken 0
+young putfield volatile: broken 0
+young aastore: broken 0
+young arraycopy: broken 0
+young arraycopy of itself: broken 0
+young Arrays.fill: broken 0
+young VarHandle.set: broken 0
+young setOpaque: broken 0
+young setRelease: broken 0
+young setVolatile: broken 0
+young compareAndSet: broken 0
+young weakCompareAndSet: broken 0
+young compareAndExchange: broken 0
+young getAndSet: broken 0
+young array compareAndSet: broken 0
+young array getAndSet: broken 0
+young updater: broken 0
+young updater getAndSet: broken 0
+young MethodHandle: broken 0
+young reflection: broken 0
+hidden putfield: broken 0
+hidden putfield volatile: broken 0
+hidden aastore: broken 0
+hidden arraycopy: broken 0
+hidden arraycopy of itself: broken 0
+hidden Arrays.fill: broken 0
+hidden VarHandle.set: broken 0
+hidden setOpaque: broken 0
+hidden setRelease: broken 0
+hidden setVolatile: broken 0
+hidden compareAndSet: broken 0
+hidden weakCompareAndSet: broken 0
+hidden compareAndExchange: broken 0
+hidden getAndSet: broken 0
+hidden array compareAndSet: broken 0
+hidden array getAndSet: broken 0
+hidden updater: broken 0
+hidden updater getAndSet: broken 0
+hidden MethodHandle: broken 0
+hidden reflection: broken 0
+[I

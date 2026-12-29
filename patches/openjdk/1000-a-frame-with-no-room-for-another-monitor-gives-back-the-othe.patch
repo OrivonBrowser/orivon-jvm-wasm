@@ -1,0 +1,19 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index a71c216..aa28d7e 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -250,8 +250,12 @@ void ZeroInterpreter::main_loop(int recurse, TRAPS) {
+ 
+       // Allocate the space
+       stack->overflow_check(monitor_words, THREAD);
+-      if (HAS_PENDING_EXCEPTION)
+-        break;
++      if (HAS_PENDING_EXCEPTION) {
++        // The frame may hold others already: it handles the exception, or gives them
++        // back, as for one that a call has thrown.
++        istate->set_msg(BytecodeInterpreter::method_resume);
++        continue;
++      }
+       stack->alloc(monitor_words * wordSize);
+ 
+       // Move the expression stack contents

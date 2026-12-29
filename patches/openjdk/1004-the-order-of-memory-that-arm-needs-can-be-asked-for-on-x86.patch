@@ -1,0 +1,28 @@
+diff --git a/src/hotspot/cpu/zero/globals_zero.hpp b/src/hotspot/cpu/zero/globals_zero.hpp
+index b01112c..5b7174d 100644
+--- a/src/hotspot/cpu/zero/globals_zero.hpp
++++ b/src/hotspot/cpu/zero/globals_zero.hpp
+@@ -105,6 +105,10 @@ define_pd_global(bool, CompactStrings, true);
+           "Bytes of the engine's own stack that a thread may take: "        \
+           "what a Worker of Chromium has")                                  \
+                                                                             \
++  product(bool, WasmWeakMemory, false,                                      \
++          "Order memory as a processor needs that is not x86. It is found "  \
++          "out which this is: with true, x86 can be tested the same way")   \
++                                                                            \
+   product(bool, WasmJITInline, true,                                        \
+           "Compile small methods into their callers")                       \
+                                                                             \
+diff --git a/src/hotspot/cpu/zero/vm_version_zero.cpp b/src/hotspot/cpu/zero/vm_version_zero.cpp
+index 2a51859..ff7bce1 100644
+--- a/src/hotspot/cpu/zero/vm_version_zero.cpp
++++ b/src/hotspot/cpu/zero/vm_version_zero.cpp
+@@ -47,7 +47,7 @@ static bool orders_as_x86() {
+ 
+ void VM_Version::initialize() {
+ #ifdef __wasm__
+-  wasm_orders_weakly = !orders_as_x86();
++  wasm_orders_weakly = WasmWeakMemory || !orders_as_x86();
+   // The engine sees to these.
+   if (FLAG_IS_DEFAULT(UseUnalignedAccesses)) FLAG_SET_DEFAULT(UseUnalignedAccesses, true);
+ #else

@@ -1,0 +1,520 @@
+| | +-- testReduceUBiFunctionOfUQsuperTUBinaryOperatorOfU() [X] /R/LICENSE.txt
+| | +-- testReduceTBinaryOperatorOfT() [X] /R/LICENSE.txt
+| | +-- testReduceBinaryOperatorOfT() [X] /R/LICENSE.txt
+| | +-- testIsEmptyDirectory() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testIsEmpty() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin
+| | '-- testisEmptyFile() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin
+| | +-- testSetLastModifiedTime() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testNewDirectoryStreamPathString() [X] java.nio.file.NoSuchFileException: target
+| | +-- testSetAttribute() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testGetOwner() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testNewBufferedReaderPath() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testWalkPathFileVisitOptionArray() [X] java.nio.file.NoSuchFileException: target
+| | +-- testFind() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testList() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | +-- testSize() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testLinesPath() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCreateSymbolicLink() [X] java.nio.file.NoSuchFileException: target/to_another_file.txt
+| | +-- testNewInputStream() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCopyPathPathCopyOptionArray() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCreateTempDirectoryPathStringFileAttributeOfQArray() [X] java.nio.file.NoSuchFileException: target/prefixN
+| | +-- testReadAttributesPathStringLinkOptionArray() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testGetLastModifiedTime() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testGetFileStore() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testNewBufferedReaderPathCharset() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testNewByteChannelPathSetOfQextendsOpenOptionFileAttributeOfQArray() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCreateTempFilePathStringStringFileAttributeOfQArray() [X] java.nio.file.NoSuchFileException: target/prefixNsuffix
+| | +-- testReadAllLinesPathCharset() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testWalkPathIntFileVisitOptionArray() [X] java.nio.file.NoSuchFileException: target
+| | +-- testNewDirectoryStreamPath() [X] java.nio.file.NoSuchFileException: target
+| | +-- testNewByteChannelPathOpenOptionArray() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testReadAttributesPathClassOfALinkOptionArray() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCreateFile() [X] java.nio.file.NoSuchFileException: target/file.txt
+| | +-- testCreateLink() [X] java.nio.file.NoSuchFileException: target/to_another_file.txt -> src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testWalkFileTreePathSetOfFileVisitOptionIntFileVisitorOfQsuperPath() [X] java.nio.file.NoSuchFileException: target
+| | +-- testGetAttribute() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testReadAllLinesPath() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCopyPathOutputStream() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testReadAllBytes() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testLinesPathCharset() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | '-- testSetOwner() [X] java.nio.file.NoSuchFileException: src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testReadByteArray() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testRead() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testSkip() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testAvailableAfterClose() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testAvailableLong() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testGetters() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testReadByteArrayBounds() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testBuilderPathOpenOptions() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testBuilderRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testDeprecatedConstructorCloseOnCloseTrue() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testAvailableAfterOpen() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testDeprecatedConstructorRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testDeprecatedConstructors() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testReadAfterClose() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testConstructorCloseOnCloseFalse() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testBuilderFile() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | '-- testBuilderPath() [X] src/test/resources/org/apache/commons/io/test-file-iso8859-1.bin (No such file or directory)
+| | +-- testReadAfterClose_ChannelInputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testGetCharSequence() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetFile() [X] File does not exist: /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin ==> expected: <true> but was: <false>
+| | +-- testGetPath() [X] expected: <true> but was: <false>
+| | +-- testGetRandomAccessFile() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [1] READ [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [2] WRITE [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [3] APPEND [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [4] TRUNCATE_EXISTING [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [5] CREATE [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [6] CREATE_NEW [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [7] DELETE_ON_CLOSE [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [8] SPARSE [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | +-- [9] SYNC [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | | '-- [10] DSYNC [X] /R/target/AbstractOriginTest.txt (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArrayAt_0_1() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArrayAt_1_1() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetReader() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetInputStream() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetInputStreamFileURI() [X] /R/src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| |   +-- [1] http://example.com [X] example.com
+| |   '-- [2] https://example.com [X] example.com
+| | +-- testGetFreeSpaceKb_String() [X] pom.xml
+| | +-- testGetFreeSpace_String() [X] pom.xml
+| | '-- testGetFreeSpaceKb_String_long() [X] pom.xml
+| | +-- testForEachRemaining() [X] /R/LICENSE.txt
+| | +-- testHasNext() [X] /R/LICENSE.txt
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testReadAfterClose_ChannelInputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testNormalUse() [X] org/apache/commons/codec/digest/DigestUtils
+| | +-- testMultiByteBreak() [X] URI is not hierarchical
+| | +-- testForEachRemaining() [X] /R/LICENSE.txt
+| | +-- testHasNext() [X] /R/LICENSE.txt
+| | +-- testReadAfterClose_ChannelInputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testNormalUse() [X] org/apache/commons/codec/digest/DigestUtils
+| | +-- testJavadocExampleUsingNio() [X] expected: <true> but was: <false>
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetPath() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [1] READ [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [2] WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [3] APPEND [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [4] TRUNCATE_EXISTING [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [5] CREATE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [6] CREATE_NEW [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [7] DELETE_ON_CLOSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [8] SPARSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [9] SYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | '-- [10] DSYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetOutputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetWriter() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | '-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testSize() [X] Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.nio.file.NoSuchFileException>
+| | +-- testGetByteArray() [X] Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.nio.file.NoSuchFileException>
+| | +-- testUnsupportedEncodingUTF16() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | +-- testLineCount() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | +-- testToString() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | +-- testFileSizeIsExactMultipleOfBlockSize() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | '-- testUnsupportedEncodingBig5() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | +-- testThrowsOnNullList() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| |   +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| |   '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testReadAfterClose_ChannelInputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testCloseHandleIOException() [X] 
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testFiles() [X] Filter(File) org.apache.commons.io.filefilter.FileFileFilter not true for pom.xml ==> expected: <true> but was: <false>
+| | +-- testDirectory() [X] Filter(File) org.apache.commons.io.filefilter.DirectoryFileFilter not true for src ==> expected: <true> but was: <false>
+| | +-- testCanRead() [X] Filter(File) org.apache.commons.io.filefilter.AndFileFilter not true for /R/junit-N/read-only-file1.txt ==> expected: <true> but was: <false>
+| | +-- testCanWrite() [X] Filter(File) org.apache.commons.io.filefilter.CanWriteFileFilter not false for /R/junit-N/read-only-file2.txt ==> expected: <false> but was: <true>
+| | +-- testDeleteDirectory1FileSize1OverrideReadOnly() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin' does not exist
+| | +-- testDeleteDirectory1FileSize0() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin' does not exist
+| | +-- testDeleteDirectory1FileSize1() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin' does not exist
+| | +-- testDeleteDirectory1FileSize0ForceOn() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin' does not exist
+| | +-- testDeleteDirectory1FileSize1ForceOff() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin' does not exist
+| | +-- testDeleteDirectory1FileSize1NoOption() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin' does not exist
+| | +-- testDeleteDirectory1FileSize1ForceOn() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin' does not exist
+| | +-- testDeleteDirectory1FileSize0ForceOff() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin' does not exist
+| | +-- testDeleteDirectory1FileSize0NoOption() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin' does not exist
+| | '-- testDeleteDirectory1FileSize0OverrideReadonly() [X] Source 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin' does not exist
+| | +-- testSize() [X] Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.nio.file.NoSuchFileException>
+| | +-- testGetByteArray() [X] Unexpected exception type thrown, expected: <java.lang.UnsupportedOperationException> but was: <java.nio.file.NoSuchFileException>
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [1] READ [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [2] WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [3] APPEND [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [4] TRUNCATE_EXISTING [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [5] CREATE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [6] CREATE_NEW [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [7] DELETE_ON_CLOSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [8] SPARSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [9] SYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | '-- [10] DSYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetOutputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetWriter() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | '-- testGetPath() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testReadTwiceWithoutBOM() [X] mark/reset not supported
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testReadTwiceWithBOM() [X] mark/reset not supported
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | +-- testFileSizeIsExactMultipleOfBlockSize() [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| |   +-- BlockSize=1 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| |   +-- BlockSize=3 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| |   +-- BlockSize=8 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| |   +-- BlockSize=256 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| |   '-- BlockSize=4096 [X] Cannot invoke "java.net.URL.toURI()" because the return value of "org.apache.commons.io.TestResources.getURL(String)" is null
+| | | +-- [1] READ_ONLY [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [2] READ_WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [3] READ_WRITE_SYNC_ALL [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | '-- [4] READ_WRITE_SYNC_CONTENT [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| |   +-- [1] READ_ONLY [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| |   +-- [2] READ_WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| |   +-- [3] READ_WRITE_SYNC_ALL [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| |   '-- [4] READ_WRITE_SYNC_CONTENT [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testResourceToString_ExistingResourceAtSubPackage() [X] URI is not hierarchical
+| | +-- testResourceToByteArray_ExistingResourceAtSubPackage() [X] URI is not hierarchical
+| | +-- testResourceToString_NullCharset() [X] Resource not found: /org/apache/commons/io//test-file-utf8.bin
+| | +-- testResourceToString_ExistingResourceAtRootPackage() [X] URI is not hierarchical
+| | +-- testResourceToURL_ExistingResourceAtRootPackage_WithClassLoader() [X] Resource not found: org/apache/commons/io/test-file-utf8.bin
+| | +-- testResourceToString_NullCharset_WithClassLoader() [X] Resource not found: org/apache/commons/io/test-file-utf8.bin
+| | +-- testResourceToByteArray_ExistingResourceAtRootPackage_WithClassLoader() [X] URI is not hierarchical
+| | +-- testResourceToByteArray_ExistingResourceAtSubPackage_WithClassLoader() [X] URI is not hierarchical
+| | +-- testResourceToString_ExistingResourceAtSubPackage_WithClassLoader() [X] URI is not hierarchical
+| | +-- testResourceToURL_ExistingResourceAtSubPackage_WithClassLoader() [X] Resource not found: org/apache/commons/io/FileUtilsTestDataCR.dat
+| | +-- testResourceToString_ExistingResourceAtRootPackage_WithClassLoader() [X] URI is not hierarchical
+| | +-- testContentEquals_InputStream_InputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt (No such file or directory)
+| | +-- testResourceToByteArray_ExistingResourceAtRootPackage() [X] URI is not hierarchical
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| |   +-- [1] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| |   '-- [2] 0 files, 0 directories, 0 bytes [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetPath() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [1] READ [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [2] WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [3] APPEND [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [4] TRUNCATE_EXISTING [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [5] CREATE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [6] CREATE_NEW [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [7] DELETE_ON_CLOSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [8] SPARSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [9] SYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | '-- [10] DSYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetOutputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | '-- testGetWriter() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetFile() [X] File does not exist: src/test/resources/org/apache/commons/io/test-file-20byteslength.bin ==> expected: <true> but was: <false>
+| | +-- testGetPath() [X] expected: <true> but was: <false>
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | '-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testReadAfterClose_ChannelInputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testDeleteFileDirectory1FileSize0() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0/file-size-0.bin
+| | +-- testDeleteFileDirectory1FileSize1() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin
+| | +-- testDeleteReadOnlyFileDirectory1FileSize1() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin
+| | '-- testSetReadOnlyFileDirectory1FileSize1() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin
+| | +-- testFileContentEqualsZip() [X] expected: <false> but was: <true>
+| | +-- testDirectoryContentEquals() [X] expected: <false> but was: <true>
+| | +-- testDirectoryAndFileContentEquals() [X] expected: <false> but was: <true>
+| | '-- testFileContentEqualsZipFileSystem() [X] src/test/resources/org/apache/commons/io/test-same-size-diff-contents.zip
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetPath() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [1] READ [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [2] WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [3] APPEND [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [4] TRUNCATE_EXISTING [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [5] CREATE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [6] CREATE_NEW [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [7] DELETE_ON_CLOSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [8] SPARSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [9] SYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | '-- [10] DSYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetOutputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | '-- testGetWriter() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | | +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | '-- testClose() [X] Cannot enter synchronized block because "this.lock" is null
+| | +-- testCompareLong() [X] /R/LICENSE.txt
+| | +-- testComparePath() [X] /R/LICENSE.txt
+| | '-- testAsComparator() [X] java.nio.file.NoSuchFileException: /R/LICENSE.txt
+| | +-- testReadStringSimpleUtf8() [X] src/test/resources/org/apache/commons/io/test-file-simple-utf8.bin
+| | +-- testReadStringEmptyFile() [X] src/test/resources/org/apache/commons/io/test-file-empty.bin
+| | +-- testCopyDirectoryForDifferentFilesystemsWithAbsolutePathReverse() [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | +-- testNewDirectoryStream() [X] java.util.NoSuchElementException
+| | +-- testCopyFile() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin
+| | +-- testCopyURL() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1/file-size-1.bin (No such file or directory)
+| | +-- testCopyDirectoryForDifferentFilesystemsWithRelativePathReverse() [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | +-- testCopyDirectoryForDifferentFilesystemsWithAbsolutePath() [X] src/test/resources/org/apache/commons/io/test.jar
+| | +-- testCopyDirectoryForDifferentFilesystemsWithRelativePath() [X] src/test/resources/org/apache/commons/io/test.jar
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetPath() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [1] READ [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [2] WRITE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [3] APPEND [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [4] TRUNCATE_EXISTING [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [5] CREATE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [6] CREATE_NEW [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [7] DELETE_ON_CLOSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [8] SPARSE [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | +-- [9] SYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | | '-- [10] DSYNC [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetOutputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | '-- testGetWriter() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testCountFolders2FileSize2() [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | +-- testCountFolders2FileSize4() [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-4
+| | +-- testCountFolders1FileSize0() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | '-- testCountFolders1FileSize1() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testConstructorFileInputOpenOptions() [X] pom.xml
+| | +-- testConstructorFileInput() [X] pom.xml
+| | +-- testConstructorURLConnectionInput() [X] (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+| | +-- testConstructorPathInput() [X] pom.xml
+| | +-- testConstructorURLInput() [X] (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+| | +-- testConstructorInputStreamInput() [X] pom.xml
+| | +-- testDeleteDirectory2FileSize2() [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | +-- testDeleteDirectory1FileSize0() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | +-- testDeleteDirectory1FileSize1() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testDeleteDirectory1FileSize0NoOptions() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | '-- testDeleteDirectory1FileSize0OverrideReadOnly() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <3> but was: <0>
+| | | +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | | '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| |   +-- [1] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| |   +-- [2] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| |   '-- [3] org.apache.commons.io.file.AccumulatorPathVisitorTest$$Lambda/0xH... [X] getDirectoryCounter ==> expected: <1> but was: <0>
+| | +-- testCleanDirectory2FileSize2() [X] /R/src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | +-- testCleanDirectory1FileSize0() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | '-- testCleanDirectory1FileSize1() [X] /R/src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testJavadocExampleUsingNio() [X] expected: <1> but was: <0>
+| | +-- testNoCounting() [X] expected: <false> but was: <true>
+| | '-- testJavadocExampleUsingIo() [X] expected: <1> but was: <0>
+| | +-- testFilterByName() [X] java.util.NoSuchElementException
+| | +-- testGetCharSequence() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testSize() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetByteArray() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | +-- testGetFile() [X] File does not exist: src/test/resources/org/apache/commons/io/test-file-20byteslength.bin ==> expected: <true> but was: <false>
+| | +-- testGetPath() [X] expected: <true> but was: <false>
+| | +-- testGetRandomAccessFile() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_0() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_0_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetByteArrayAt_1_1() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin (No such file or directory)
+| | +-- testGetReader() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | '-- testGetInputStream() [X] src/test/resources/org/apache/commons/io/test-file-20byteslength.bin
+| | '-- testDataIntegrityWithBufferedReader(String, String, Integer, boolean, boolean) [X] java.nio.file.FileSystemNotFoundException
+| | +-- testThrowsOnNullList() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | '-- testThrowsOnCannotDeleteFile() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testFilterAndLimitB() [X] [B] Result Size ==> expected: <2> but was: <1>
+| | +-- testFilterAndLimitC() [X] [C] Result Size ==> expected: <4> but was: <1>
+| | +-- testFilterAndLimitD() [X] [D] Result Size ==> expected: <8> but was: <1>
+| | +-- testFilterString() [X] Result Size ==> expected: <0> but was: <4>
+| | +-- testMultiThreadCancel() [X] CancelException not thrown for 'DirectoryWalker.java'
+| | +-- testCancel() [X] CancelException not thrown for 'DirectoryWalker.java'
+| | +-- testFilter() [X] Result Size ==> expected: <10> but was: <1>
+| | +-- testFilterDirAndFile1() [X] [DirAndFile1] Result Size ==> expected: <8> but was: <1>
+| | +-- testFilterDirAndFile2() [X] [DirAndFile2] Result Size ==> expected: <true> but was: <false>
+| | +-- testFilterDirAndFile3() [X] [DirAndFile3] Result Size ==> expected: <6> but was: <0>
+| | '-- testFilterDirAndFile4() [X] [DirAndFile4] Result Size ==> expected: <2> but was: <0>
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testReverseComparator() [X] less ==> expected: <true> but was: <false>
+| | +-- testComparator() [X] less ==> expected: <true> but was: <false>
+| | +-- testCloseHandleIOException() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testMaxBy() [X] java.nio.file.NoSuchFileException: /R/LICENSE.txt
+| | +-- testMinBy() [X] java.nio.file.NoSuchFileException: /R/LICENSE.txt
+| | +-- testAsBinaryOperator() [X] java.nio.file.NoSuchFileException: /R/LICENSE.txt
+| | +-- testForceDeleteReadOnlyFile() [X] expected: <false> but was: <true>
+| | +-- testCopyFileToReadOnlyDirectory() [X] Should not be able to copy a file into a readonly directory ==> Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testContentEqualsIgnoreEOL() [X] URI is not hierarchical
+| | +-- testIsEmptyDirectory() [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | +-- testReadFileToString_IOExceptionOnPosixFileSystem() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testReadLines_IOExceptionOnPosixFileSystem() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testForceDeleteUnwritableFile() [X] expected: <false> but was: <true>
+| | +-- testReadFileToByteArray_IOExceptionOnPosixFileSystem() [X] Expected java.io.IOException to be thrown, but nothing was thrown.
+| | +-- testCountFolders2FileSize2() [X] java.io.FileNotFoundException: Directory 'src/test/resources/org/apache/commons/io/dirs-2-file-size-2' does not exist.
+| | +-- testCountFolders2FileSize4() [X] java.io.FileNotFoundException: Directory 'src/test/resources/org/apache/commons/io/dirs-2-file-size-4' does not exist.
+| | +-- testCountFolders1FileSize0() [X] java.io.FileNotFoundException: Directory 'src/test/resources/org/apache/commons/io/dirs-1-file-size-0' does not exist.
+| | +-- testCountFolders1FileSize1() [X] java.io.FileNotFoundException: Directory 'src/test/resources/org/apache/commons/io/dirs-1-file-size-1' does not exist.
+| | +-- testCompareSizeOf() [X] File system element for parameter 'path' does not exist: 'src/test/java'
+| | +-- testCopy_URLToFile() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testCopy_URLToOutputStream() [X] src/test/resources/org/apache/commons/io/abitmorethan16k.txt
+| | +-- testIteratorPathIO() [X] /R/LICENSE.txt
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-2-file-size-2
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-0
+| | | +-- [1] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+| | | '-- [2] 0 files, 0 directories, 0 bytes [X] src/test/resources/org/apache/commons/io/dirs-1-file-size-1
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+  | '-- initializationError [X] org/openjdk/jmh/X
+    '-- initializationError [X] org/openjdk/jmh/X
+[      4267 tests found           ]
+[        21 tests skipped         ]
+[         5 tests aborted         ]
+[      3728 tests successful      ]
+[       513 tests failed          ]
+[exit 1]

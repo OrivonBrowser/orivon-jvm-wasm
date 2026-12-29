@@ -1,0 +1,4 @@
+invokeExact: java.lang.NullPointerException: Cannot invoke "java.lang.invoke.MethodHandle.invokeExact(String)" because "NullHandle.mh" is null at NullHandle.exact
+invoke: java.lang.NullPointerException: Cannot invoke "java.lang.invoke.MethodHandle.invoke(int, long)" because "<parameter1>" is null at NullHandle.plain
+VarHandle.set: java.lang.NullPointerException: Cannot invoke "java.lang.invoke.VarHandle.set(NullHandle, int)" because "NullHandle.vh" is null at NullHandle.set
+VarHandle.compareAndSet: java.lang.NullPointerException: Cannot invoke "java.lang.invoke.VarHandle.compareAndSet(NullHandle, int, int)" because "<parameter1>" is null at NullHandle.cas

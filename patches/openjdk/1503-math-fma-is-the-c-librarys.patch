@@ -1,0 +1,69 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index 2263ee4..bb0509b 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -862,6 +862,36 @@ int ZeroInterpreter::empty_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   return 0;
+ }
+ 
++// Math.fma: its own body goes by BigDecimal and takes a hundred microseconds here.
++int ZeroInterpreter::fmaF_entry(Method* method, intptr_t UNUSED, TRAPS) {
++  JavaThread* thread = THREAD;
++  if (SafepointMechanism::should_process(thread)) {
++    return normal_entry(method, 0, THREAD);
++  }
++  ZeroStack* stack = thread->zero_stack();
++  intptr_t* topOfStack = stack->sp();
++  float result = fmaf(STACK_FLOAT(-2), STACK_FLOAT(-1), STACK_FLOAT(0));
++  topOfStack += method->size_of_parameters() - 1;
++  SET_STACK_FLOAT(result, 0);
++  stack->set_sp(topOfStack);
++  return 0;
++}
++
++int ZeroInterpreter::fmaD_entry(Method* method, intptr_t UNUSED, TRAPS) {
++  JavaThread* thread = THREAD;
++  if (SafepointMechanism::should_process(thread)) {
++    return normal_entry(method, 0, THREAD);
++  }
++  ZeroStack* stack = thread->zero_stack();
++  intptr_t* topOfStack = stack->sp();
++  // Two slots each, by the address of the lower one.
++  double result = fma(STACK_DOUBLE(-4), STACK_DOUBLE(-2), STACK_DOUBLE(0));
++  topOfStack += method->size_of_parameters() - 2;
++  SET_STACK_DOUBLE(result, 0);
++  stack->set_sp(topOfStack);
++  return 0;
++}
++
+ InterpreterFrame *InterpreterFrame::build(Method* const method, TRAPS) {
+   JavaThread *thread = THREAD;
+   ZeroStack *stack = thread->zero_stack();
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
+index 3761dfc..fd85f22 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
+@@ -37,6 +37,8 @@
+   static int getter_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int setter_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int empty_entry(Method* method, intptr_t UNUSED, TRAPS);
++  static int fmaF_entry(Method* method, intptr_t UNUSED, TRAPS);
++  static int fmaD_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int Reference_get_entry(Method* method, intptr_t UNUSED, TRAPS);
+ 
+   // Stack watermark machinery
+diff --git a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+index 148ef2e..c053337 100644
+--- a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
++++ b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+@@ -143,6 +143,10 @@ address ZeroInterpreterGenerator::generate_slow_signature_handler() {
+ 
+ address ZeroInterpreterGenerator::generate_math_entry(
+     AbstractInterpreter::MethodKind kind) {
++  // By the C library: it is exact, as Java asks.
++  if (kind == Interpreter::java_lang_math_fmaF) return generate_entry((address) ZeroInterpreter::fmaF_entry);
++  if (kind == Interpreter::java_lang_math_fmaD) return generate_entry((address) ZeroInterpreter::fmaD_entry);
++
+   if (!InlineIntrinsics)
+     return nullptr;
+ 

@@ -1,0 +1,69 @@
+1 a thread starts and is joined: 7
+2 20 threads at once: 0
+3 a pool: 60
+4 virtual threads: 50
+5 a parallel stream: 499500
+6 sleep: slept
+7 wait and notify: true
+8 a timed park and an unpark: went on
+9 interrupt of a sleeper: interrupted
+10 a timer: ticked
+11 a collection: collected
+12 collections by allocation: 400
+13 a reference is cleared: cleared
+14 a cleaner runs: cleaned
+15 direct buffers, 96 MB: 66
+16 memory of an arena, 128 MB: 5
+17 a file mapped: 9
+18 files: textfalse
+19 a folder is watched: new
+20 a socket pair: 42
+21 a selector: 1
+22 a selector is woken: 0
+23 datagrams: 3
+24 an asynchronous file: 3
+25 cards of the network: true
+26 a name looked up: true
+27 a pipe: 8
+28 a program is run: child one 0
+29 a program by Runtime.exec: child two 0
+30 a program is ended: false
+31 a program that computes is asked to end: computes hook 143
+32 one is killed: computes 137
+33 one is asked for its threads: Full thread dump
+34 one whose first thread is done: computes 0
+35 one that halts: computes 5
+36 one whose timer ends it: computes 6
+37 a program that is not there: refused
+38 this program's own handle: true
+39 a signal raised: true
+40 a signal from the C library: 0 true
+41 20 more signals, one by one: 20
+42 a call of the C library: 5
+43 ten functions of C, each of another type: 12.0 32.0 1.5 1.5 5.0 10.0 9 10 3 6.0 
+44 a function for C to call: 304
+45 30 of them, each freed: 3435
+46 qsort by Java's order: [1, 2, 3, 4, 5]
+47 traces of all threads: true
+48 a trace of one that computes: true
+49 the beans of threads: true
+50 no deadlock found: true
+51 the beans of memory: true
+52 processors: true
+53 300 classes defined: 600
+54 classes unloaded: done
+55 lambdas and strings: n4.6
+56 a switch by pattern: 3
+57 a proxy: get
+58 a biased handle: true 6
+59 a switch point: 12
+60 deflate and back: 100000
+61 random numbers: 8
+62 a digest: 112
+63 a key pair: EC
+64 a picture written and read: 9
+65 text drawn: true
+66 a shutdown hook and all locks: ready
+67 a call of HTTP: ok
+hook
+[exit 3]

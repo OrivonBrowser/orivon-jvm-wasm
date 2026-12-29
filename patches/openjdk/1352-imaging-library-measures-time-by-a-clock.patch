@@ -1,0 +1,47 @@
+diff --git a/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c b/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
+index b88b9bf..539a547 100644
+--- a/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
++++ b/src/java.desktop/unix/native/libawt/awt/awt_Mlib.c
+@@ -26,6 +26,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/time.h>
++#include <time.h>
+ #include <sys/utsname.h>
+ #include <sys/types.h>
+ #include <errno.h>
+@@ -182,6 +183,29 @@ mlib_stop_timer awt_setMlibStopTimer() {
+  *                          Static Functions                               *
+  ***************************************************************************/
+ 
++#ifdef __orivon__
++/*
++ * The host gives a program that names setitimer a check in every loop of its,
++ * here the whole of Java. These print how long a call took, when IMLIB_DEBUG
++ * asks for it, and a clock tells that as well.
++ */
++static struct timespec timer_start;
++
++static void start_timer(int numsec)
++{
++    clock_gettime(CLOCK_MONOTONIC, &timer_start);
++}
++
++static void stop_timer(int numsec, int ntimes)
++{
++    struct timespec now;
++
++    clock_gettime(CLOCK_MONOTONIC, &now);
++    printf("%f msec per update\n",
++           ((now.tv_sec - timer_start.tv_sec) * 1000.0 +
++            (now.tv_nsec - timer_start.tv_nsec) / 1000000.0) / ntimes);
++}
++#else
+ static void start_timer(int numsec)
+ {
+     struct itimerval interval;
+@@ -210,3 +234,4 @@ static void stop_timer(int numsec, int ntimes)
+     interval.it_value.tv_usec = 0;
+     setitimer(ITIMER_PROF, &interval, 0);
+ }
++#endif

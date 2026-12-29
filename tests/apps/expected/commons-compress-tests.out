@@ -1,0 +1,760 @@
+| | +-- testCompress675() [X] URI is not hierarchical
+| | +-- testNormalizeInPlace() [X] URI is not hierarchical
+| | '-- testNormalize() [X] URI is not hierarchical
+| | +-- testAnnotations() [X] URI is not hierarchical
+| | +-- testSQL() [X] URI is not hierarchical
+| | +-- testJNDI() [X] URI is not hierarchical
+| | +-- testWithAnnotations2() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testAnnotations2() [X] URI is not hierarchical
+| | +-- testMultipleJars(Path) [X] java.nio.file.FileSystemNotFoundException
+| | +-- testLargeClass() [X] URI is not hierarchical
+| | +-- testAlternativeConstructor() [X] URI is not hierarchical
+| | '-- testHelloWorld() [X] URI is not hierarchical
+| +-- LongPathTest [X] java.lang.ExceptionInInitializerError
+| | +-- testJarUnarchive() [X] URI is not hierarchical
+| | +-- testJarArchiveCreation() [X] URI is not hierarchical
+| | '-- testJarUnarchiveAll() [X] URI is not hierarchical
+| | +-- testTarGzip() [X] URI is not hierarchical
+| | '-- testTarBzip2() [X] URI is not hierarchical
+| | +-- testReadCpio() [X] URI is not hierarchical
+| | +-- testReadJar() [X] URI is not hierarchical
+| | +-- testReadTar() [X] URI is not hierarchical
+| | +-- testReadZip() [X] URI is not hierarchical
+| | '-- testReadAr() [X] URI is not hierarchical
+| | +-- testJar() [X] src/test/resources/org/apache/commons/compress/COMPRESS-626/compress-626-pack200.jar
+| | +-- testNameSourceDefaultsToName() [X] URI is not hierarchical
+| | +-- testExtractFileLiesAcrossSplitZipSegmentsCreatedByWinrar() [X] URI is not hierarchical
+| | +-- testSkipsPK00Prefix() [X] URI is not hierarchical
+| | +-- testOffsets() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingUnshrink() [X] URI is not hierarchical
+| | +-- testDuplicateEntry() [X] URI is not hierarchical
+| | +-- testReadingOfExtraDataBeforeZip() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingBzip2() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingStore() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingBzip2() [X] URI is not hierarchical
+| | +-- testPhysicalOrderOfSpecificFile() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingStore() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingExplode() [X] URI is not hierarchical
+| | +-- testPhysicalOrder() [X] URI is not hierarchical
+| | +-- testReadingOfFirstStoredEntry() [X] URI is not hierarchical
+| | +-- testExcessDataInZip64ExtraField() [X] URI is not hierarchical
+| | +-- testCDOrder() [X] URI is not hierarchical
+| | +-- testConcurrentReadFile() [X] URI is not hierarchical
+| | +-- testUnshrinking() [X] URI is not hierarchical
+| | +-- testNameSourceIsSetToUnicodeExtraField() [X] URI is not hierarchical
+| | +-- testReadDeflate64CompressedStream() [X] URI is not hierarchical
+| | +-- testUnixSymlinkSampleFile() [X] URI is not hierarchical
+| | +-- testExtractFileLiesAcrossSplitZipSegmentsCreatedByZipOfZip64() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingUnshrink() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate64() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | +-- testWinzipBackSlashWorkaround() [X] URI is not hierarchical
+| | +-- testCDOrderInMemory() [X] URI is not hierarchical
+| | +-- testConcurrentReadSeekable() [X] URI is not hierarchical
+| | +-- testUnzipBZip2CompressedEntry() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate64() [X] URI is not hierarchical
+| | +-- testDoubleClose() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingExplode() [X] URI is not hierarchical
+| | +-- testExtractFileLiesAcrossSplitZipSegmentsCreatedByZip() [X] URI is not hierarchical
+| | '-- testNameSourceIsSetToEFS() [X] URI is not hierarchical
+| | '-- testShouldDecompressBlockWithNSelectorOverflow() [X] URI is not hierarchical
+| | +-- testBackreferenceWithOffsetTooBigCausesIOException() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testReadBlaLz4() [X] URI is not hierarchical
+| | +-- testReadBlaLz4ViaFactory() [X] URI is not hierarchical
+| | +-- testReadBlaLz4ViaFactoryWithDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testReadDoubledBlaLz4ViaFactoryWithDecompressConcatenatedTrue() [X] URI is not hierarchical
+| | +-- testBackreferenceAtStartCausesIOException() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testReadDoubledBlaLz4ViaFactoryWithDecompressConcatenatedFalse() [X] URI is not hierarchical
+| | +-- testBackreferenceOfSize0CausesIOException() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testMatches() [X] URI is not hierarchical
+| | +-- testRejectsNonLZ4Stream() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testReadBlaDumpLz4() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testReadDoubledBlaLz4WithDecompressConcatenatedFalse() [X] URI is not hierarchical
+| | +-- testReadDoubledBlaLz4WithDecompressConcatenatedTrue() [X] URI is not hierarchical
+| | +-- testReadDoubledBlaLz4WithoutExplicitDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testReadBlaLz4ViaFactoryAutoDetection() [X] URI is not hierarchical
+| | +-- testReadDoubledBlaLz4ViaFactoryWithoutExplicitDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testReadBlaLz4WithDecompressConcatenated() [X] URI is not hierarchical
+| | | +-- [1] default, org.apache.commons.compress.compressors.lz77support.Parameters@H... [X] URI is not hierarchical
+| | | +-- [2] tuned for speed, org.apache.commons.compress.compressors.lz77support.Paramet... [X] URI is not hierarchical
+| | | '-- [3] tuned for compression ratio, org.apache.commons.compress.compressors.lz77sup... [X] URI is not hierarchical
+| | | +-- [1] default, org.apache.commons.compress.compressors.lz77support.Parameters@H... [X] URI is not hierarchical
+| | | +-- [2] tuned for speed, org.apache.commons.compress.compressors.lz77support.Paramet... [X] URI is not hierarchical
+| | | '-- [3] tuned for compression ratio, org.apache.commons.compress.compressors.lz77sup... [X] URI is not hierarchical
+| |   +-- [1] default, org.apache.commons.compress.compressors.lz77support.Parameters@H... [X] URI is not hierarchical
+| |   +-- [2] tuned for speed, org.apache.commons.compress.compressors.lz77support.Paramet... [X] URI is not hierarchical
+| |   '-- [3] tuned for compression ratio, org.apache.commons.compress.compressors.lz77sup... [X] URI is not hierarchical
+| | +-- testRawDeflateUnarchive() [X] URI is not hierarchical
+| | +-- testRawDeflateCreation() [X] URI is not hierarchical
+| | +-- testDeflateUnarchive() [X] URI is not hierarchical
+| | '-- testDeflateCreation() [X] URI is not hierarchical
+| | +-- testInvalidMaxCodeSize() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testPacker() [X] archive.3E
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testShouldThrowAnIOExceptionWhenAppliedToAZipFile() [X] URI is not hierarchical
+| | +-- testLinuxFileInformationFromFile() [X] URI is not hierarchical
+| | +-- testLinuxFileInformationFromPath() [X] URI is not hierarchical
+| | +-- testDetection() [X] URI is not hierarchical
+| | +-- testCOMPRESS_117() [X] URI is not hierarchical
+| | +-- testCOMPRESS_335() [X] URI is not hierarchical
+| | +-- testIgnoreZeroByteEntryInTarDetect() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.archivers.ArchiveException> but was: <java.lang.IllegalArgumentException>
+| | +-- testDetectOldTarFormatArchive() [X] URI is not hierarchical
+| | +-- testDetectionNotArchive() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.archivers.ArchiveException> but was: <java.lang.IllegalArgumentException>
+| | '-- testWriteOldBinary() [X] URI is not hierarchical
+| | +-- testSampleFile() [X] URI is not hierarchical
+| | +-- testDetectLimitedByNameNotFound() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.compressors.CompressorException> but was: <java.lang.IllegalArgumentException>
+| | +-- testZMemoryLimit() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.MemoryLimitException> but was: <java.lang.IllegalArgumentException>
+| | +-- testCreateLimitedByName() [X] URI is not hierarchical
+| | +-- testLZMAMemoryLimit() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.MemoryLimitException> but was: <java.lang.IllegalArgumentException>
+| | +-- testCreateLimitedByNameNotFound() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.compressors.CompressorException> but was: <java.lang.IllegalArgumentException>
+| | +-- testMultiples() [X] URI is not hierarchical
+| | +-- testCreateWithAutoDetection() [X] URI is not hierarchical
+| | | +-- [1] bla.txt.bz2, bzip2 [X] URI is not hierarchical
+| | | +-- [2] bla.tgz, gz [X] URI is not hierarchical
+| | | +-- [3] bla.pack, pack200 [X] URI is not hierarchical
+| | | +-- [4] bla.tar.xz, xz [X] URI is not hierarchical
+| | | +-- [5] bla.tar.deflatez, deflate [X] URI is not hierarchical
+| | | +-- [6] bla.tar.lz4, lz4-framed [X] URI is not hierarchical
+| | | +-- [7] bla.tar.lzma, lzma [X] URI is not hierarchical
+| | | +-- [8] bla.tar.sz, snappy-framed [X] URI is not hierarchical
+| | | +-- [9] bla.tar.Z, z [X] URI is not hierarchical
+| | | '-- [10] bla.tar.zst, zstd [X] URI is not hierarchical
+| | +-- testXZMemoryLimitOnRead() [X] URI is not hierarchical
+| | +-- testXZMemoryLimitOnSkip() [X] URI is not hierarchical
+| | '-- testDetect() [X] URI is not hierarchical
+| | +-- testCallableWithLowestLevelApiUsingSubmit() [X] couldn't find 
+| | +-- testCallableApiWithHighestLevelUsingSubmitStreamAwareCallable() [X] couldn't find 
+| | +-- testSmallWrite() [X] org/hamcrest/Matchers
+| | +-- testSmallWriteToStream() [X] org/hamcrest/Matchers
+| | +-- testWriteSingleBytes() [X] org/hamcrest/Matchers
+| | +-- testNotADumpArchive() [X] URI is not hierarchical
+| | +-- testDirectoryNullBytes() [X] URI is not hierarchical
+| | +-- testLoopingInodes() [X] URI is not hierarchical
+| | +-- testInvalidCompressType() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testRecLenZeroLongExecution() [X] URI is not hierarchical
+| | '-- testNotADumpArchiveButBigEnough() [X] URI is not hierarchical
+| | +-- testLZMAUnarchiveWithAutodetection() [X] URI is not hierarchical
+| | +-- testLzmaRoundtrip() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testLZMAUnarchive() [X] URI is not hierarchical
+| | +-- testNameSourceDefaultsToName() [X] URI is not hierarchical
+| | +-- testSplitZipCreatedByZipOfZip64() [X] URI is not hierarchical
+| | +-- testThrowsIfStoredDDIsInconsistent() [X] URI is not hierarchical
+| | +-- testProperlyReadsStoredEntryWithDataDescriptorWithSignature() [X] URI is not hierarchical
+| | +-- testProperlyReadsStoredEntries() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingUnshrink() [X] URI is not hierarchical
+| | +-- testRejectsStoredEntriesWithDataDescriptorByDefault() [X] URI is not hierarchical
+| | +-- testProperUseOfInflater() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingBzip2() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingStore() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingBzip2() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingStore() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingExplode() [X] URI is not hierarchical
+| | +-- testReadDeflate64CompressedStreamWithDataDescriptor() [X] URI is not hierarchical
+| | +-- testThrowsIOExceptionIfThereIsCorruptedZip64Extra() [X] URI is not hierarchical
+| | +-- testReadingOfFirstStoredEntry() [X] URI is not hierarchical
+| | +-- testSplitZipCreatedByWinrar() [X] URI is not hierarchical
+| | +-- testZipWithBadExtraFields() [X] URI is not hierarchical
+| | +-- testNameSourceIsSetToUnicodeExtraField() [X] URI is not hierarchical
+| | +-- testReadDeflate64CompressedStream() [X] URI is not hierarchical
+| | +-- testUnshrinkEntry() [X] URI is not hierarchical
+| | +-- testSplitZipCreatedByZip() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingUnshrink() [X] URI is not hierarchical
+| | +-- testShouldReadNestedZip() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate64() [X] URI is not hierarchical
+| | +-- testSingleByteReadThrowsAtEofForCorruptedStoredEntry() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | +-- testWinzipBackSlashWorkaround() [X] URI is not hierarchical
+| | +-- testMessageWithCorruptFileName() [X] URI is not hierarchical
+| | +-- testThrowsIfStoredDDIsDifferentFromLengthRead() [X] URI is not hierarchical
+| | +-- testProperlyReadsStoredEntryWithDataDescriptorWithoutSignature() [X] URI is not hierarchical
+| | +-- testUnzipBZip2CompressedEntry() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | +-- testMultiByteReadThrowsAtEofForCorruptedStoredEntry() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate64() [X] URI is not hierarchical
+| | +-- testSplitZipCreatedByZipThrowsException() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingExplode() [X] URI is not hierarchical
+| | +-- testNameSourceIsSetToEFS() [X] URI is not hierarchical
+| | +-- testRemovePackFile() [X] URI is not hierarchical
+| | | +-- [1] bandint_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [2] cpfloat_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [3] cputf8_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [4] favoured_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [5] filebits_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [6] flags_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [7] references_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [8] segment_header_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | '-- [9] signatures_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | +-- testWithAnnotations() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testWithPack200() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | | +-- [1] bandint_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [2] cpfloat_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [3] cputf8_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [4] favoured_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [5] filebits_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [6] flags_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [7] references_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [8] segment_header_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | '-- [9] signatures_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | +-- testWithPack200E1() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testJustResourcesGZip() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testDeflateHint() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testLoggingOptions() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testWithSql() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testWithJNDIE1() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testWithSqlE1() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testAlternativeConstructor() [X] URI is not hierarchical
+| | +-- testWithE0() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | '-- testWithLargeClass() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | +-- testCpioUnarchive() [X] URI is not hierarchical
+| | '-- testCpioArchiveCreation() [X] URI is not hierarchical
+| | +-- testReparsingUnicodeExtraWithUnsupportedversionThrowsInStrictMode() [X] URI is not hierarchical
+| | +-- testIsUnixSymlinkIsFalseIfMoreThanOneFlagIsSet() [X] URI is not hierarchical
+| | +-- testZipArchiveClone() [X] URI is not hierarchical
+| |   +-- [1] bla.tar, fbb5c8d1 [X] URI is not hierarchical
+| |   +-- [2] bla.tar.xz, 4106a208 [X] URI is not hierarchical
+| |   '-- [3] 8.posix.tar.gz, 9fce116a [X] URI is not hierarchical
+| | +-- testSampleFile() [X] URI is not hierarchical
+| | +-- testParseTarWithSpecialPaxHeaders() [X] URI is not hierarchical
+| | +-- testCount() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofNoDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofNoDecompressConcatenated() [X] URI is not hierarchical
+| | '-- testSingleByteReadConsistentlyReturnsMinusOneAtEofDecompressConcatenated() [X] URI is not hierarchical
+| | +-- testBzip2Unarchive() [X] URI is not hierarchical
+| | +-- testBzipCreation() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFirstOnly() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFully() [X] URI is not hierarchical
+| | '-- testCOMPRESS131() [X] URI is not hierarchical
+| | +-- testSkipsPK00Prefix() [X] URI is not hierarchical
+| | +-- testTarContainingEmptyDirIsTAR() [X] URI is not hierarchical
+| | +-- testTarContainingDirWith1TxtFileIsTAR() [X] URI is not hierarchical
+| | +-- testUtf16TextIsNotTAR() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.archivers.ArchiveException> but was: <java.lang.IllegalArgumentException>
+| | +-- testEncodingInputStream() [X] URI is not hierarchical
+| | +-- testEncodingInputStreamAutodetect() [X] URI is not hierarchical
+| | +-- testDetectsAndThrowsFor7z() [X] URI is not hierarchical
+| | +-- testCOMPRESS209() [X] URI is not hierarchical
+| | +-- testDetect() [X] URI is not hierarchical
+| | +-- testIcoFilesAreNoTARs(Path) [X] src/test/resources/org/apache/commons/compress/ico
+| | '-- testAiffFilesAreNoTARs() [X] URI is not hierarchical
+| | +-- testInputStreamMethods() [X] URI is not hierarchical
+| | +-- testJarArchiveCreationTempFile() [X] URI is not hierarchical
+| | +-- testJarUnarchiveAllInMemory() [X] URI is not hierarchical
+| | +-- testJarArchiveCreationInMemory() [X] URI is not hierarchical
+| | +-- testJarUnarchiveAllFileArgInMemory() [X] URI is not hierarchical
+| | +-- testBadSignature() [X] URI is not hierarchical
+| | +-- testMultiByteReadFromTempFileConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testJarUnarchiveAllFileTempFile() [X] URI is not hierarchical
+| | +-- testOutputStreamMethods() [X] archive.3E
+| | +-- testShortSignature() [X] URI is not hierarchical
+| | +-- testMultiByteReadFromMemoryConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testSingleByteReadFromMemoryConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testGoodSignature() [X] URI is not hierarchical
+| | +-- testJarUnarchiveAllTempFile() [X] URI is not hierarchical
+| | '-- testSingleByteReadFromTempFileConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | | +-- [1] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| | | +-- [2] LZ4 Parameters with BlockSize K256, withContentChecksum true, withBlockCheck... [X] URI is not hierarchical
+| | | +-- [3] LZ4 Parameters with BlockSize M1, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [4] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [5] LZ4 Parameters with BlockSize M4, withContentChecksum false, withBlockChecks... [X] URI is not hierarchical
+| | | +-- [6] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [7] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| | | '-- [8] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [1] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| | | +-- [2] LZ4 Parameters with BlockSize K256, withContentChecksum true, withBlockCheck... [X] URI is not hierarchical
+| | | +-- [3] LZ4 Parameters with BlockSize M1, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [4] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [5] LZ4 Parameters with BlockSize M4, withContentChecksum false, withBlockChecks... [X] URI is not hierarchical
+| | | +-- [6] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | | +-- [7] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| | | '-- [8] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| |   +-- [1] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| |   +-- [2] LZ4 Parameters with BlockSize K256, withContentChecksum true, withBlockCheck... [X] URI is not hierarchical
+| |   +-- [3] LZ4 Parameters with BlockSize M1, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| |   +-- [4] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| |   +-- [5] LZ4 Parameters with BlockSize M4, withContentChecksum false, withBlockChecks... [X] URI is not hierarchical
+| |   +-- [6] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| |   +-- [7] LZ4 Parameters with BlockSize K64, withContentChecksum true, withBlockChecks... [X] URI is not hierarchical
+| |   '-- [8] LZ4 Parameters with BlockSize M4, withContentChecksum true, withBlockChecksu... [X] URI is not hierarchical
+| | '-- testWrite() [X] org/mockito/Mockito
+| | +-- testTarToMemoryFileSystem() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testCheckUserInformationInTarEntry() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | '-- testTarFromMemoryFileSystem() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| +-- Deflate64CompressorInputStreamTest [X] Type org.mockito.junit.jupiter.MockitoExtension not present
+| | +-- testTarFileOldGNU() [X] URI is not hierarchical
+| | +-- testTarFilePaxGNU() [X] URI is not hierarchical
+| | +-- testTarFileExtractExtendedOldGNU() [X] URI is not hierarchical
+| | +-- testTarFileExtractOldGNU() [X] URI is not hierarchical
+| | +-- testTarFileExtractPaxGNU() [X] URI is not hierarchical
+| | +-- testExtractExtendedOldGNU() [X] URI is not hierarchical
+| | +-- testCompareTarArchiveInputStreamWithTarFile() [X] URI is not hierarchical
+| | +-- testExtractOldGNU() [X] URI is not hierarchical
+| | +-- testExtractPaxGNU() [X] URI is not hierarchical
+| | +-- testOldGNU() [X] URI is not hierarchical
+| | '-- testPaxGNU() [X] URI is not hierarchical
+| | +-- testArDelete() [X] URI is not hierarchical
+| | +-- testArUnarchive() [X] URI is not hierarchical
+| | +-- testArArchiveCreation() [X] URI is not hierarchical
+| | | +-- [1] bad_long_namelen_bsd-fail.ar [X] URI is not hierarchical
+| | | +-- [2] bad_long_namelen_gnu1-fail.ar [X] URI is not hierarchical
+| | | +-- [3] bad_long_namelen_gnu2-fail.ar [X] URI is not hierarchical
+| | | +-- [4] bad_long_namelen_gnu3-fail.ar [X] URI is not hierarchical
+| | | '-- [5] bad_table_length_gnu-fail.ar [X] URI is not hierarchical
+| | +-- testInvalidBadTableLength() [X] URI is not hierarchical
+| | | +-- [1] bad_group-fail.ar [X] URI is not hierarchical
+| | | +-- [2] bad_length-fail.ar [X] URI is not hierarchical
+| | | +-- [3] bad_modified-fail.ar [X] URI is not hierarchical
+| | | '-- [4] bad_user-fail.ar [X] URI is not hierarchical
+| | +-- testSimpleInputStreamDeprecated() [X] URI is not hierarchical
+| | +-- testCantReadAfterClose() [X] URI is not hierarchical
+| | +-- testCompress661() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testSimpleInputStream() [X] URI is not hierarchical
+| | +-- testReadLongNamesBSD() [X] URI is not hierarchical
+| | +-- testReadLongNamesGNU() [X] URI is not hierarchical
+| | '-- testCantReadWithoutOpeningAnEntry() [X] URI is not hierarchical
+| | | +-- [1] bandint_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [2] cpfloat_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [3] cputf8_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [4] favoured_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [5] filebits_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [6] flags_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [7] references_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | +-- [8] segment_header_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | | '-- [9] signatures_oom.pack [X] java.nio.file.FileSystemNotFoundException
+| | +-- testInterfaceOnly() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | | +-- [1] bandint_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [2] cpfloat_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [3] cputf8_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [4] favoured_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [5] filebits_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [6] flags_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [7] references_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | +-- [8] segment_header_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | | '-- [9] signatures_oom.pack [X] unexpected exception type thrown; expected:<java.io.IOException> but was:<java.lang.reflect.InaccessibleObjectException>
+| | +-- testJustResources() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| | '-- testHelloWorld() [X] Unable to make field protected volatile java.io.InputStream java.io.FilterInputStream.in accessible: module java.base does not "opens java.io" to unnamed module @H
+| +-- ArchiveReadTest [X] java.lang.ExceptionInInitializerError
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToZipUsingZipFilePerform() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToAr() [X] URI is not hierarchical
+| | +-- testDeleteFromAr() [X] URI is not hierarchical
+| | +-- testDeleteAddDelete() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testAddDeleteAdd() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testAddChangeTwiceWithoutReplace() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | +-- testDeleteFromTar() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToJar() [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToTar() [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToZip() [X] URI is not hierarchical
+| | '-- testAddChangeTwice() [X] URI is not hierarchical
+| | +-- testXZCreation() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFirstOnly() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFully() [X] URI is not hierarchical
+| | '-- testXZUnarchive() [X] URI is not hierarchical
+| | +-- testReadPasswordEncryptedEntryViaStream() [X] URI is not hierarchical
+| | '-- testReadPasswordEncryptedEntryViaZipFile() [X] URI is not hierarchical
+| | +-- testDirectoriesAndEmptyFiles() [X] src/test/resources/test.txt
+| | +-- testCreateSplittedFiles() [X] URI is not hierarchical
+| | +-- testParseTarTruncatedInContent() [X] URI is not hierarchical
+| | +-- testDatePriorToEpochInPAXFormat() [X] URI is not hierarchical
+| | +-- testWorkaroundForBrokenTimeHeader() [X] URI is not hierarchical
+| | +-- testParseTarWithNonNumberPaxHeaders() [X] URI is not hierarchical
+| | +-- testRejectsArchivesWithNegativeSizes() [X] URI is not hierarchical
+| | +-- testDatePriorToEpochInGNUFormat() [X] URI is not hierarchical
+| | +-- testParseTarWithSpecialPaxHeaders() [X] URI is not hierarchical
+| | +-- testParseTarTruncatedInPadding() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testThrowExceptionWithNullEntry() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testThrowException() [X] URI is not hierarchical
+| | +-- testCpioUnarchiveMultibyteCharName() [X] URI is not hierarchical
+| | +-- testCpioUnarchive() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testCpioUnarchiveCreatedByRedlineRpm() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testInvalidLongValueInMetadata() [X] URI is not hierarchical
+| | '-- test() [X] src/test/resources/org/apache/commons/compress/fuzz/crash-f2efd9eaeb86cda597d07b5e3c3d81363633c2da
+| | +-- testArchiveWithImplodeCompression4K2Trees() [X] target/test-classes/imploding-4Kdict-2trees.zip
+| | +-- testZipStreamWithImplodeCompression8K3Trees() [X] target/test-classes/imploding-8Kdict-3trees.zip
+| | +-- testTikaTestArchive() [X] target/test-classes/moby-imploded.zip
+| | +-- testArchiveWithImplodeCompression8K3Trees() [X] target/test-classes/imploding-8Kdict-3trees.zip
+| | +-- testZipStreamWithImplodeCompression4K2Trees() [X] target/test-classes/imploding-4Kdict-2trees.zip
+| | '-- testTikaTestStream() [X] target/test-classes/moby-imploded.zip
+| | +-- testTurningOnCachingReEvaluatesAvailability() [X] expected: <CACHED_AVAILABLE> but was: <CACHED_UNAVAILABLE>
+| | +-- testCanTurnOffCaching() [X] expected: <true> but was: <false>
+| | +-- testZstdDecodeWithNoPool() [X] URI is not hierarchical
+| | +-- testZstdDecode() [X] URI is not hierarchical
+| | +-- testSingleByteReadWorksAsExpected() [X] URI is not hierarchical
+| | +-- testCachingIsEnabledByDefaultAndZstdUtilsPresent() [X] expected: <CACHED_AVAILABLE> but was: <CACHED_UNAVAILABLE>
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testZstdDecodeWithRecyclingBufferPool() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testShouldBeAbleToSkipAByte() [X] URI is not hierarchical
+| | '-- testZstandardUnarchive() [X] URI is not hierarchical
+| | +-- testAddAttributes() [X] org/objectweb/asm/Attribute
+| | '-- testAddAttributesWithReplicationLayout() [X] org/objectweb/asm/Attribute
+| | +-- testRead7ZipArchiveForStream() [X] URI is not hierarchical
+| | +-- testRead7ZipArchive() [X] URI is not hierarchical
+| | +-- testZipFileSkipsOverUnicodeExtraFieldWithUnsupportedVersion() [X] URI is not hierarchical
+| | +-- testReadWinZipArchiveForStream() [X] URI is not hierarchical
+| | +-- testStreamSkipsOverUnicodeExtraFieldWithUnsupportedVersion() [X] URI is not hierarchical
+| | +-- testReadWinZipArchive() [X] URI is not hierarchical
+| | +-- testUtf8Interoperability() [X] URI is not hierarchical
+| | +-- testRawNameReadFromZipFile() [X] URI is not hierarchical
+| | '-- testRawNameReadFromStream() [X] URI is not hierarchical
+| | +-- testShouldReadGNULongNameEntryWithWrongName() [X] URI is not hierarchical
+| | +-- testDatePriorToEpochInPAXFormat() [X] URI is not hierarchical
+| | +-- testReadsArchiveCompletely_COMPRESS245() [X] URI is not hierarchical
+| | +-- testArchiveWithTrailer() [X] URI is not hierarchical
+| | +-- testWorkaroundForBrokenTimeHeader() [X] URI is not hierarchical
+| | +-- testDirectoryWithLongNameEndsWithSlash() [X] shaded/org/apache/commons/lang3/StringUtils
+| | +-- testParseTarWithNonNumberPaxHeaders() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testRejectsArchivesWithNegativeSizes() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testDatePriorToEpochInGNUFormat() [X] URI is not hierarchical
+| | +-- testParseTarWithSpecialPaxHeaders() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testCompress197() [X] URI is not hierarchical
+| | +-- testCompress657() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testThrowExceptionWithNullEntry() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testSkipsDevNumbersWhenEntryIsNoDevice() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testSurvivesBlankLinesInPaxHeader() [X] URI is not hierarchical
+| | +-- testSurvivesPaxHeaderWithNameEndingInSlash() [X] URI is not hierarchical
+| | '-- testThrowException() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testNewAttributes() [X] URI is not hierarchical
+| | +-- testNewAttributes2() [X] URI is not hierarchical
+| | +-- testPassAttributes() [X] URI is not hierarchical
+| | +-- testPassFiles() [X] URI is not hierarchical
+| | +-- testKeepFileOrder() [X] org/objectweb/asm/Attribute
+| | +-- testDeflateHint() [X] org/objectweb/asm/Attribute
+| | +-- testModificationTime() [X] org/objectweb/asm/Attribute
+| | +-- testSegmentLimits() [X] URI is not hierarchical
+| | +-- testLoggingOptions() [X] org/objectweb/asm/Attribute
+| | +-- testPackEffort0() [X] URI is not hierarchical
+| | +-- testErrorAttributes() [X] URI is not hierarchical
+| | '-- testStripDebug() [X] URI is not hierarchical
+| | +-- testRead7ZipMultiVolumeArchiveForStream() [X] URI is not hierarchical
+| | '-- testRead7ZipMultiVolumeArchiveForFile() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testRemainingChunkTypes() [X] URI is not hierarchical
+| | +-- testReadIWAFile() [X] URI is not hierarchical
+| | +-- testAvailable() [X] URI is not hierarchical
+| | +-- testLoremIpsum() [X] URI is not hierarchical
+| | +-- testMatches() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testReadIWAFileWithBiggerOffset() [X] URI is not hierarchical
+| | +-- testFirstHeaderSizeSetToZero() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testReadingOfAttributesUnixVersion() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testArjUnarchive() [X] URI is not hierarchical
+| | '-- testReadingOfAttributesDosVersion() [X] URI is not hierarchical
+| | +-- testReadBlaLz4() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testNoOOMOnCorruptedHeader() [X] URI is not hierarchical
+| | +-- test7zUnarchive() [X] URI is not hierarchical
+| | +-- testSevenZWithEOS() [X] URI is not hierarchical
+| | +-- testNoNameCanBeReplacedByDefaultName() [X] URI is not hierarchical
+| | +-- test7zUnarchiveWithDefectHeader() [X] URI is not hierarchical
+| | +-- test7zDeflate64Unarchive() [X] URI is not hierarchical
+| | +-- testHandlesEmptyArchiveWithoutFilesInfo() [X] URI is not hierarchical
+| | +-- testReadingArchiveProperties() [X] URI is not hierarchical
+| | +-- testHelloWorldHeaderCompressionOffLZMA2() [X] URI is not hierarchical
+| | +-- testRetrieveInputStreamForAllEntriesMultipleTimes() [X] URI is not hierarchical
+| | +-- testCompressedHeaderWithNonDefaultDictionarySize() [X] URI is not hierarchical
+| | +-- testExtractNonExistSpecifiedFile() [X] URI is not hierarchical
+| | +-- testNoNameMeansNoNameByDefault() [X] URI is not hierarchical
+| | +-- testLimitExtractionMemory() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.MemoryLimitException> but was: <java.lang.IllegalArgumentException>
+| | +-- test7zUnarchiveWithDefectHeaderFailsByDefault() [X] Unexpected exception type thrown, expected: <java.io.IOException> but was: <java.lang.IllegalArgumentException>
+| | +-- testAllEmptyFilesArchive() [X] URI is not hierarchical
+| | +-- test7zDecryptUnarchive() [X] URI is not hierarchical
+| | +-- testRetrieveInputStreamForShuffledEntries() [X] URI is not hierarchical
+| | +-- testRandomlySkippingEntries() [X] URI is not hierarchical
+| | +-- testGivenNameWinsOverDefaultName() [X] URI is not hierarchical
+| | +-- testEncryptedArchiveRequiresPassword() [X] shouldn't decrypt without a password ==> Unexpected exception type thrown, expected: <org.apache.commons.compress.PasswordRequiredException> but was: <java.lang.IllegalArgumentException>
+| | +-- testReadEntriesOfSize0() [X] URI is not hierarchical
+| | +-- test7zMultiVolumeUnarchive() [X] URI is not hierarchical
+| | +-- testGetEntriesOfUnarchiveInMemoryTest() [X] URI is not hierarchical
+| | +-- testExtractSpecifiedFileDeprecated() [X] URI is not hierarchical
+| | +-- testRandomAccessTogetherWithSequentialAccess() [X] URI is not hierarchical
+| | +-- testReadTimesFromFile() [X] URI is not hierarchical
+| | +-- test7zDeflateUnarchive() [X] URI is not hierarchical
+| | +-- testRandomAccessWhenJumpingForwards() [X] URI is not hierarchical
+| | +-- testRandomAccessWhenJumpingBackwards() [X] URI is not hierarchical
+| | +-- test7zDecryptUnarchiveUsingCharArrayPassword() [X] URI is not hierarchical
+| | +-- testHelloWorldHeaderCompressionOffCopy() [X] URI is not hierarchical
+| | +-- testRandomAccessMultipleReadSameFile() [X] URI is not hierarchical
+| | +-- testGetDefaultName() [X] URI is not hierarchical
+| | +-- testReadBigSevenZipFile() [X] URI is not hierarchical
+| | +-- testGetEntriesOfUnarchiveTest() [X] URI is not hierarchical
+| | '-- testExtractSpecifiedFile() [X] URI is not hierarchical
+| | +-- testCallSequenceAr() [X] URI is not hierarchical
+| | +-- testCallSequenceCpio() [X] URI is not hierarchical
+| | +-- testCallSequenceJar() [X] URI is not hierarchical
+| | +-- testCallSequenceTar() [X] URI is not hierarchical
+| | '-- testCallSequenceZip() [X] URI is not hierarchical
+| | +-- testGzippedLoremIpsumRoundtrip() [X] URI is not hierarchical
+| | +-- testBlaTarRoundtrip() [X] URI is not hierarchical
+| | +-- testBiggerFileRoundtrip() [X] URI is not hierarchical
+| | +-- testBlaTarRoundtripTunedForCompressionRatio() [X] URI is not hierarchical
+| | '-- testBlaTarRoundtripTunedForSpeed() [X] URI is not hierarchical
+| | +-- testAddDeleteToOneFileArchive() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | +-- testDeleteAddToOneFileArchive() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToAr() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | +-- testDeleteFromAr() [X] URI is not hierarchical
+| | +-- testDeleteAddDelete() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testAddDeleteAdd() [X] URI is not hierarchical
+| | +-- testAddAlreadyExistingWithReplaceFalse() [X] URI is not hierarchical
+| | +-- testAddChangeTwiceWithoutReplace() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | +-- testDeleteFromTar() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | +-- testAddAlreadyExistingWithReplaceTrue() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | +-- [2] jar [X] URI is not hierarchical
+| | | +-- [3] tar [X] URI is not hierarchical
+| | | '-- [4] cpio [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToJar() [X] URI is not hierarchical
+| | +-- testDeleteFromAndAddToTar() [X] URI is not hierarchical
+| | | +-- [1] zip [X] URI is not hierarchical
+| | | '-- [2] jar [X] URI is not hierarchical
+| | '-- testAddChangeTwice() [X] URI is not hierarchical
+| | +-- testInteroperabilityWithGzipCompressorInputStream() [X] URI is not hierarchical
+| | +-- testInteroperabilityWithGZIPInputStream() [X] URI is not hierarchical
+| | +-- testMetadataRoundTrip() [X] URI is not hierarchical
+| | +-- testGzipUnarchive() [X] URI is not hierarchical
+| | +-- testGzipCreation() [X] URI is not hierarchical
+| | +-- testExtraFlagsFastestCompression() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFirstOnly() [X] URI is not hierarchical
+| | +-- testConcatenatedStreamsReadFully() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testCorruptedInput() [X] URI is not hierarchical
+| | +-- testExtraFlagsDefaultCompression() [X] URI is not hierarchical
+| | +-- testExtraFlagsBestCompression() [X] URI is not hierarchical
+| | +-- testInputStream() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.compressors.TestCompressorStreamProvider.InvocationConfirmationException> but was: <org.apache.commons.compress.compressors.CompressorException>
+| | '-- testOutputStream() [X] Unexpected exception type thrown, expected: <org.apache.commons.compress.compressors.TestCompressorStreamProvider.InvocationConfirmationException> but was: <org.apache.commons.compress.compressors.CompressorException>
+| | +-- testForPathsReturnCorrectClassInMemory() [X] URI is not hierarchical
+| | +-- testZipFromMemoryFileSystemOutputStream() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipToMemoryFileSystemSeekableByteChannel() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipFromMemoryFileSystemSplitFile() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipToMemoryFileSystemPath() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipToMemoryFileSystemOutputStream() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testPositionToSomeZipSplitSegmentInMemory() [X] URI is not hierarchical
+| | +-- testZipToMemoryFileSystemSplitPath() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testScatterFileWithCompressionAndTargetInMemory() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testScatterFileWithCompressionInMemory() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipFileInMemory() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipFromMemoryFileSystemFile() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipFromMemoryFileSystemPath() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testZipFromMemoryFileSystemSeekableByteChannel() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | '-- testScatterFileInMemory() [X] com/github/marschall/memoryfilesystem/MemoryFileSystemBuilder
+| | +-- testRoundtripWithCustomLevel() [X] URI is not hierarchical
+| | +-- testFactoryRoundtrip() [X] URI is not hierarchical
+| | +-- testDirectRoundtrip() [X] com/github/luben/zstd/ZstdOutputStream
+| | +-- testRoundtripWithCloseFrameOnFlush() [X] URI is not hierarchical
+| | '-- testRoundtripWithChecksum() [X] URI is not hierarchical
+| +-- LongSymLinkTest [X] java.lang.ExceptionInInitializerError
+| | +-- testChannelsPositionIsZeroAfterConstructor() [X] URI is not hierarchical
+| | +-- testForPathsReturnCorrectClass() [X] URI is not hierarchical
+| | +-- testForFilesReturnCorrectClass() [X] URI is not hierarchical
+| | +-- testConstructorThrowsOnNonSplitZipFiles() [X] URI is not hierarchical
+| | +-- testBuildFromLastSplitSegmentThrowsOnNotZipFile() [X] URI is not hierarchical
+| | +-- testPositionToSomeZipSplitSegment() [X] URI is not hierarchical
+| | +-- testForOrderedSeekableByteChannelsReturnCorrectClass() [X] URI is not hierarchical
+| | +-- testCOMPRESS178Lenient() [X] URI is not hierarchical
+| | +-- testDirectoryRead() [X] URI is not hierarchical
+| | +-- testTarUnarchive() [X] URI is not hierarchical
+| | +-- testTarArchiveLongNameCreation() [X] URI is not hierarchical
+| | +-- testTarFileUnarchive() [X] URI is not hierarchical
+| | +-- testTarFileDirectoryRead() [X] URI is not hierarchical
+| | +-- testTarArchiveCreation() [X] URI is not hierarchical
+| | +-- testLongNameLargerThanBuffer() [X] shaded/org/apache/commons/lang3/StringUtils
+| | +-- testCOMPRESS114() [X] URI is not hierarchical
+| | +-- testCOMPRESS178() [X] URI is not hierarchical
+| | +-- testTarFileCOMPRESS114() [X] URI is not hierarchical
+| | +-- testTarFileCOMPRESS178() [X] URI is not hierarchical
+| | +-- testTarFileCOMPRESS178Lenient() [X] URI is not hierarchical
+| | '-- testTarFileLongNameLargerThanBuffer() [X] shaded/org/apache/commons/lang3/StringUtils
+| | '-- testCompress679() [X] expected: <true> but was: <false>
+| | +-- testAvailableShouldReturnNonZero() [X] URI is not hierarchical
+| | +-- testSingleByteReadWorksAsExpected() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testShouldBeAbleToSkipAByte() [X] URI is not hierarchical
+| | +-- testZipUnarchive() [X] URI is not hierarchical
+| | +-- testDuplicateEntry() [X] URI is not hierarchical
+| | +-- testPhysicalOrder() [X] URI is not hierarchical
+| | +-- testGetEntryWorks() [X] URI is not hierarchical
+| | '-- testGetRawInputStreamReturnsNotNull() [X] URI is not hierarchical
+| | +-- testDefaultExtractionViaFactoryAutodetection() [X] URI is not hierarchical
+| | +-- testDefaultExtraction() [X] URI is not hierarchical
+| | +-- testDefaultExtractionViaFactory() [X] URI is not hierarchical
+| | +-- testRoundtrip() [X] URI is not hierarchical
+| | '-- test() [X] src/test/resources/android
+| | '-- testMain(Path) [X] src/test/resources
+| | +-- testZUnarchiveViaFactory() [X] URI is not hierarchical
+| | +-- testZUnarchive() [X] URI is not hierarchical
+| | +-- testZUnarchiveViaAutoDetection() [X] URI is not hierarchical
+| | +-- testArchiveDetection() [X] URI is not hierarchical
+| | +-- testCompressedDumpUnarchiveAll() [X] URI is not hierarchical
+| | +-- testDumpUnarchiveAll() [X] URI is not hierarchical
+| | +-- testCheckArchive() [X] URI is not hierarchical
+| | +-- testCheckCompressedArchive() [X] URI is not hierarchical
+| | '-- testCompressedArchiveDetection() [X] URI is not hierarchical
+| | '-- testReadBeyondMemoryException() [X] URI is not hierarchical
+| | +-- testTurningOnCachingReEvaluatesAvailability() [X] expected: <CACHED_AVAILABLE> but was: <CACHED_UNAVAILABLE>
+| | +-- testBrotliUnarchive() [X] URI is not hierarchical
+| | +-- testBrotliDecode() [X] URI is not hierarchical
+| | +-- testCanTurnOffCaching() [X] expected: <true> but was: <false>
+| | +-- testAvailableShouldReturnZero() [X] URI is not hierarchical
+| | +-- testSingleByteReadWorksAsExpected() [X] URI is not hierarchical
+| | +-- testCachingIsEnabledByDefaultAndBrotliIsPresent() [X] expected: <CACHED_AVAILABLE> but was: <CACHED_UNAVAILABLE>
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEof() [X] URI is not hierarchical
+| | '-- testShouldBeAbleToSkipAByte() [X] URI is not hierarchical
+| | '-- testCompress651() [X] src/test/resources/org/apache/commons/compress/COMPRESS-651/my10m.tar.bz2
+| | +-- testSkipsPK00Prefix() [X] URI is not hierarchical
+| | +-- testZipUnarchive() [X] URI is not hierarchical
+| | +-- testBuildSplitZipTest() [X] URI is not hierarchical
+| | +-- testTokenizationCompressionMethod() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsForStoredEntry() [X] URI is not hierarchical
+| | +-- testZipArchiveCreationInMemory() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsForImplodedEntry() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsForBzip2Entry() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsOfZipBombExcel() [X] URI is not hierarchical
+| | +-- testSkipEntryWithUnsupportedCompressionMethod() [X] URI is not hierarchical
+| | +-- testBuildSplitZipWithSegmentAlreadyExistThrowsException() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsForDeflate64Entry() [X] URI is not hierarchical
+| | +-- testListAllFilesWithNestedArchive() [X] URI is not hierarchical
+| | +-- testInputStreamStatisticsForShrunkEntry() [X] URI is not hierarchical
+| | '-- testZipArchiveCreation() [X] URI is not hierarchical
+| | +-- testBlockRoundtripViaFactory() [X] URI is not hierarchical
+| | '-- testFrameRoundtripViaFactory() [X] URI is not hierarchical
+| | +-- testSevenZArchiveCreationUsingCopy() [X] URI is not hierarchical
+| | +-- testSevenZArchiveCreationUsingLZMA() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingBZIP2() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingLZMA2() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingBZIP2() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingLZMA2() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingLZMA() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingAES() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingCopy() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingLZMA() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingAES() [X] URI is not hierarchical
+| | +-- testSingleByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | +-- testSevenZArchiveCreationUsingBZIP2() [X] URI is not hierarchical
+| | +-- testSevenZArchiveCreationUsingLZMA2() [X] URI is not hierarchical
+| | +-- testMultiByteReadConsistentlyReturnsMinusOneAtEofUsingDeflate() [X] URI is not hierarchical
+| | '-- testSevenZArchiveCreationUsingDeflate() [X] URI is not hierarchical
+  | '-- initializationError [X] org/mockito/invocation/InvocationOnMock
+  | '-- initializationError [X] org/mockito/invocation/InvocationOnMock
+  | '-- initializationError [X] org/mockito/invocation/InvocationOnMock
+  | '-- initializationError [X] Type org.ops4j.pax.exam.junit.PaxExam not present
+    '-- initializationError [X] Type org.ops4j.pax.exam.junit.PaxExam not present
+[      2644 tests found           ]
+[        26 tests skipped         ]
+[         1 tests aborted         ]
+[      1853 tests successful      ]
+[       747 tests failed          ]
+[exit 1]

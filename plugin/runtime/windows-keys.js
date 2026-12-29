@@ -17,6 +17,7 @@ export const VK = Object.freeze({
 /** java.awt.event.InputEvent's *_DOWN_MASK. */
 export const MOD = Object.freeze({
   SHIFT: 64, CTRL: 128, META: 256, ALT: 512, BUTTON1: 1024, BUTTON2: 2048, BUTTON3: 4096, ALT_GRAPH: 8192,
+  BUTTON4: 16384, BUTTON5: 32768,
 });
 export const LOCATION = Object.freeze({ UNKNOWN: 0, STANDARD: 1, LEFT: 2, RIGHT: 3, NUMPAD: 4 });
 export const CHAR_UNDEFINED = 0xffff;

@@ -1,0 +1,31 @@
+five buttons: true, extra ones enabled: true
+-- 1
+entered: button=0 at 50,40 clicks=0 down=[]
+pressed: button=1 at 50,40 clicks=1 down=[Button1]
+released: button=1 at 50,40 clicks=1 down=[]
+clicked: button=1 at 50,40 clicks=1 down=[]
+-- 2
+pressed: button=2 at 50,40 clicks=1 down=[Button2]
+released: button=2 at 50,40 clicks=1 down=[]
+clicked: button=2 at 50,40 clicks=1 down=[]
+-- 3
+pressed: button=3 at 50,40 clicks=1 down=[Button3] popup
+released: button=3 at 50,40 clicks=1 down=[]
+clicked: button=3 at 50,40 clicks=1 down=[]
+-- 4
+pressed: button=4 at 50,40 clicks=1 down=[Button4]
+released: button=4 at 50,40 clicks=1 down=[]
+-- 5
+pressed: button=5 at 50,40 clicks=1 down=[Button5]
+released: button=5 at 50,40 clicks=1 down=[]
+-- left and forward
+pressed: button=1 at 50,40 clicks=1 down=[Button1]
+pressed: button=5 at 50,40 clicks=1 down=[Button1+Button5]
+released: button=5 at 50,40 clicks=1 down=[Button1]
+released: button=1 at 50,40 clicks=1 down=[]
+clicked: button=1 at 50,40 clicks=1 down=[]
+-- away
+exited: button=0 at 400,300 clicks=0 down=[]
+-- back in, and out at the left
+entered: button=0 at 10,100 clicks=0 down=[]
+exited: button=0 at -60,90 clicks=0 down=[]

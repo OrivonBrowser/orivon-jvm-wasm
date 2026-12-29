@@ -1,0 +1,19 @@
+diff --git a/src/java.desktop/share/classes/sun/java2d/SunGraphics2D.java b/src/java.desktop/share/classes/sun/java2d/SunGraphics2D.java
+index d66cd3f..f27156b 100644
+--- a/src/java.desktop/share/classes/sun/java2d/SunGraphics2D.java
++++ b/src/java.desktop/share/classes/sun/java2d/SunGraphics2D.java
+@@ -1879,11 +1879,12 @@ protected void validateCompClip() {
+         final Shape clip = usrClip;
+ 
+         if (clip == null) {
+-            clipState = CLIP_DEVICE;
++            // constrain() may have cut children out: without CLIP_SHAPE the software loops would fill their box.
++            clipState = devClip.isRectangular() ? CLIP_DEVICE : CLIP_SHAPE;
+             clipRegion = devClip;
+         } else if (clip instanceof Rectangle2D rect2d) {
+-            clipState = CLIP_RECTANGULAR;
+             clipRegion = devClip.getIntersection(rect2d);
++            clipState = clipRegion.isRectangular() ? CLIP_RECTANGULAR : CLIP_SHAPE;
+         } else {
+             PathIterator cpi = clip.getPathIterator(null);
+             int[] box = new int[4];

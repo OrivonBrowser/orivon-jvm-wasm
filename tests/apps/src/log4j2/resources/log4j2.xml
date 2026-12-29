@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn" shutdownTimeout="60000">
+  <Appenders>
+    <File name="F" fileName="a.log"><PatternLayout pattern="%-5level %logger{20} [%thread] %X{k} %msg%n"/></File>
+    <RollingFile name="R" fileName="roll.log" filePattern="r-%i.log.gz"><PatternLayout pattern="%m%n"/><SizeBasedTriggeringPolicy size="100 KB"/></RollingFile>
+    <Async name="A"><AppenderRef ref="R"/></Async>
+    <Console name="C"><PatternLayout pattern="%level %msg%n"/></Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="console" level="info" additivity="false"><AppenderRef ref="C"/></Logger>
+    <Root level="debug"><AppenderRef ref="F"/><AppenderRef ref="A"/></Root>
+  </Loggers>
+</Configuration>

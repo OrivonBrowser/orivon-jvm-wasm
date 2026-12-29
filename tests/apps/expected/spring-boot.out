@@ -1,0 +1,4 @@
+200 [{"id":0,"name":"i0"},{"id":1,"name":"i1"},{"id":2,"name":"i2"}]
+6400
+child: 200 [{"id":0,"name":"i0"},{"id":1,"name":"i1"},{"id":2,"name":"i2"}]
+child exit 0

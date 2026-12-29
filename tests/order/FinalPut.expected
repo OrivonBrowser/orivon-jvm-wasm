@@ -1,0 +1,9 @@
+String text IllegalAccessError IllegalAccessError IllegalAccessError
+int 7 IllegalAccessError IllegalAccessError IllegalAccessError
+long 8 IllegalAccessError IllegalAccessError IllegalAccessError
+float 1.5 IllegalAccessError IllegalAccessError IllegalAccessError
+double 2.5 IllegalAccessError IllegalAccessError IllegalAccessError
+char c IllegalAccessError IllegalAccessError IllegalAccessError
+short 9 IllegalAccessError IllegalAccessError IllegalAccessError
+byte 3 IllegalAccessError IllegalAccessError IllegalAccessError
+boolean true IllegalAccessError IllegalAccessError IllegalAccessError

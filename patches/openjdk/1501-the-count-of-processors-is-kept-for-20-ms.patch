@@ -1,0 +1,27 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 5cdccba..c27a796 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -5015,7 +5015,22 @@ static int get_active_processor_count() {
+ }
+ 
+ int os::Linux::active_processor_count() {
++#ifdef __orivon__
++  // The kernel is another thread there, and answers after 0.1 ms: an answer holds as
++  // long as one about a container does (osContainer_linux.hpp).
++  static volatile jlong asked_at = 0;
++  static volatile int answer = 0;
++  int known = AtomicAccess::load_acquire(&answer);
++  jlong now = os::javaTimeNanos();
++  if (known == 0 || now - AtomicAccess::load(&asked_at) > 20 * NANOSECS_PER_MILLISEC) {
++    known = get_active_processor_count();
++    AtomicAccess::store(&asked_at, now);
++    AtomicAccess::release_store(&answer, known);
++  }
++  return known;
++#else
+   return get_active_processor_count();
++#endif
+ }
+ 
+ // Determine the active processor count from one of

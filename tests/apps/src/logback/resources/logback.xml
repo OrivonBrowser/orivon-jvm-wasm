@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <appender name="F" class="ch.qos.logback.core.FileAppender"><file>a.log</file><encoder><pattern>%-5level %logger{20} [%thread] %X{k} %msg%n</pattern></encoder></appender>
+  <appender name="A" class="ch.qos.logback.classic.AsyncAppender"><discardingThreshold>0</discardingThreshold><maxFlushTime>0</maxFlushTime><appender-ref ref="F"/></appender>
+  <appender name="C" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>%level %msg%n</pattern></encoder></appender>
+  <logger name="console" level="info"><appender-ref ref="C"/></logger>
+  <root level="debug"><appender-ref ref="A"/></root>
+</configuration>

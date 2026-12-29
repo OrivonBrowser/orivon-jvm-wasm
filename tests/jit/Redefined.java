@@ -17,6 +17,14 @@ public class Redefined {
     /** Goes on in the old code: what it calls after the change is new. */
     static int across(int n) throws Exception { int before = step(1); for (int i = 0; i < n; i++) before += step(0) - 1; change(); return before * 1000 + step(1); }
   }
+  /** A class that stays as it is, and whose code, compiled and running at that moment, has step and virtual in it. */
+  static class Runs {
+    static void maybe(boolean now) throws Exception { if (now) change(); }
+    static int over(Hot h, int n, boolean now) throws Exception { int r = Hot.step(n) + h.virtual(n); maybe(now); r = r * 1000 + Hot.step(n); return r * 1000 + h.virtual(n); }
+    static int deeper(Hot h, int n, boolean now) throws Exception { int r = over(h, n, now); return r + Hot.step(n); }
+    static volatile boolean stop; static volatile int seen, rounds;
+    static void loop() { Hot h = new Hot(); while (!stop) { seen = Hot.step(1) * 1000 + h.virtual(1); rounds++; } }
+  }
   static Instrumentation instrumentation;
   public static void premain(String a, Instrumentation i) { instrumentation = i; }
 
@@ -33,13 +41,21 @@ public class Redefined {
       Manifest m = new Manifest(); java.util.jar.Attributes a = m.getMainAttributes();
       a.putValue("Manifest-Version", "1.0"); a.putValue("Premain-Class", "Redefined"); a.putValue("Can-Redefine-Classes", "true");
       try (JarOutputStream j = new JarOutputStream(new FileOutputStream("agent.jar"), m)) { }
-      Process p = new ProcessBuilder(System.getProperty("java.home") + "/bin/java", "-javaagent:agent.jar", "-cp", System.getProperty("java.class.path"), "Redefined", "x").redirectError(ProcessBuilder.Redirect.INHERIT).start();
+      for (String how : new String[] { "across", "over" }) {
+      Process p = new ProcessBuilder(System.getProperty("java.home") + "/bin/java", "-javaagent:agent.jar", "-cp", System.getProperty("java.class.path"), "Redefined", how).redirectError(ProcessBuilder.Redirect.INHERIT).start();
       for (String l : new String(p.getInputStream().readAllBytes()).split("\n")) if (!l.startsWith("NOTE")) System.out.println(l);
       System.out.println("ended with " + p.waitFor());
+      }
       return;
     }
     System.out.println(Hot.calls(20000));
-    System.out.println(Hot.across(20000));
+    Hot h = new Hot(); int t = 0; for (int i = 0; i < 3000; i++) t += Runs.deeper(h, i & 7, false); System.out.println(t);
+    Thread loop = new Thread(Runs::loop); loop.start(); while (Runs.rounds < 1000000) Thread.sleep(50); Thread.sleep(300); System.out.println("loop " + Runs.seen);
+    if (args[0].equals("over")) {
+      System.out.println("over " + Runs.deeper(h, 1, true));
+    } else System.out.println(Hot.across(20000));
+    int before = Runs.rounds; while (Runs.rounds - before < 1000 && Runs.rounds >= before) Thread.sleep(10);
+    System.out.println("loop " + Runs.seen); Runs.stop = true; loop.join();
     System.out.println(Hot.calls(20000) + " " + Hot.step(1));
   }
 }

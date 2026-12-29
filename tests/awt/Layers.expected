@@ -1,0 +1,10 @@
+first: 0000ff 0000ff ffff00
+the window drawn again: 0000ff 0000ff ffff00
+the panel drawn again: 0000ff 0000ff ffff00
+the window drawn again: 0000ff 0000ff ffff00
+the panel drawn again: 0000ff 0000ff ffff00
+the window drawn again: 0000ff 0000ff ffff00
+the panel drawn again: 0000ff 0000ff ffff00
+drawn over at once: 0000ff 0000ff ffff00 000000
+without the canvas: 0000ff 0000ff
+without the panel: ff0000

@@ -7,18 +7,23 @@ import { fileURLToPath } from 'node:url'
 
 const runtime = (name) => JSON.stringify(fileURLToPath(new URL(`./runtime/${name}`, import.meta.url)))
 
+// Only a missing path is told apart: what cannot be asked is left to the start.
+const IS_FOLDER = `const isFolder = (path) => { try { return statSync(path).isDirectory() } catch (error) { return error.code !== 'ENOENT' } }`
+
 const javaModule = (data) => `import { spawn } from 'child_process'
-import { promises } from 'fs'
+import { promises, statSync } from 'fs'
 import { createJava } from ${runtime('java.js')}
 import { showWindows } from ${runtime('windows.js')}
-export const java = createJava(${JSON.stringify(data)}, spawn, showWindows, promises)
+${IS_FOLDER}
+export const java = createJava(${JSON.stringify(data)}, spawn, showWindows, promises, isFolder)
 `
 
 const childProcessModule = (data) => `import real from 'child_process'
-import { promises } from 'fs'
+import { promises, statSync } from 'fs'
 import { wrapChildProcess } from ${runtime('child-process.js')}
 import { showWindows } from ${runtime('windows.js')}
-const wrapped = wrapChildProcess(real, ${JSON.stringify(data)}, showWindows, promises)
+${IS_FOLDER}
+const wrapped = wrapChildProcess(real, ${JSON.stringify(data)}, showWindows, promises, isFolder)
 export * from 'child_process'
 export const { spawn, execFile, exec, spawnSync, execSync, execFileSync } = wrapped
 export default wrapped

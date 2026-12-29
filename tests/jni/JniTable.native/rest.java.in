@@ -1,0 +1,91 @@
+    static native void init(Class<?> base, Class<?> sub, Object target);
+    static native long classes(int i, Class<?> string, Class<?> list, Object s);
+    static native long reflected(int i, java.lang.reflect.Method m, java.lang.reflect.Field f, java.lang.reflect.Constructor<?> c, java.lang.reflect.Field sf);
+    static native long objects(int i, Class<?> made);
+    static native long throwing(int i, Throwable t);
+    static native void describe();
+    static native void pend(int how);
+    static native long refs(int i, Object o);
+    static native long manyRefs(int n, Object o);
+    static native long weak(int i, Object o);
+    static native void weakKeep(Object o);
+    static native long weakState();
+    static native long strings(int i, String s);
+    static native long objArrays(int i, String fill);
+    static native long registered(int x);
+    static native long register(Class<?> c, int i);
+    static native long monitors(int i, Object o);
+    static native void add(long[] box, Object lock, int n);
+    static native long vm(int i);
+    static native long direct(int i, java.nio.ByteBuffer b);
+    static native java.nio.ByteBuffer wrapOwn(int n);
+    static native long module(Class<?> c, Thread t);
+    static native Class<?> define(String name, ClassLoader loader, byte[] bytes);
+
+    public static class Made {
+        final String how;
+        public Made() { how = "none"; }
+        public Made(int a, long b, double c, String s) { how = a + " " + b + " " + c + " " + s; }
+        public String how() { return how; }
+        public int field = 41; public static int sfield = 17;
+        public int twice(int x) { return 2 * x; }
+    }
+    static class Reg { static native int f(int x); }
+    static class Loader extends ClassLoader { Loader() { super(JniTable.class.getClassLoader()); } }
+
+    static void rest() throws Throwable {
+        Object o = new Object();
+        run("classes", i -> classes(i, String.class, java.util.ArrayList.class, "s"), 20000);
+        java.lang.reflect.Method m = Made.class.getMethod("twice", int.class);
+        java.lang.reflect.Field f = Made.class.getField("field"), sf = Made.class.getField("sfield");
+        java.lang.reflect.Constructor<?> k = Made.class.getConstructor();
+        run("reflected", i -> reflected(i, m, f, k, sf), 20000);
+        run("objects", i -> objects(i, Made.class), 100000);
+        RuntimeException thrown = new IllegalStateException("thrown");
+        run("throwing", i -> {
+            long h = 0;
+            for (int how = 0; how < 4; how++) {
+                try { pend(how); h = h * 31 + 99; }
+                catch (Throwable t) { h = h * 31 + (t.getClass().getName() + t.getMessage()).hashCode(); }
+            }
+            return h * 31 + throwing(i, thrown);
+        }, 20000);
+        for (int n = 0; n < 2; n++) describe();
+        run("refs", i -> refs(i, o), 100000);
+        for (int n : new int[] {1, 100, 10000, 50000}) System.out.println("manyRefs " + n + " " + manyRefs(n, o));
+        run("weak", i -> weak(i, o), 20000);
+        weakKeep(new byte[100000]);
+        for (int n = 0; n < 20 && weakState() == 1; n++) System.gc();
+        System.out.println("weak after gc " + weakState());
+        String[] strs = {"", "a", "caf\u00e9", "\u4e16\u754c", "\ud83d\ude00x\ud835\udd38", "nul\0l", "x".repeat(200), "\ud800 lone", "y\u00ff".repeat(33)};
+        run("strings", i -> strings(i, strs[i % strs.length]), 100000);
+        for (int j = 0; j < strs.length; j++) System.out.println("string " + j + " " + strings(j, strs[j]));
+        run("objArrays", i -> objArrays(i, "f"), 100000);
+        run("register", i -> register(Reg.class, i), 5000);
+        try { Reg.f(1); System.out.println("still registered"); } catch (UnsatisfiedLinkError e) { System.out.println("unregistered: UnsatisfiedLinkError"); }
+        run("monitors", i -> monitors(i, o), 100000);
+        long[] box = {0};
+        Thread[] ts = new Thread[4];
+        for (int j = 0; j < ts.length; j++) (ts[j] = new Thread(() -> { add(box, o, 20000); for (int q = 0; q < 20000; q++) synchronized (o) { box[0]++; } })).start();
+        for (Thread t : ts) t.join();
+        System.out.println("monitor sum " + box[0]);
+        run("vm", i -> vm(i), 100000);
+        java.nio.ByteBuffer d = java.nio.ByteBuffer.allocateDirect(256);
+        run("direct", i -> direct(i, d), 100000);
+        java.nio.ByteBuffer own = wrapOwn(64);
+        System.out.println("own " + own.capacity() + " " + own.get(5) + " " + own.isDirect() + " " + own.order());
+        System.out.println("module " + module(String.class, Thread.currentThread()) + " " + module(JniTable.class, Thread.ofVirtual().unstarted(() -> {})));
+        long[] virtual = {0};
+        Thread v = Thread.ofVirtual().start(() -> { for (int i = 0; i < 100000; i++) virtual[0] += module(Made.class, Thread.currentThread()); });
+        v.join();
+        System.out.println("virtual " + virtual[0]);
+        for (int n = 0; n < 50; n++) {
+            byte[] b = JniTable.class.getResourceAsStream("JniTable$Secret.class").readAllBytes();
+            Class<?> c = define("JniTable$Secret", new Loader(), b);
+            var ctor = c.getDeclaredConstructor(); ctor.setAccessible(true);
+            var said = c.getDeclaredMethod("say"); said.setAccessible(true);
+            if (n % 25 == 0) System.out.println("defined " + c.getName() + " " + said.invoke(ctor.newInstance()));
+        }
+        try { define("Nothing", new Loader(), new byte[] {1, 2, 3}); } catch (ClassFormatError e) { System.out.println("ClassFormatError"); }
+    }
+    static class Secret { String say() { return "secret"; } }
