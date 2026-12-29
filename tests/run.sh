@@ -36,6 +36,8 @@
 # library; one for --internet; one of another share) is told as not run and is no failure; a name that matches no program is one. The
 # last lines count every program named: ran, and not run and why. Exit 0 needs no failure and at least one pass.
 # What is compared is standard output, and a last line `[exit N]` when the status is not 0 (`[timeout]` when it ran out).
+# <Name>.ours, beside <Name>.expected, is what ours prints in its place where notes/docs/java.mdx names the difference: taken whole from a run, never
+# written. Such a program is told as "differs as known" and is no failure; with any other answer it is one.
 set -u
 TESTS=$(cd "$(dirname "$0")" && pwd)
 : "${DESKTOP_JAVA:?DESKTOP_JAVA: the folder of a desktop JDK 27}"
@@ -176,6 +178,8 @@ one () {
     once "$area" "$name" "$d/1"
     if [ ! -f "$expected" ]; then result="FAIL no .expected (run --record)"
     elif cmp -s "$expected" "$d/1/out"; then result=ok
+    # <Name>.ours: what ours is known to print in its place, whole, taken from a run; notes/docs/java.mdx says why. Any other answer is a failure.
+    elif [ $mode = ours ] && cmp -s "$TESTS/$1/$2.ours" "$d/1/out"; then result=known
     else result="FAIL"; fi
     # Java goes on in the interpreter where the engine takes no module of the compiler's: right answers, and a fault all the same.
     [ $mode = ours ] && grep -q 'code the program made was refused' "$d/1/err" && result="FAIL the compiler made code that no engine takes"
@@ -184,7 +188,7 @@ one () {
   echo "$result" > "$OUT/$area/$name.result"
 }
 
-passed=0 failed=0 seen=0
+passed=0 failed=0 seen=0 differ=0
 all=0 ran=0 others=0 offline=0 unfit=0 unbuilt=0
 declare -A reasons=()
 for w in "${wanted[@]}"; do
@@ -226,19 +230,20 @@ for w in "${wanted[@]}"; do
     one "$area" "$n" &
   done
   wait
-  ok=0; bad=()
+  ok=0; bad=() known=()
   for n in "${names[@]}"; do
     r=$(cat "$OUT/$area/$n.result" 2> /dev/null || echo "FAIL the runner lost it")
     if [ "$r" = ok ]; then ok=$((ok + 1)); [ $verbose = 1 ] && echo "  ok   $area/$n"; continue; fi
+    if [ "$r" = known ]; then known+=("$n"); echo "  differs as known: $area/$n"; continue; fi
     bad+=("$n"); echo "  $r: $area/$n"
     if [ $mode != record ] && [ -f "$TESTS/$area/$n.expected" ]; then
       diff "$TESTS/$area/$n.expected" "$OUT/$area/$n/1/out" | head -${DIFF_LINES:-8} | sed 's/^/       /'
     fi
     head -12 "$OUT/$area/$n/1/err" 2> /dev/null | cut -c1-200 | sed 's/^/     ! /'
   done
-  passed=$((passed + ok)); failed=$((failed + ${#bad[@]}))
+  passed=$((passed + ok)); failed=$((failed + ${#bad[@]})); differ=$((differ + ${#known[@]}))
   verb=passed; [ $mode = record ] && verb=recorded
-  echo "$area: $ok/${#names[@]} $verb$([ $skipped = 0 ] || echo ", $skipped skipped")$([ ${#bad[@]} = 0 ] || echo ", FAILED: ${bad[*]}") ($((SECONDS - began))s)"
+  echo "$area: $ok/${#names[@]} $verb$([ $skipped = 0 ] || echo ", $skipped skipped")$([ ${#known[@]} = 0 ] || echo ", differ as known: ${known[*]}")$([ ${#bad[@]} = 0 ] || echo ", FAILED: ${bad[*]}") ($((SECONDS - began))s)"
 done
 echo "programs: $all, ran $ran, not run $((all - ran))"
 [ $others = 0 ] || echo "  not run: $others of other shares"
@@ -246,5 +251,5 @@ echo "programs: $all, ran $ran, not run $((all - ran))"
 for w in "${!reasons[@]}"; do echo "  not run: ${reasons[$w]}, as $w"; done
 [ $unbuilt = 0 ] || echo "  not run: $unbuilt did not build (counted as failed)"
 [ -z "$left_out" ] || echo "  not among them, having runs of their own:$left_out"
-echo "total: $passed ok, $failed failed"
+echo "total: $passed ok, $failed failed$([ $differ = 0 ] || echo ", $differ differ as known")"
 [ $failed = 0 ] && [ $passed -gt 0 ]
