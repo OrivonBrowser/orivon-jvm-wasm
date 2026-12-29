@@ -59,6 +59,7 @@ jobs:
           node -e "const {createHash}=require('crypto'),fs=require('fs');const want=require('./deps.json').kit.sha256;if(createHash('sha256').update(fs.readFileSync('kit.tar.xz')).digest('hex')!==want)throw new Error('the kit is not the one deps.json pins')"
           mkdir -p "$KIT" && tar -xJf kit.tar.xz -C "$KIT" --strip-components=1
           "$KIT/bin/orivon-setup"
+          echo "$KIT/bin" >> "$GITHUB_PATH"
 
       - name: The desktop Java of deps.json
         run: |
