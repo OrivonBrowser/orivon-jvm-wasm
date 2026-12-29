@@ -18,7 +18,8 @@ permissions:
 
 jobs:
   plugin:
-    runs-on: ubuntu-latest
+    # The Playwright below has no Chromium for a newer Ubuntu.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       SHIM: ${{ github.workspace }}/build/shim
