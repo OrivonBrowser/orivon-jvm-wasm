@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs the programs of tests/<area>/ and holds what each prints to <name>.expected, which desktop Java of the same release printed.
 #
 #   tests/run.sh [--record] [--java "<command>"] [--internet] [--keep] [-v] <area | area/Name | all>...

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # What javac needs to know JavaFX by: the modules port/build.sh javafx made, taken out of their jmods.
 set -e
 to=${TMPDIR:-/tmp}/java-javafx-modules; from=${JAVAFX:-${JV_ROOT:?}/javafx}/jmods

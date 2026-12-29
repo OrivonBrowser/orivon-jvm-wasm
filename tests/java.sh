@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # java.sh <java arguments>...: our Java on the WASIX host as a plain command, for whoever starts Java himself:
 #   node tests/bench/run.js --engine "ours=$PWD/tests/java.sh"       FUZZ_CMD=$PWD/tests/java.sh tests/fuzz/fuzz.sh 100
 # JAVA_ROOT is the folder that is `/` for the program: it holds usr/lib/jvm/orivon (port/image.sh makes it) and whatever Java is to read,
