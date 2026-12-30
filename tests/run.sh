@@ -17,6 +17,7 @@
 # Comment lines in its head say what it needs:
 #   // needs: network | multicast | internet    (internet is skipped without --internet)
 #   // needs: quiet                             measures time: runs by itself, once the area's others have ended
+#                                             -Dmachine.late=<microseconds> says how late this machine wakes a plain sleeper (Late.java)
 #   // release: 21                              javac --release (17)
 #   // vm: -Xmx128m                             options for the virtual machine
 #   // args: a b c                              arguments of the program
@@ -152,6 +153,7 @@ once () {
   for j in "${files[@]}"; do cp+="@APP@/$(basename "$j"):"; done; cp=${cp%:}
   if [ -n "$jar" ]; then call=(-jar "@APP@/$jar"); else call=(-cp "$cp" "$main"); fi
   local common=(-XX:-UsePerfData -Xlog:disable -Xlog:all=warning:stderr $vm)
+  [ -z "${LATE:-}" ] || common+=("-Dmachine.late=$LATE")
   local cmd=""; [ $mode != ours ] && cmd=${java:-$DESKTOP_JAVA/bin/java}
   local members=""; head_of "$f" needs | grep -qw multicast && members=1
   local program=${JAVA_WASM:-}; [ $mode = ours ] && [ ${#nat[@]} -gt 0 ] && program=$(loads_libraries)
@@ -189,7 +191,7 @@ one () {
   echo "$result" > "$OUT/$area/$name.result"
 }
 
-passed=0 failed=0 seen=0 differ=0
+passed=0 failed=0 seen=0 differ=0 LATE=""
 all=0 ran=0 others=0 offline=0 unfit=0 unbuilt=0
 declare -A reasons=()
 for w in "${wanted[@]}"; do
@@ -234,7 +236,11 @@ for w in "${wanted[@]}"; do
     one "$area" "$n" &
   done
   wait
-  for n in ${quiet[@]+"${quiet[@]}"}; do one "$area" "$n"; done
+  for n in ${quiet[@]+"${quiet[@]}"}; do
+    LATE=$(env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS -u JDK_JAVA_OPTIONS "$DESKTOP_JAVA/bin/java" "$TESTS/Late.java") || LATE=0
+    [ "$LATE" -lt 5000 ] || echo "  this machine wakes a plain sleeper up to $((LATE / 1000)) ms late, which $area/$n is told"
+    one "$area" "$n"; LATE=""
+  done
   ok=0; bad=() known=()
   for n in "${names[@]}"; do
     r=$(cat "$OUT/$area/$n.result" 2> /dev/null || echo "FAIL the runner lost it")

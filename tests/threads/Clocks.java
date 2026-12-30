@@ -8,12 +8,14 @@ import java.util.concurrent.locks.*;
 
 public class Clocks {
   interface Wait { void run() throws Exception; }
+  /** 50 ms, and twice what a plain sleeper is late on this very machine (../Late.java): under 1 ms on most. */
+  static final long SOON = 50_000_000 + 2000 * Long.getLong("machine.late", 0);
   static int early(String name, long nanos, int times, Wait w) throws Exception {
     long[] t = new long[times]; int early = 0;
     for (int i = 0; i < times; i++) { long b = System.nanoTime(); w.run(); t[i] = System.nanoTime() - b; if (t[i] < nanos) early++; }
     Arrays.sort(t);
     System.err.printf("%-22s asked %8.3f ms: least %.3f, median %.3f, 90%% %.3f, most %.3f ms%n", name, nanos / 1e6, t[0] / 1e6, t[times / 2] / 1e6, t[times * 9 / 10] / 1e6, t[times - 1] / 1e6);
-    System.out.println(name + " " + nanos / 1000 + " us: " + (t[times / 2] - nanos < 50_000_000 ? "soon after" : "late by " + (t[times / 2] - nanos) / 1000000 + " ms"));
+    System.out.println(name + " " + nanos / 1000 + " us: " + (t[times / 2] - nanos < SOON ? "soon after" : "late by " + (t[times / 2] - nanos) / 1000000 + " ms"));
     return early;
   }
   static volatile long shown;
