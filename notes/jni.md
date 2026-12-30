@@ -13,7 +13,17 @@ JNI_INCLUDE=$JAVA_HOME/include scripts/jni-lib.sh libz.so z.c -L deps/lib -lz
 
 It needs the orivon-wasix kit and the `jni.h` of a desktop JDK. A library written for Linux compiles unchanged, unless it uses
 assembly or the processor's own instructions (SSE and NEON are read from `simde`, which may need `-U__SSE2__`). What it takes
-from the C library it takes from Java's program; nothing else of the program is exported to it on purpose.
+from the C library it takes from Java's program, which exports that, JNI and nothing else (`port/trim_exports.py`).
+
+The library calls its own inline functions and templates (`scripts/own-functions.mjs`, which needs Node). One linked without
+`jni-lib.sh` may get the first loaded library's in their place, and then the C++ streams work once and never again.
+
+Every function of it with a C name has its place in the table of functions from the time it is loaded (`scripts/looked-up.mjs`). In a
+library linked without `jni-lib.sh` a function gets it when Java first looks it up, and the host makes that wait for every other thread: about
+10 ms beside one that computes in Java, and until it returns beside one that computes in C.
+
+A library that carries libffi (JNA) takes `-lffi`, the kit's: its calls then go through Java's own way
+(`port/jit/wasmJitCalls.cpp`). A static C++ library (`-lfoo`, `foo.a`) needs no `-lc++` beside it where a source is C++.
 
 ## How it is found
 
@@ -31,4 +41,6 @@ finds what was put there.
 ## Examples
 
 `tests/jni/` holds a C library (`Basic`), a C++ one (`Cpp`), a carried Linux library (`Unpacked`), and the builds of
-sqlite-jdbc's and snappy-java's libraries (`Sqlite.native/build.sh`, `Snappy.native/build.sh`).
+sqlite-jdbc's, snappy-java's, lz4-java's, zstd-jni's, jansi's and JNA's libraries (`<Name>.native/build.sh`, what each needs in it).
+JNA looks for its library only with `-Djna.nosys=false`. A `Structure` with a `long` or a `double` needs `super(ALIGN_MSVC)`: JNA does
+not know this processor and would align them to 4, where C here has 8. Netty finds no library for `epoll` and uses NIO.

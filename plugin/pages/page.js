@@ -1,9 +1,8 @@
 // The page of a project that is a jar and its settings: a terminal, the program's windows, or the page the program serves,
 // as "show" says. The data of the site is read from site.json, which the build wrote beside Java.
-import { spawn } from 'child_process'
-import { promises } from 'fs'
-import { createJava, notAllowed } from '../runtime/java.js'
-import { showWindows } from '../runtime/windows.js'
+//
+// Node's modules and the Java starter are loaded only once the page knows it is in Orivon: in another browser the modules
+// that stand for Node's cannot even be set up, and the page would stay at "Starting Java...".
 import { frameAddress, webPage } from './web-address.js'
 
 const SITE = '/orivon-plugins/orivon-jvm-wasm/site.json'
@@ -22,8 +21,8 @@ const output = element('output')
 const status = element('status')
 let last = []
 let kept = 0
-let atEnd = true
-output.addEventListener('scroll', () => { atEnd = output.scrollHeight - output.scrollTop - output.clientHeight < 40 })
+/** Asked before anything is added, once a frame: after it, or after the page's own scroll, the end is no longer where the reader is. */
+const atEnd = () => output.scrollHeight - output.scrollTop - output.clientHeight < 40
 
 /** A terminal's colour, cursor and title codes mean nothing here. */
 const plain = (text) => text.replace(/\x1b(?:\[[0-9;?]*[A-Za-z]|\][^\x07\x1b]*(?:\x07|\x1b\\))/g, '')
@@ -31,6 +30,7 @@ const plain = (text) => text.replace(/\x1b(?:\[[0-9;?]*[A-Za-z]|\][^\x07\x1b]*(?
 /** A program may write a letter at a time: it joins the piece before it, and nothing here looks through all that is kept. */
 function say (text, error = false) {
   const name = error ? 'error' : ''
+  if (!scrolling && atEnd()) scrolling = requestAnimationFrame(() => { scrolling = 0; output.scrollTop = output.scrollHeight })
   let span = output.lastChild
   if (span === null || span.className !== name || span.textContent.length > PIECE) {
     span = document.createElement('span')
@@ -45,7 +45,6 @@ function say (text, error = false) {
     kept -= output.firstChild.textContent.length
     output.firstChild.remove()
   }
-  if (atEnd) scrolling ||= requestAnimationFrame(() => { scrolling = 0; output.scrollTop = output.scrollHeight })
 }
 
 /** The last lines, of which the newest may still be on its way. */
@@ -97,7 +96,13 @@ async function onlyOne () {
   })
 }
 
+const NO_ORIVON = 'Java was not started: it needs Orivon. This browser gives a site no sockets and no files.'
+
 async function start () {
+  if (globalThis.orivon === undefined) throw new Error(NO_ORIVON)
+  const [{ spawn }, { promises }, { createJava, notAllowed }, { showWindows }] = await Promise.all([
+    import('child_process'), import('fs'), import('../runtime/java.js'), import('../runtime/windows.js')
+  ])
   const answer = await fetch(SITE)
   if (!answer.ok) throw new Error(`the site has no ${SITE}: it was not built by orivon-sdk with orivon-jvm-wasm`)
   const data = await answer.json()
@@ -126,6 +131,8 @@ async function start () {
     event.preventDefault()
     const line = element('line')
     say(`${line.value}\n`)
+    // Whoever sends a line wants the answer, wherever they had scrolled to.
+    output.scrollTop = output.scrollHeight
     child.stdin.write(`${line.value}\n`)
     line.value = ''
   })

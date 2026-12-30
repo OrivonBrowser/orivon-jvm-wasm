@@ -1,0 +1,18 @@
+    static class NoCtor { int a = 5; NoCtor(int x) {} }
+    static void special() throws Throwable {
+        long a = U.allocateMemory(64), h = 0;
+        U.setMemory(a, 64, (byte) 3); U.setMemory(null, a + 8, 8, (byte) 9);
+        a = U.reallocateMemory(a, 4096);
+        U.copyMemory(a, a + 100, 32); U.copyMemory(null, a + 100, aByte, slot(byte[].class, 0), 32);
+        for (int q = 0; q < 32; q++) h = h * 31 + aByte[q + (int) (slot(byte[].class, 0) - U.arrayBaseOffset(byte[].class))];
+        U.freeMemory(a);
+        System.out.println("memory " + h);
+        for (int i = 0; i < 3000; i++) h += ((NoCtor) U.allocateInstance(NoCtor.class)).a + 1;
+        System.out.println("allocateInstance " + h);
+        System.out.println("address size " + (U.addressSize() >= 4) + " page " + (U.pageSize() >= 4096) + " load " + (U.getLoadAverage(new double[3], 3) <= 3));
+        for (int i = 0; i < 20000; i++) { U.loadFence(); U.storeFence(); U.fullFence(); }
+        U.unpark(Thread.currentThread()); U.park(false, 0);
+        try { U.throwException(new java.io.IOException("t")); } catch (Throwable e) { System.out.println("threw " + e.getClass().getSimpleName()); }
+        java.nio.ByteBuffer b = java.nio.ByteBuffer.allocateDirect(16); U.invokeCleaner(b); System.out.println("cleaned");
+        System.out.println("scale " + U.arrayIndexScale(long[].class) + " base " + (U.arrayBaseOffset(long[].class) > 0));
+    }

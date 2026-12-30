@@ -1,0 +1,204 @@
+name: Java in a tab
+
+# Any set of the tests' programs in a real tab of Orivon, on Linux (x86-64 and ARM), Windows and macOS: tests/tab/README.md, and the head of
+# tests/tab/shard.sh for what a set is. By hand, or for a push to try/**, which runs what tests/tab/try.json says ({ "what", "shards", "os", "parallel", "sandbox" }).
+# Results are lines in the log, and an artifact for each share with what every program printed and the browser's log.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'Sets of programs, a space between: run:all jni jtreg fuzz:1-60 bench jtall:<suite> jcstress tck script:<path below tests/>'
+        default: 'run:all jni'
+      shards:
+        description: Shares each system splits them into
+        default: '1'
+      os:
+        description: Systems, a comma between
+        default: 'ubuntu-24.04,ubuntu-24.04-arm,windows-latest,macos-latest'
+  push:
+    branches: ['try/**']
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      what: ${{ steps.plan.outputs.what }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      sandbox: ${{ steps.plan.outputs.sandbox }}
+      windows: ${{ steps.plan.outputs.windows }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: plan
+        env:
+          WHAT: ${{ inputs.what }}
+          SHARDS: ${{ inputs.shards }}
+          SYSTEMS: ${{ inputs.os }}
+        run: |
+          node <<'END' >> "$GITHUB_OUTPUT"
+          const fs = require('fs')
+          const asked = fs.existsSync('tests/tab/try.json') ? JSON.parse(fs.readFileSync('tests/tab/try.json', 'utf8')) : {}
+          const what = process.env.WHAT || asked.what || 'run:all jni'
+          const shards = Math.min(64, Math.max(1, Number(process.env.SHARDS || asked.shards || 1)))
+          const systems = (process.env.SYSTEMS || asked.os || 'ubuntu-24.04,ubuntu-24.04-arm,windows-latest,macos-latest').split(',').map((one) => one.trim()).filter(Boolean)
+          if (/[\n\r]/.test(what) || systems.some((one) => !/^[a-z0-9.-]+$/.test(one))) throw new Error('what is one line, and a system is a name of GitHub')
+          const include = systems.flatMap((os) => Array.from({ length: shards }, (_, at) => ({ os, k: at + 1, n: shards })))
+          console.log(`sandbox=${asked.sandbox === true ? 1 : ''}`)
+          console.log(`parallel=${Math.min(8, Math.max(1, Number(asked.parallel) || 8))}\nwhat=${what}\nmatrix=${JSON.stringify({ include })}\nwindows=${systems.some((one) => one.startsWith('windows'))}`)
+          END
+
+  # The tests' scripts need GNU's tools, flock among them, which Windows lacks: a Linux machine runs the set in Node and keeps what each start
+  # was given and answered, and Windows runs those starts again in a tab, with Node alone.
+  keep:
+    needs: plan
+    if: needs.plan.outputs.windows == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SHIM: ${{ github.workspace }}/build/shim
+      WHAT: ${{ needs.plan.outputs.what }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-shim
+          ref: v0.14.1
+          path: build/shim
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix build/shim --no-audit --no-fund
+      - &java
+        name: Desktop Java, and the released program
+        shell: bash
+        run: |
+          case "$(uname -sm)" in
+            'Linux x86_64') url="$(node -p "require('./deps.json').sources.bootjdk.url")" ;;
+            Linux*) url=https://api.adoptium.net/v3/binary/latest/27/ga/linux/aarch64/jdk/hotspot/normal/eclipse ;;
+            Darwin*) url=https://api.adoptium.net/v3/binary/latest/27/ga/mac/aarch64/jdk/hotspot/normal/eclipse ;;
+            *) url='' ;;
+          esac
+          if [ -n "$url" ]; then
+            mkdir -p build/java && curl -sSfL --retry 4 "$url" | tar xz -C build/java --strip-components=1
+            home="$PWD/build/java"; [ -d "$home/Contents/Home" ] && home="$home/Contents/Home"
+            "$home/bin/java" -version
+            echo "DESKTOP_JAVA=$home" >> "$GITHUB_ENV"
+          fi
+          node packaging/program.mjs
+          echo "JAVA_WASM=$PWD/dist/java.wasm" >> "$GITHUB_ENV"; echo "JAVA_HOME_IMAGE=$PWD/dist/jdk" >> "$GITHUB_ENV"
+      - &kit
+        name: The compiler kit, for programs with libraries
+        if: runner.os == 'Linux' && runner.arch == 'X64' && contains(needs.plan.outputs.what, 'jni')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.13.0 --repo OrivonBrowser/orivon-shim --pattern 'orivon-wasix-*-linux-x64.tar.xz' --output kit.tar.xz
+          echo "$(node -p "require('./deps.json').kit.sha256")  kit.tar.xz" | sha256sum -c --quiet
+          mkdir -p build/kit && tar -xJf kit.tar.xz -C build/kit --strip-components=1
+          build/kit/bin/orivon-setup
+          echo "$PWD/build/kit/bin" >> "$GITHUB_PATH"; echo "KIT=$PWD/build/kit" >> "$GITHUB_ENV"
+      - run: ORIVON=/none KEEP="$PWD/kept" bash tests/tab/shard.sh "$WHAT" 1 1
+      - run: tar -czf kept.tgz kept
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: kept
+          path: kept.tgz
+          retention-days: 3
+
+  tab:
+    needs: [plan, keep]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    name: ${{ matrix.os }} ${{ matrix.k }}/${{ matrix.n }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      ORIVON: ${{ github.workspace }}/build/orivon
+      SHIM: ${{ github.workspace }}/build/shim
+      WHAT: ${{ needs.plan.outputs.what }}
+      OUT: ${{ github.workspace }}/tab
+      TAB_SANDBOX: ${{ needs.plan.outputs.sandbox }}
+    steps:
+      # The programs' expected answers and the pinned files are compared byte for byte.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-mvp
+          path: build/orivon
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: OrivonBrowser/orivon-shim
+          ref: v0.14.1
+          path: build/shim
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - name: Tools the tests' scripts are written for
+        run: |
+          case "$RUNNER_OS" in
+            Linux)
+              sudo apt-get update -qq && sudo apt-get install -y -qq xvfb zstd ;;
+            macOS)
+              brew install bash coreutils gnu-sed grep flock
+              for one in bin opt/coreutils/libexec/gnubin opt/gnu-sed/libexec/gnubin opt/grep/libexec/gnubin; do echo "$(brew --prefix)/$one"; done >> "$GITHUB_PATH" ;;
+          esac
+
+      - run: npm ci --prefix build/shim --no-audit --no-fund
+
+      - name: Orivon, as its own cross-os.yml builds it for its end-to-end specs
+        working-directory: build/orivon
+        run: |
+          npm ci --no-audit --no-fund
+          if [ "$RUNNER_OS" = Linux ]; then sudo chown root:root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox; fi
+          node scripts/build/build-e2e.mjs
+
+      - *java
+      - *kit
+
+      - if: runner.os == 'Windows'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: kept
+      - if: runner.os == 'Windows'
+        run: tar -xzf kept.tgz && echo "REPLAY=replay:$(cygpath -m "$PWD/kept")" >> "$GITHUB_ENV"
+
+      - name: In a tab
+        run: bash tests/tab/shard.sh "${REPLAY:-$WHAT}" ${{ matrix.k }} ${{ matrix.n }} 2>&1 | tee tab.log
+
+      - name: What went wrong, once more
+        if: ${{ !cancelled() }}
+        run: grep -aE 'FAIL|DIFF|\[tab\]|^  (fail|FAIL)|^total|^== |WRONG|differ' tab.log | head -200 || true
+
+      # tab/ also holds the browser's profiles, whose files vanish while they are listed: an upload that looks there dies, and takes the
+      # results with it. They are copied out first, and what has gone by then is left.
+      - name: Gather the results
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p tab-results
+          cp tab.log tab-results/ || true
+          { find tab -type f \( -name out -o -name err -o -name log -o -name '*.log' -o -name '*.jsonl' -o -name '*.tsv' -o -name '*.tar.zst' -o -name bench.json \) 2> /dev/null || true; } |
+            while IFS= read -r f; do mkdir -p "tab-results/$(dirname "$f")" && cp "$f" "tab-results/$f" 2> /dev/null || true; done
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: tab-${{ matrix.os }}-${{ matrix.k }}
+          path: tab-results
+          retention-days: 7

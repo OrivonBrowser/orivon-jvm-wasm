@@ -15,13 +15,14 @@ public class FuzzRun {
   static final Path B = Path.of(System.getProperty("fuzz.build"));
   static final String JAVA = Path.of(System.getProperty("java.home"), "bin", "java").toString();
   static String env(String k, String d) { String v = System.getenv(k); return v == null || v.isBlank() ? d : v.trim(); }
-  static final int JOBS = Integer.parseInt(env("FUZZ_JOBS", "3")), BATCH = Integer.parseInt(env("FUZZ_BATCH", "12")), TIMEOUT = Integer.parseInt(env("FUZZ_TIMEOUT", "240"));
+  static final int JOBS = Integer.parseInt(env("FUZZ_JOBS", "3")), BATCH = Integer.parseInt(env("FUZZ_BATCH", "12")), TIMEOUT = Integer.parseInt(env("FUZZ_TIMEOUT", "240")),
+    HOST = Math.min(TIMEOUT, Integer.parseInt(env("FUZZ_HOST_TIMEOUT", "120")));  // desktop Java's own limit: a batch it does not finish is halved
   static final String[] PROPS = env("FUZZ_PROPS", "").isEmpty() ? new String[0] : env("FUZZ_PROPS", "").split("\\s+");
   static final Set<String> FOCUS = new HashSet<>(Arrays.asList(env("FUZZ_ONLY", "").split("[,\\s]+")));
   static final String[] COMMON = {"--add-exports", "java.base/jdk.internal.misc=ALL-UNNAMED", "-Duser.language=en", "-Duser.country=US", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dfuzz.strict=" + !env("FUZZ_STRICT", "").isEmpty()};
 
   /** The sets of options, of OpenJDK's Zero with port/jit; another Java takes no notice of those it does not know. */
-  static final String SERIAL = "-XX:+IgnoreUnrecognizedVMOptions -XX:+UseSerialGC ";  // nothing is compiled with another collector
+  static final String SERIAL = "-XX:+IgnoreUnrecognizedVMOptions " + (env("FUZZ_PROPS", "").matches("(?s).*-XX:\\+Use\\w*GC\\b.*") ? "" : "-XX:+UseSerialGC ");  // or the one FUZZ_PROPS names
   static String at(int calls, int loops) { return SERIAL + "-XX:WasmJITCallThreshold=" + calls + " -XX:WasmJITLoopThreshold=" + loops + " "; }
   static final Map<String, String> CONFIGS = new LinkedHashMap<>();
   static {
@@ -71,7 +72,7 @@ public class FuzzRun {
   static String[] words(String s) { return s.isBlank() ? new String[0] : s.trim().split("\\s+"); }
 
   static Result host(Path classes, String how, String[] extra, String mode, List<String> progs) throws Exception {
-    return exec(TIMEOUT, list(JAVA, CRASH, words(how), "-Xmx256m", "-XX:+UseSerialGC", "-Xmn2m", "-XX:-OmitStackTraceInFastThrow",
+    return exec(HOST, list(JAVA, CRASH, words(how), "-Xmx256m", "-XX:+UseSerialGC", "-Xmn2m", "-XX:-OmitStackTraceInFastThrow",
       "-XX:+UnlockDiagnosticVMOptions", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseLibmIntrinsic", "-XX:DisableIntrinsic=_dsin,_dcos,_dtan,_dlog,_dlog10,_dexp,_dpow,_dsinh,_dtanh,_dcbrt,_arraycopy",  // Math.sin and the like: fdlibm's bits, as in WjASM (the first option is x86's alone); C2 leaves System.arraycopy out of some traces
       COMMON, extra, "-cp", classes.toString(), "Rt", mode, progs));
   }
@@ -133,10 +134,19 @@ public class FuzzRun {
     return l;
   }
 
+  /** Programs desktop Java itself did not finish in time: nothing says what ours should answer, so they are left out, by name. */
+  static final Set<String> SLOW = ConcurrentHashMap.newKeySet();
+
   static Map<String, String> steady(Path classes, String mode, List<String> progs, String[] extra, List<String> notes) throws Exception {
     Result[] r = new Result[3]; String[] how = {"-Xint", "-XX:TieredStopAtLevel=1", "-XX:-BackgroundCompilation"};
     for (int i = 0; i < 3; i++) {
       r[i] = host(classes, how[i], extra, mode, progs);
+      if (!r[i].ended() && r[i].timedOut && progs.size() > 1) {
+        // One slow program must not take the others' answers with it.
+        int half = progs.size() / 2; Map<String, String> all = new LinkedHashMap<>(steady(classes, mode, progs.subList(0, half), extra, notes));
+        all.putAll(steady(classes, mode, progs.subList(half, progs.size()), extra, notes)); return all;
+      }
+      if (!r[i].ended() && r[i].timedOut) { SLOW.add(progs.get(0)); return new LinkedHashMap<>(); }
       if (!r[i].ended()) throw new IOException("HotSpot (" + how[i] + ") did not finish " + progs + ": exit " + r[i].code + "\n" + tail(r[i].err) + tail(r[i].out));
     }
     Map<String, String> a = r[0].lines(), b = r[1].lines(), c = r[2].lines();
@@ -205,10 +215,11 @@ public class FuzzRun {
         })); }
         continue;
       }
-      boolean s = c.startsWith("snap"); List<String> progs = s ? snapProgs.get(i) : batches.get(i); if (progs.isEmpty()) continue;
+      boolean s = c.startsWith("snap"); List<String> asked = s ? snapProgs.get(i) : batches.get(i); if (asked.isEmpty()) continue;
       Future<Map<String, String>> want = (s ? snap : run).get(i);
       tests.add(pool.submit(() -> {
-        Map<String, String> w = want.get(); Result r = env("FUZZ_SELFTEST", "").equals("host") ? host(wasmClasses, "-XX:TieredStopAtLevel=1", new String[0], s ? "nosnap" : "run", progs) : wasm(wasmClasses, c, new String[0], progs);
+        Map<String, String> w = want.get(); List<String> progs = asked.stream().filter(p -> !SLOW.contains(p)).toList(); if (progs.isEmpty()) return new ArrayList<>();
+        Result r = env("FUZZ_SELFTEST", "").equals("host") ? host(wasmClasses, "-XX:TieredStopAtLevel=1", new String[0], s ? "nosnap" : "run", progs) : wasm(wasmClasses, c, new String[0], progs);
         List<Failure> l = compare(w, c, progs, r);
         int same = 0; Map<String, String> got = r.lines(); for (var e : w.entrySet()) if (e.getValue().equals(got.get(e.getKey()))) same++;
         count.merge(c, same, Integer::sum);
@@ -225,6 +236,7 @@ public class FuzzRun {
     }
     List<Failure> all = new ArrayList<>();
     try { for (var f : tests) all.addAll(f.get()); } catch (ExecutionException e) { say("could not run: " + e.getCause()); pool.shutdownNow(); return 2; }
+    if (!SLOW.isEmpty()) say("left out, HotSpot itself did not finish them in " + HOST + " s: " + new TreeSet<>(SLOW));
     if (!flaky.isEmpty()) say("left out, HotSpot does not answer the same twice: " + flaky);
     say((sources.size() + (fixed ? 1 : 0)) + " programs, " + gens.values().stream().mapToInt(g -> g.methods.size() + g.cases.size()).sum() + " methods, " + count.values().stream().mapToInt(x -> x).sum() + " answers the same: " + new TreeMap<>(count));
     if (count.values().stream().mapToInt(x -> x).sum() == 0 && !self) { say("nothing ran on the engine:"); if (!all.isEmpty()) say(tail(all.get(0).result.err)); pool.shutdownNow(); return 2; }

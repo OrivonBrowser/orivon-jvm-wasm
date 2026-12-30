@@ -1,0 +1,21 @@
+map libone.so liba.b.so
+ab 2 3 541 two-static
+deep 42 unwound 1 rethrown 42 kept 1 at from two: argument 5 int 9 double 3.500000 bad_alloc owned
+deep 42 unwound 6 rethrown 42 kept 1 at from two: argument 5 int 9 double 3.500000 bad_alloc owned
+deep 42 unwound 201 rethrown 42 kept 1 at from two: argument 5 int 9 double 3.500000 bad_alloc owned
+exceptions hot
+translated 20000
+locals 7100 7101
+locals on another 7100 7101
+84868 made 8 gone 8 total 40000
+84868 made 8 gone 8 total 40000
+84868 made 8 gone 8 total 40000
+virtual done
+sq 9 square 2006 11
+across hot 2301448
+77 home 2500.000 1099511627776 3 xxx
+UnsatisfiedLinkError Can't load library: DIR/nothing.so
+UnsatisfiedLinkError Expecting an absolute path of the library: libone.so
+junk: CWD/junk.so: failed to load module: CWD/junk.so: not a WebAssembly module
+other machine: CWD/libriscv.so: a native library for another processor. The site has to ship its own WebAssembly build of it, as libriscv.so in java.library.path (/app); scripts/jni-lib.sh of orivon-jvm-wasm builds one
+[status 0]

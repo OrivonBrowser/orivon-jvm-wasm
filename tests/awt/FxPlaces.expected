@@ -1,0 +1,14 @@
+first: the scene is where its window has it true, its root true, 300.0x200.0
+another scene: the scene is where its window has it true, its root true, 300.0x200.0
+a smaller one: the scene is where its window has it true, its root true, 260.0x180.0
+the list is open: true, below its box: true
+chosen: two
+over the button: entered; tip=true
+moved by 2,1:  tip=true
+moved by 4,2:  tip=true
+moved by 6,3:  tip=true
+moved by 8,4:  tip=true
+moved by 10,5:  tip=true
+moved by 12,6:  tip=true
+pressed: pressed PRIMARY back=false forward=false;pressed BACK back=true forward=false;pressed FORWARD back=false forward=true; tip=false
+away: exited; tip=false

@@ -1,0 +1,36 @@
+bytes7990 23a0b924f4858452
+bytes8010 c946539eff7ceba3
+bytes30000 3efe4692b5e15f6e
+blocks1400 db8d4df7e4c3c0b5
+blocks1600 db8d4df7e4c3c0b5
+wide 2e1aa642a024f80e
+stack bf407a579640263
+two_ways a4e0b0891aa06c2c
+variables edb5d300ea527c21
+too many variables 0 {StackOverflowError=3}
+variables again 9d22678a4355c35d
+sub 2373d7fb5179d6f4
+sub_in_a_loop bcf6a8f82c7d7bb2
+a long one 299131f0958d
+constant none 79b765566dfb5680
+constant text 99228f5686dd1780
+constant number 5694cbfd0223d000
+constant long 675759c5084c2200
+constant double 1902cac12e253a00
+constant bool b6d84f73c3686d00
+constant bad 0 {BootstrapMethodError=600}
+null and more d9433ad53f1e41ac
+constant type e7464bbe25fbea80
+constant handle 59a0543a79f42900
+constant class_ 16b881182b667300
+constant no_class 0 {NoClassDefFoundError=600}
+later b314fc9a9a025052
+never 9675208d010bce {ExceptionInInitializerError=1, NoClassDefFoundError=1499}
+busy 21cd1a1fee408
+only null b45ac2730f542100
+then others 1faaec8caa65b4ce {ClassCastException=429}
+too early 0
+almost getters bf946457057c3485
+throws 0 {IllegalStateException=600}
+null in the first 0 {NullPointerException=600}
+null in a round 8c20203106785938 {NullPointerException=120}

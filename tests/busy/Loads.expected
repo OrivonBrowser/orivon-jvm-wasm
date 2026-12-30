@@ -1,0 +1,12 @@
+a library loaded and 32 functions looked up, nobody busy: 528
+32 more with 100 threads that wait: 1552
+192 more beside four that compute: 30816
+a library whose constructor calls Java and waits for threads: 15 1 15
+a class whose beginning loads a library, awaited by five: 55
+two threads load at once: 43
+a library looked through by java.lang.foreign: 16 true 24
+a library that loads and looks up by itself: 20 1
+a method that no library has: java.lang.UnsatisfiedLinkError
+a library that is not there: java.lang.UnsatisfiedLinkError
+beside a thread that computes in C: 33
+[exit 4]

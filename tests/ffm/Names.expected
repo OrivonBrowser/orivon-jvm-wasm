@@ -1,0 +1,11 @@
+strlen 12
+toupper 74
+strtol -127
+strchr 6
+memcmp 0
+fnmatch 0
+basename jvm
+pow 1.4142135623730951
+getpid true
+snprintf 6 7 2.50
+nothing false

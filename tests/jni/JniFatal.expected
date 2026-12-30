@@ -1,0 +1,2 @@
+|before|FATAL ERROR in native method: the reason|	at JniFatal.fatal(Native Method)|	at JniFatal.main(JniFatal.java:19)
+fatal ended badly said true

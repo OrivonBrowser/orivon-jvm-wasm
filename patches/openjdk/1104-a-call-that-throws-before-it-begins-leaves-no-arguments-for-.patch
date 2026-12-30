@@ -1,0 +1,69 @@
+diff --git a/src/hotspot/cpu/zero/methodHandles_zero.cpp b/src/hotspot/cpu/zero/methodHandles_zero.cpp
+index c9d1bbb..dddf85f 100644
+--- a/src/hotspot/cpu/zero/methodHandles_zero.cpp
++++ b/src/hotspot/cpu/zero/methodHandles_zero.cpp
+@@ -91,8 +91,16 @@ void MethodHandles::teardown_frame_anchor(JavaThread* thread) {
+   thread->reset_last_Java_frame();
+ }
+ 
++// The words of the call that throws are fewer than its signature names, since the member's
++// name has been taken off. The collector must not look for them; nobody else will.
++static void forget_arguments(JavaThread* thread) {
++  interpreterState istate = thread->top_zero_frame()->as_interpreter_frame()->interpreter_state();
++  istate->set_stack(istate->stack_base() - 1);
++}
++
+ void MethodHandles::throw_AME(Klass* rcvr, Method* interface_method, TRAPS) {
+   JavaThread* thread = THREAD;
++  forget_arguments(thread);
+   bool has_last_Java_frame = thread->has_last_Java_frame();
+   if (!has_last_Java_frame) {
+     setup_frame_anchor(thread);
+@@ -105,6 +113,7 @@ void MethodHandles::throw_AME(Klass* rcvr, Method* interface_method, TRAPS) {
+ 
+ void MethodHandles::throw_NPE(TRAPS) {
+   JavaThread* thread = THREAD;
++  forget_arguments(thread);
+   bool has_last_Java_frame = thread->has_last_Java_frame();
+   if (!has_last_Java_frame) {
+     setup_frame_anchor(thread);
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index 0b059de..305caf5 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -261,8 +261,18 @@ int ZeroStack::suggest_size(Thread *thread) const {
+ #endif
+ }
+ 
+-void ZeroStack::handle_overflow(TRAPS) {
+-  JavaThread *thread = THREAD;
++void ZeroStack::handle_overflow(JavaThread* thread, bool args_are_used) {
++  JavaThread* THREAD = thread;
++
++  // There was no room for a call, and nobody needs its arguments any more. The collector
++  // would look for them, by the signature that the bytecode names, but what is on the
++  // stack may be a word more than that, or less: a method handle's call adds one and takes
++  // others off. So there are none.
++  ZeroFrame* top = thread->top_zero_frame();
++  if (!args_are_used && thread->thread_state() == _thread_in_Java && top != nullptr && top->is_interpreter_frame()) {
++    interpreterState istate = top->as_interpreter_frame()->interpreter_state();
++    if (!istate->method()->is_native()) istate->set_stack(istate->stack_base() - 1);
++  }
+ 
+   // Set up the frame anchor if it isn't already
+   bool has_last_Java_frame = thread->has_last_Java_frame();
+diff --git a/src/hotspot/cpu/zero/stack_zero.hpp b/src/hotspot/cpu/zero/stack_zero.hpp
+index 642342c..c8cd1ac 100644
+--- a/src/hotspot/cpu/zero/stack_zero.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.hpp
+@@ -176,7 +176,9 @@ class ZeroStack {
+ 
+  public:
+   void overflow_check(int required_words, TRAPS);
+-  static void handle_overflow(TRAPS);
++  // args_are_used: the VM is about to call Java, and the method on top may go on with
++  // what is on its expression stack even though this throws.
++  static void handle_overflow(JavaThread* thread, bool args_are_used = false);
+ 
+  public:
+   void zap(int c) PRODUCT_RETURN;

@@ -1,0 +1,43 @@
+premain compiled
+can redefine true retransform true prefix false
+AAAA and in this frame still AAAA
+AAAA BBBB and in this frame still AAAA
+after redefine BBBB 14
+after retransform CCCC
+transformer removed BBBB
+after twenty CCCC
+threads saw old true new true other 0
+CCCC and in this frame new CCCC
+bad bytes: ClassFormatError
+String with bad bytes: ClassFormatError
+modifiable true false false
+loaded true true size true
+before null
+after appended
+boot false
+opened true
+done
+[0]
+premain interpreted
+can redefine true retransform true prefix false
+AAAA and in this frame still AAAA
+AAAA BBBB and in this frame still AAAA
+after redefine BBBB 14
+after retransform CCCC
+transformer removed BBBB
+after twenty CCCC
+threads saw old true new true other 0
+CCCC and in this frame new CCCC
+bad bytes: ClassFormatError
+String with bad bytes: ClassFormatError
+modifiable true false false
+loaded true true size true
+before null
+after appended
+boot false
+opened true
+done
+[0]
+agentmain self
+attached true properties true
+listed true

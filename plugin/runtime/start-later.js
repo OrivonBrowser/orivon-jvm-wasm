@@ -52,7 +52,7 @@ export class LaterChild extends EventEmitter {
   #held = true
 
   /** `ready` answers the function that makes the child, once it can be made. `[command, args, options]` are what `spawn` was asked. */
-  constructor (ready, [command, args, options]) {
+  constructor (ready, [command, args, options], orivonCode = 'denied') {
     super()
     this.spawnfile = command
     this.spawnargs = [options.argv0 ?? command, ...args]
@@ -61,7 +61,7 @@ export class LaterChild extends EventEmitter {
     ready.then((make) => {
       if (this.#over) return
       this.#take(make())
-    }).catch((error) => { this.#fail(command, error) })
+    }).catch((error) => { this.#fail(command, error, orivonCode) })
   }
 
   #take (child) {
@@ -94,12 +94,12 @@ export class LaterChild extends EventEmitter {
     for (const pipe of open) { let told = false; for (const name of ['end', 'close']) pipe.once(name, () => { if (!told) { told = true; one() } }) }
   }
 
-  #fail (command, cause) {
+  #fail (command, cause, orivonCode) {
     if (this.#over || this.#child !== undefined) return
     this.#over = true
     this.exitCode = -2
     for (const pipe of this.stdio) pipe?.over()
-    this.emit('error', Object.assign(new Error(`spawn ${command} ENOENT: ${cause.message}`), { errno: -2, code: 'ENOENT', syscall: `spawn ${command}`, path: command, spawnargs: this.spawnargs.slice(1), orivonCode: 'denied' }))
+    this.emit('error', Object.assign(new Error(`spawn ${command} ENOENT: ${cause.message}`), { errno: -2, code: 'ENOENT', syscall: `spawn ${command}`, path: command, spawnargs: this.spawnargs.slice(1), ...(orivonCode === null ? {} : { orivonCode }) }))
     this.emit('close', -2, null)
   }
 

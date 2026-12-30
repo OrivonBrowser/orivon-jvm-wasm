@@ -1,0 +1,30 @@
+at once 400
+in a row 49995000
+one by one 24995000
+a hundred at a time 5000
+pinned 60
+initialised once 1
+latch interrupted, flag false TERMINATED
+lock interrupted, flag false TERMINATED
+park interrupted, flag false TERMINATED
+sleep interrupted, flag false TERMINATED
+take interrupted, flag false TERMINATED
+wait interrupted, flag false TERMINATED
+true true 5 v-5 VirtualThreads NEW
+5
+daemon always
+TERMINATED false true
+once
+handler true out
+trace [inner, outer]
+ann1
+ann2
+ann1
+in another false
+bound false nobody
+not bound
+nested 500
+scope 5250
+fails with java.io.IOException: one fails
+the other was interrupted true UNAVAILABLE
+answers 450

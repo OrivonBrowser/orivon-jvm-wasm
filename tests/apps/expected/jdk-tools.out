@@ -1,0 +1,75 @@
+[jar, javac, javadoc, javap, jdeps, jlink, jmod, jnativescan, jpackage]
+javac -d out -g -> 0
+300 files 595727781379fa130c29d6e7
+jar --create --file p.jar --main-class p.C0 --date 2026-01-01T00:00:00Z -C out . -> 0
+jar --list --file p.jar -> 0
+  META-INF/
+  META-INF/MANIFEST.MF
+  p/
+  p/C0$Ci.class
+  p/C0$R.class
+  p/C0$S.class
+  p/C0$Sq.class
+  p/C0.class
+jar --describe-module --file p.jar -> 0
+  No module descriptor found. Derived automatic module.
+  
+  p automatic
+  requires java.base mandated
+  contains p
+javap -c -p -cp p.jar p.C3 -> 0
+  Compiled from "C3.java"
+  public class p.C3<T extends java.lang.Comparable<T>> {
+    public p.C3();
+      Code:
+           0: aload_0
+           1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+           4: return
+  
+    public static int area(p.C3$S);
+      Code:
+           0: aload_0
+           1: dup
+           2: invokestatic  #7                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+           5: pop
+           6: astore_1
+           7: iconst_0
+           8: istore_2
+           9: aload_1
+          10: iload_2
+          11: invokedynamic #13,  0             // InvokeDynamic #0:typeSwitch:(Lp/C3$S;I)I
+          16: lookupswitch  { // 2
+                         0: 54
+                         1: 71
+                   default: 44
+              }
+          44: new           #17                 // class java/lang/MatchException
+          47: dup
+          48: aconst_null
+          49: aconst_null
+          50: invokespecial #19                 // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+          53: athrow
+          54: aload_1
+          55: checkcast     #22                 // class p/C3$Sq
+          58: astore_3
+          59: aload_3
+          60: invokevirtual #24                 // Method p/C3$Sq.s:()I
+          63: aload_3
+          64: invokevirtual #24                 // Method p/C3$Sq.s:()I
+          67: imul
+          68: goto          90
+jdeps -summary p.jar -> 0
+  p.jar -> java.base
+jdeps --print-module-deps p.jar -> 0
+  java.base
+javadoc -quiet -notimestamp -d doc -sourcepath gen p -> 0
+true true
+javac -d m/out m/src/module-info.java m/src/m/H.java -> 0
+jmod create --class-path m/out --date 2026-01-01T00:00:00Z m.jmod -> 0
+jmod list m.jmod -> 0
+  classes/module-info.class
+  classes/m/H.class
+jlink --module-path m.jmod --add-modules m --output img --no-header-files --no-man-pages -> 0
+jpackage --version -> 0
+  27.0.1.1
+jfr: absent

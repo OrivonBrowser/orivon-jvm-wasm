@@ -1,0 +1,343 @@
+# What guides, start scripts and build tools tell people to give Java, one set of options a line. `Full: ` runs out of memory (Full.java).
+
+# the machine
+-server
+-client
+-d64
+-Xint
+-Xcomp
+-Xmixed
+-Xbatch
+-Xshare:auto
+-Xshare:off
+-Xshare:on
+-Xshare:dump
+-XX:SharedArchiveFile=app.jsa
+-XX:ArchiveClassesAtExit=app.jsa
+-XX:+AutoCreateSharedArchive -XX:SharedArchiveFile=app.jsa
+-XX:AOTCacheOutput=app.aot
+-XX:AOTCache=app.aot
+-Xverify:none
+-Xverify:all
+-Xverify:remote
+-noverify
+-XX:-BytecodeVerificationRemote
+-XX:+BytecodeVerificationLocal
+-esa
+-ea
+-ea:Work
+-dsa
+-Xfuture
+-Xrs
+-Xdiag
+-Xcheck:jni
+-Xcheck:jni -Xint
+-Xlog:disable
+-Xinternalversion
+-showversion
+--show-version
+-verbose:class
+-verbose:gc
+-verbose:jni
+-verbose:module
+-XshowSettings:vm
+-XshowSettings:all
+-Xprof
+-Xnoclassgc
+-XX:+NoSuchFlagAnywhere
+-XX:+IgnoreUnrecognizedVMOptions -XX:+NoSuchFlagAnywhere
+-XX:Flags=some.vmoptions
+-XX:VMOptionsFile=some.vmoptions
+@some.args
+-XX:+PrintFlagsFinal
+-XX:+PrintFlagsInitial
+-XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsRanges
+-XX:+PrintCommandLineFlags
+-XX:+UnlockCommercialFeatures
+-XX:+PrintVMInfoAtExit
+-XX:+UnlockDiagnosticVMOptions -XX:+PrintVMInfoAtExit
+-XX:+UnlockDiagnosticVMOptions -XX:+LogVMOutput -XX:LogFile=vm.log
+-XX:+AllowRedefinitionToAddDeleteMethods
+
+# memory
+-Xms64m -Xmx64m
+-Xms256m
+-Xms256m -Xmx128m
+-Xmx128m -XX:+AlwaysPreTouch
+-Xmx1500m
+-Xmx2g
+-Xmx3g
+-Xmx4g
+-Xmx8g
+-Xmx16m
+-Xmx1m
+-Xmx
+-Xmxabc
+-Xmn32m
+-Xmn400m
+-XX:NewSize=16m -XX:MaxNewSize=64m
+-XX:NewRatio=1
+-XX:SurvivorRatio=1
+-XX:MaxTenuringThreshold=0
+-XX:MaxTenuringThreshold=15
+-XX:MaxTenuringThreshold=16
+-XX:MaxRAMPercentage=75
+-XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=50.0 -XX:MinRAMPercentage=50.0
+-XX:MaxRAM=1g
+-XX:MaxHeapSize=200m -XX:InitialHeapSize=100m
+-XX:MaxDirectMemorySize=16m
+-XX:MaxMetaspaceSize=128m
+-XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=256m
+-XX:MaxMetaspaceSize=2m
+-XX:CompressedClassSpaceSize=64m
+-XX:PermSize=64m -XX:MaxPermSize=128m
+-XX:ReservedCodeCacheSize=64m
+-XX:ReservedCodeCacheSize=512m
+-XX:InitialCodeCacheSize=16m
+-XX:+SegmentedCodeCache
+-Xss128k
+-Xss256k
+-Xss512k
+-Xss2m
+-Xss8m
+-Xss64m
+-Xss1k
+-Xss1g
+-Xss2g
+-XX:ThreadStackSize=512
+-XX:VMThreadStackSize=1024
+-XX:CompilerThreadStackSize=1024
+-XX:+UseLargePages
+-XX:+UseTransparentHugePages
+-XX:+UseNUMA
+-XX:-UseTLAB
+-XX:TLABSize=4k
+-XX:TLABSize=1m -XX:-ResizeTLAB
+-XX:-ResizeTLAB
+-XX:+UseCompressedOops
+-XX:-UseCompressedOops
+-XX:+UseCompressedClassPointers
+-XX:+UseCompactObjectHeaders
+-XX:-UseCompactObjectHeaders
+-XX:ObjectAlignmentInBytes=16
+-XX:+AlwaysPreTouch
+-XX:-UseAdaptiveSizePolicy
+-XX:+UseStringDeduplication
+-XX:SoftRefLRUPolicyMSPerMB=0
+-XX:StringTableSize=1000003
+-XX:+UseContainerSupport
+-XX:-UseContainerSupport
+-XX:NativeMemoryTracking=summary
+-XX:NativeMemoryTracking=detail
+-XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+PrintNMTStatistics
+-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20
+
+# the collector
+-XX:+UseSerialGC
+-XX:+UseParallelGC
+-XX:+UseParallelGC -XX:ParallelGCThreads=1
+-XX:+UseParallelGC -XX:ParallelGCThreads=8
+-XX:+UseParallelGC -Xmx64m
+-XX:+UseParallelOldGC
+-XX:+UseG1GC
+-XX:+UseG1GC -Xmx64m
+-XX:+UseG1GC -Xmx1500m
+-XX:+UseG1GC -XX:MaxGCPauseMillis=20
+-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:G1HeapRegionSize=16m -XX:InitiatingHeapOccupancyPercent=10
+-XX:+UseG1GC -XX:+UseStringDeduplication
+-XX:+UseG1GC -XX:ParallelGCThreads=4 -XX:ConcGCThreads=2
+-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC
+-XX:+UseG1GC -XX:+ExplicitGCInvokesConcurrent
+-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:G1MixedGCLiveThresholdPercent=90 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
+-XX:+UseZGC
+-XX:+UseZGC -XX:+ZGenerational
+-XX:+UseShenandoahGC
+-XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC
+-XX:+UseConcMarkSweepGC
+-XX:+UseParNewGC
+-XX:+UseSerialGC -XX:+UseG1GC
+-XX:+ScavengeBeforeFullGC
+-XX:GCTimeRatio=19
+-XX:GCTimeLimit=90 -XX:GCHeapFreeLimit=5
+-XX:-UseGCOverheadLimit
+
+# the compiler
+-XX:TieredStopAtLevel=1
+-XX:TieredStopAtLevel=0
+-XX:-TieredCompilation
+-XX:+TieredCompilation
+-XX:CompileThreshold=100
+-XX:CICompilerCount=2
+-XX:-UseCompiler
+-XX:+UseJVMCICompiler
+-XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI
+-XX:+PrintCompilation
+-XX:CompileCommand=exclude,Work::deep
+-XX:CompileCommand=quiet
+-XX:+UseOnStackReplacement
+-XX:-UseOnStackReplacement
+-XX:-Inline
+-XX:MaxInlineLevel=15
+-XX:+DoEscapeAnalysis
+-XX:-DoEscapeAnalysis
+-XX:+EliminateLocks
+-XX:+OptimizeStringConcat
+-XX:+AggressiveOpts
+-XX:+UseFastAccessorMethods
+-XX:+UseBiasedLocking
+-XX:-UseBiasedLocking
+-XX:+UseVectorizedMismatchIntrinsic
+-XX:-OmitStackTraceInFastThrow
+-XX:-StackTraceInThrowable
+-XX:MaxJavaStackTraceDepth=5
+-XX:+UseAES -XX:+UseAESIntrinsics
+-XX:UseAVX=2
+-XX:UseSSE=2
+-XX:+UseSuperWord
+-XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly
+-XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining
+-XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints
+-XX:LoopUnrollLimit=1
+-XX:-UseWasmJIT
+-XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1
+
+# threads
+-XX:ActiveProcessorCount=1
+-XX:ActiveProcessorCount=2
+-XX:ActiveProcessorCount=16
+-XX:+UseThreadPriorities
+-XX:ThreadPriorityPolicy=1
+-XX:ThreadPriorityPolicy=0
+-XX:+UseCriticalJavaThreadPriority
+-Djdk.virtualThreadScheduler.parallelism=1
+-XX:GuaranteedSafepointInterval=100
+-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=10
+-XX:+SafepointTimeout -XX:SafepointTimeoutDelay=2000
+-XX:+PrintSafepointStatistics
+
+# what is written down
+-Xloggc:gc.log
+-XX:+PrintGC
+-XX:+PrintGCDetails
+-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log
+-XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=10M
+-XX:+PrintGCApplicationStoppedTime
+-XX:+PrintHeapAtGC
+-XX:+PrintTenuringDistribution
+-Xlog:gc
+-Xlog:gc*
+-Xlog:gc*:file=gc.log
+-Xlog:gc*=info:file=gc.log:time,uptime,level,tags:filecount=3,filesize=100k
+-Xlog:gc*=debug -XX:+UseG1GC
+-Xlog:gc*=trace:file=gc.log
+-Xlog:all=info:file=all.log
+-Xlog:all=debug:file=all.log
+-Xlog:all=trace:file=all.log
+-Xlog:async -Xlog:gc*:file=gc.log
+-Xlog:safepoint
+-Xlog:class+load
+-Xlog:class+load:file=load.log
+-Xlog:exceptions
+-Xlog:os,os+thread,pagesize
+-Xlog:nosuchtag
+-Xlog:help
+-XX:+PrintStringTableStatistics
+-XX:+PrintClassHistogram
+-XX:+PrintConcurrentLocks
+-XX:+ShowCodeDetailsInExceptionMessages
+-XX:-ShowCodeDetailsInExceptionMessages
+-XX:+ShowMessageBoxOnError
+-XX:+CrashOnOutOfMemoryError
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=dumps
+-XX:ErrorFile=error-%p.log
+-XX:OnError=true
+-XX:+CreateCoredumpOnCrash
+-XX:-CreateCoredumpOnCrash
+-XX:+ExtensiveErrorReports
+-XX:+UsePerfData
+-XX:-UsePerfData
+-XX:+PerfDisableSharedMem
+-XX:+PerfDataSaveToFile
+-XX:+StartAttachListener
+-XX:+DisableAttachMechanism
+-XX:+DTraceMethodProbes
+-XX:+ExtendedDTraceProbes
+-XX:+FlightRecorder
+-XX:StartFlightRecording
+-XX:StartFlightRecording=duration=5s,filename=r.jfr
+-XX:FlightRecorderOptions=stackdepth=128
+
+# out of memory
+Full: -Xmx40m
+Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError
+Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=full.hprof
+Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=no/such/folder/full.hprof
+Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpGzipLevel=1
+Full: -Xmx40m -XX:+ExitOnOutOfMemoryError
+Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:+ExitOnOutOfMemoryError
+Full: -Xmx40m -XX:+CrashOnOutOfMemoryError
+Full: -Xmx40m -XX:+CrashOnOutOfMemoryError -XX:ErrorFile=error.log
+Full: -Xmx40m -XX:OnOutOfMemoryError=true
+Full: -Xmx40m -XX:+UseG1GC
+Full: -Xmx40m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError
+Full: -Xmx40m -XX:+UseParallelGC
+Full: -Xmx40m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError
+Full: -Xmx1500m
+Full: -Xmx1500m -XX:+UseG1GC
+
+# agents and debuggers
+-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:0
+-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:0
+-agentlib:jdwp=transport=dt_socket,server=n,suspend=n,address=127.0.0.1:1
+-agentlib:jdwp=help
+-Xdebug
+-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=0
+-Xrunhprof
+-agentlib:hprof=cpu=samples
+-agentlib:nosuch
+-agentpath:/no/such.so
+-javaagent:no-such.jar
+-Dcom.sun.management.jmxremote
+-Dcom.sun.management.jmxremote.port=39471 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false
+-XX:+EnableDynamicAgentLoading
+
+# the launcher and the class library
+--enable-preview
+--source 27
+--list-modules
+--add-modules=ALL-SYSTEM
+--add-modules=jdk.jdwp.agent,java.sql
+--add-modules=no.such.module
+--add-opens=java.base/java.lang=ALL-UNNAMED --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-reads=java.base=java.logging
+--illegal-access=permit
+--limit-modules=java.base
+--enable-native-access=ALL-UNNAMED
+--illegal-native-access=deny
+--sun-misc-unsafe-memory-access=allow
+--finalization=disabled
+--no-such-option
+-Djava.security.manager
+-Djava.security.manager=allow
+-Djava.security.egd=file:/dev/./urandom
+-Djava.awt.headless=true
+-Dfile.encoding=UTF-8
+-Dfile.encoding=COMPAT
+-Dfile.encoding=ISO-8859-1
+-Dsun.jnu.encoding=UTF-8
+-Dstdout.encoding=UTF-8
+-Djava.net.preferIPv4Stack=true
+-Djava.net.preferIPv6Addresses=true
+-Duser.language=de -Duser.country=DE
+-Duser.timezone=Europe/Rome
+-Djava.util.logging.config.file=logging.properties
+-Djava.library.path=/no/such
+-Djava.endorsed.dirs=x
+-Djava.ext.dirs=x
+-Xbootclasspath/a:some.jar
+-Xbootclasspath:some.jar
+-Dsun.zip.disableMemoryMapping=true
+-Djdk.internal.httpclient.debug=true
+-Djdk.tracePinnedThreads=full
+-splash:none.png
+-jre-restrict-search

@@ -1,0 +1,461 @@
+native Byte native aligned -3757098912 4040371389579651840
+native Byte native unaligned -3757098912 4040371389579651840
+native Byte be aligned -3757098912 4040371389579651840
+native Byte be unaligned -3757098912 4040371389579651840
+native Boolean native aligned 59105344 -5172984997979156480
+native Boolean native unaligned 59105344 -5172984997979156480
+native Boolean be aligned 59105344 -5172984997979156480
+native Boolean be unaligned 59105344 -5172984997979156480
+native Char native aligned 443139121838 5922877024917208974
+native Char native unaligned 443139121838 3883237301635876202
+native Char be aligned 443143941458 8403111194998092850
+native Char be unaligned 443143941458 -8003993155430125994
+native Short native aligned -149091012830 -4514756441779951874
+native Short native unaligned -149091012830 -7758128241267759588
+native Short be aligned -149093754530 -652335607320081726
+native Short be unaligned -149093754530 2591036192167725988
+native Int native aligned 2497893644092768 -6285313486949208253
+native Int native unaligned 2497893644092768 3802700654715456160
+native Int be aligned 2497893646550368 6121753804284632861
+native Int be unaligned 2497893646550368 5462163586438959942
+native Long native aligned 8018411706938253609 -5806226788186218571
+native Long native unaligned 8018411706939146378 -288547503330633419
+native Long be aligned 8018411706939290998 -3971175709226841403
+native Long be unaligned 8018411706938369399 -6854840073546948895
+native Float native aligned -31592492935673736 -6364361232096801648
+native Float native unaligned -31592492935673736 7123920891255858443
+native Float be aligned -31592492937513336 -3259652598413410128
+native Float be unaligned -31592492937513336 -5396888434235986275
+native Double native aligned 3758939461384142898 4622716510938300471
+native Double native unaligned 3758939461382209366 5003684867544528690
+native Double be aligned 3758939461386013396 -3071388080840379157
+native Double be unaligned 3758939461384141368 -7577454543849796637
+native Byte VarHandle -3749597435811947515 9052091597907748296
+native Boolean VarHandle -3749597435811947386 -5058530764015808640
+native Char VarHandle -3749597435811932393 -2436030101188868392
+native Short VarHandle -3749597435811952433 2675928475184193176
+native Int VarHandle -8541639639788494559 -2915728186038709584
+native Long VarHandle -2761897949019292538 -8132304563524981440
+native Float VarHandle 3103376819453416553 -3746285019433115392
+native Double VarHandle 4295057141620003945 -7873673704772213504
+byte[] Byte native aligned -3757098912 4040371389579651840
+byte[] Byte native unaligned -3757098912 4040371389579651840
+byte[] Byte be aligned -3757098912 4040371389579651840
+byte[] Byte be unaligned -3757098912 4040371389579651840
+byte[] Boolean native aligned 59105344 -5172984997979156480
+byte[] Boolean native unaligned 59105344 -5172984997979156480
+byte[] Boolean be aligned 59105344 -5172984997979156480
+byte[] Boolean be unaligned 59105344 -5172984997979156480
+byte[] Char native aligned IllegalArgumentException
+byte[] Char native unaligned 443139121838 3883237301635876202
+byte[] Char be aligned IllegalArgumentException
+byte[] Char be unaligned 443143941458 -8003993155430125994
+byte[] Short native aligned IllegalArgumentException
+byte[] Short native unaligned -149091012830 -7758128241267759588
+byte[] Short be aligned IllegalArgumentException
+byte[] Short be unaligned -149093754530 2591036192167725988
+byte[] Int native aligned IllegalArgumentException
+byte[] Int native unaligned 2497893644092768 3802700654715456160
+byte[] Int be aligned IllegalArgumentException
+byte[] Int be unaligned 2497893646550368 5462163586438959942
+byte[] Long native aligned IllegalArgumentException
+byte[] Long native unaligned 8018411706939146378 -288547503330633419
+byte[] Long be aligned IllegalArgumentException
+byte[] Long be unaligned 8018411706938369399 -6854840073546948895
+byte[] Float native aligned IllegalArgumentException
+byte[] Float native unaligned -31592492935673736 7123920891255858443
+byte[] Float be aligned IllegalArgumentException
+byte[] Float be unaligned -31592492937513336 -5396888434235986275
+byte[] Double native aligned IllegalArgumentException
+byte[] Double native unaligned 3758939461382209366 5003684867544528690
+byte[] Double be aligned IllegalArgumentException
+byte[] Double be unaligned 3758939461384141368 -7577454543849796637
+byte[] Byte VarHandle -3749597435811947515 9052091597907748296
+byte[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+byte[] Char VarHandle IllegalArgumentException
+byte[] Short VarHandle IllegalArgumentException
+byte[] Int VarHandle IllegalArgumentException
+byte[] Long VarHandle IllegalArgumentException
+byte[] Float VarHandle IllegalArgumentException
+byte[] Double VarHandle IllegalArgumentException
+char[] Byte native aligned -3757098912 4040371389579651840
+char[] Byte native unaligned -3757098912 4040371389579651840
+char[] Byte be aligned -3757098912 4040371389579651840
+char[] Byte be unaligned -3757098912 4040371389579651840
+char[] Boolean native aligned 59105344 -5172984997979156480
+char[] Boolean native unaligned 59105344 -5172984997979156480
+char[] Boolean be aligned 59105344 -5172984997979156480
+char[] Boolean be unaligned 59105344 -5172984997979156480
+char[] Char native aligned 443139121838 5922877024917208974
+char[] Char native unaligned 443139121838 3883237301635876202
+char[] Char be aligned 443143941458 8403111194998092850
+char[] Char be unaligned 443143941458 -8003993155430125994
+char[] Short native aligned -149091012830 -4514756441779951874
+char[] Short native unaligned -149091012830 -7758128241267759588
+char[] Short be aligned -149093754530 -652335607320081726
+char[] Short be unaligned -149093754530 2591036192167725988
+char[] Int native aligned IllegalArgumentException
+char[] Int native unaligned 2497893644092768 3802700654715456160
+char[] Int be aligned IllegalArgumentException
+char[] Int be unaligned 2497893646550368 5462163586438959942
+char[] Long native aligned IllegalArgumentException
+char[] Long native unaligned 8018411706939146378 -288547503330633419
+char[] Long be aligned IllegalArgumentException
+char[] Long be unaligned 8018411706938369399 -6854840073546948895
+char[] Float native aligned IllegalArgumentException
+char[] Float native unaligned -31592492935673736 7123920891255858443
+char[] Float be aligned IllegalArgumentException
+char[] Float be unaligned -31592492937513336 -5396888434235986275
+char[] Double native aligned IllegalArgumentException
+char[] Double native unaligned 3758939461382209366 5003684867544528690
+char[] Double be aligned IllegalArgumentException
+char[] Double be unaligned 3758939461384141368 -7577454543849796637
+char[] Byte VarHandle -3749597435811947515 9052091597907748296
+char[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+char[] Char VarHandle -3749597435811932393 -2436030101188868392
+char[] Short VarHandle -3749597435811952433 2675928475184193176
+char[] Int VarHandle IllegalArgumentException
+char[] Long VarHandle IllegalArgumentException
+char[] Float VarHandle IllegalArgumentException
+char[] Double VarHandle IllegalArgumentException
+short[] Byte native aligned -3757098912 4040371389579651840
+short[] Byte native unaligned -3757098912 4040371389579651840
+short[] Byte be aligned -3757098912 4040371389579651840
+short[] Byte be unaligned -3757098912 4040371389579651840
+short[] Boolean native aligned 59105344 -5172984997979156480
+short[] Boolean native unaligned 59105344 -5172984997979156480
+short[] Boolean be aligned 59105344 -5172984997979156480
+short[] Boolean be unaligned 59105344 -5172984997979156480
+short[] Char native aligned 443139121838 5922877024917208974
+short[] Char native unaligned 443139121838 3883237301635876202
+short[] Char be aligned 443143941458 8403111194998092850
+short[] Char be unaligned 443143941458 -8003993155430125994
+short[] Short native aligned -149091012830 -4514756441779951874
+short[] Short native unaligned -149091012830 -7758128241267759588
+short[] Short be aligned -149093754530 -652335607320081726
+short[] Short be unaligned -149093754530 2591036192167725988
+short[] Int native aligned IllegalArgumentException
+short[] Int native unaligned 2497893644092768 3802700654715456160
+short[] Int be aligned IllegalArgumentException
+short[] Int be unaligned 2497893646550368 5462163586438959942
+short[] Long native aligned IllegalArgumentException
+short[] Long native unaligned 8018411706939146378 -288547503330633419
+short[] Long be aligned IllegalArgumentException
+short[] Long be unaligned 8018411706938369399 -6854840073546948895
+short[] Float native aligned IllegalArgumentException
+short[] Float native unaligned -31592492935673736 7123920891255858443
+short[] Float be aligned IllegalArgumentException
+short[] Float be unaligned -31592492937513336 -5396888434235986275
+short[] Double native aligned IllegalArgumentException
+short[] Double native unaligned 3758939461382209366 5003684867544528690
+short[] Double be aligned IllegalArgumentException
+short[] Double be unaligned 3758939461384141368 -7577454543849796637
+short[] Byte VarHandle -3749597435811947515 9052091597907748296
+short[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+short[] Char VarHandle -3749597435811932393 -2436030101188868392
+short[] Short VarHandle -3749597435811952433 2675928475184193176
+short[] Int VarHandle IllegalArgumentException
+short[] Long VarHandle IllegalArgumentException
+short[] Float VarHandle IllegalArgumentException
+short[] Double VarHandle IllegalArgumentException
+int[] Byte native aligned -3757098912 4040371389579651840
+int[] Byte native unaligned -3757098912 4040371389579651840
+int[] Byte be aligned -3757098912 4040371389579651840
+int[] Byte be unaligned -3757098912 4040371389579651840
+int[] Boolean native aligned 59105344 -5172984997979156480
+int[] Boolean native unaligned 59105344 -5172984997979156480
+int[] Boolean be aligned 59105344 -5172984997979156480
+int[] Boolean be unaligned 59105344 -5172984997979156480
+int[] Char native aligned 443139121838 5922877024917208974
+int[] Char native unaligned 443139121838 3883237301635876202
+int[] Char be aligned 443143941458 8403111194998092850
+int[] Char be unaligned 443143941458 -8003993155430125994
+int[] Short native aligned -149091012830 -4514756441779951874
+int[] Short native unaligned -149091012830 -7758128241267759588
+int[] Short be aligned -149093754530 -652335607320081726
+int[] Short be unaligned -149093754530 2591036192167725988
+int[] Int native aligned 2497893644092768 -6285313486949208253
+int[] Int native unaligned 2497893644092768 3802700654715456160
+int[] Int be aligned 2497893646550368 6121753804284632861
+int[] Int be unaligned 2497893646550368 5462163586438959942
+int[] Long native aligned IllegalArgumentException
+int[] Long native unaligned 8018411706939146378 -288547503330633419
+int[] Long be aligned IllegalArgumentException
+int[] Long be unaligned 8018411706938369399 -6854840073546948895
+int[] Float native aligned -31592492935673736 -6364361232096801648
+int[] Float native unaligned -31592492935673736 7123920891255858443
+int[] Float be aligned -31592492937513336 -3259652598413410128
+int[] Float be unaligned -31592492937513336 -5396888434235986275
+int[] Double native aligned IllegalArgumentException
+int[] Double native unaligned 3758939461382209366 5003684867544528690
+int[] Double be aligned IllegalArgumentException
+int[] Double be unaligned 3758939461384141368 -7577454543849796637
+int[] Byte VarHandle -3749597435811947515 9052091597907748296
+int[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+int[] Char VarHandle -3749597435811932393 -2436030101188868392
+int[] Short VarHandle -3749597435811952433 2675928475184193176
+int[] Int VarHandle -8541639639788494559 -2915728186038709584
+int[] Long VarHandle IllegalArgumentException
+int[] Float VarHandle 3103376819453416553 -3746285019433115392
+int[] Double VarHandle IllegalArgumentException
+long[] Byte native aligned -3757098912 4040371389579651840
+long[] Byte native unaligned -3757098912 4040371389579651840
+long[] Byte be aligned -3757098912 4040371389579651840
+long[] Byte be unaligned -3757098912 4040371389579651840
+long[] Boolean native aligned 59105344 -5172984997979156480
+long[] Boolean native unaligned 59105344 -5172984997979156480
+long[] Boolean be aligned 59105344 -5172984997979156480
+long[] Boolean be unaligned 59105344 -5172984997979156480
+long[] Char native aligned 443139121838 5922877024917208974
+long[] Char native unaligned 443139121838 3883237301635876202
+long[] Char be aligned 443143941458 8403111194998092850
+long[] Char be unaligned 443143941458 -8003993155430125994
+long[] Short native aligned -149091012830 -4514756441779951874
+long[] Short native unaligned -149091012830 -7758128241267759588
+long[] Short be aligned -149093754530 -652335607320081726
+long[] Short be unaligned -149093754530 2591036192167725988
+long[] Int native aligned 2497893644092768 -6285313486949208253
+long[] Int native unaligned 2497893644092768 3802700654715456160
+long[] Int be aligned 2497893646550368 6121753804284632861
+long[] Int be unaligned 2497893646550368 5462163586438959942
+long[] Long native aligned 8018411706938253609 -5806226788186218571
+long[] Long native unaligned 8018411706939146378 -288547503330633419
+long[] Long be aligned 8018411706939290998 -3971175709226841403
+long[] Long be unaligned 8018411706938369399 -6854840073546948895
+long[] Float native aligned -31592492935673736 -6364361232096801648
+long[] Float native unaligned -31592492935673736 7123920891255858443
+long[] Float be aligned -31592492937513336 -3259652598413410128
+long[] Float be unaligned -31592492937513336 -5396888434235986275
+long[] Double native aligned 3758939461384142898 4622716510938300471
+long[] Double native unaligned 3758939461382209366 5003684867544528690
+long[] Double be aligned 3758939461386013396 -3071388080840379157
+long[] Double be unaligned 3758939461384141368 -7577454543849796637
+long[] Byte VarHandle -3749597435811947515 9052091597907748296
+long[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+long[] Char VarHandle -3749597435811932393 -2436030101188868392
+long[] Short VarHandle -3749597435811952433 2675928475184193176
+long[] Int VarHandle -8541639639788494559 -2915728186038709584
+long[] Long VarHandle -2761897949019292538 -8132304563524981440
+long[] Float VarHandle 3103376819453416553 -3746285019433115392
+long[] Double VarHandle 4295057141620003945 -7873673704772213504
+float[] Byte native aligned -3757098912 4040371389579651840
+float[] Byte native unaligned -3757098912 4040371389579651840
+float[] Byte be aligned -3757098912 4040371389579651840
+float[] Byte be unaligned -3757098912 4040371389579651840
+float[] Boolean native aligned 59105344 -5172984997979156480
+float[] Boolean native unaligned 59105344 -5172984997979156480
+float[] Boolean be aligned 59105344 -5172984997979156480
+float[] Boolean be unaligned 59105344 -5172984997979156480
+float[] Char native aligned 443139121838 5922877024917208974
+float[] Char native unaligned 443139121838 3883237301635876202
+float[] Char be aligned 443143941458 8403111194998092850
+float[] Char be unaligned 443143941458 -8003993155430125994
+float[] Short native aligned -149091012830 -4514756441779951874
+float[] Short native unaligned -149091012830 -7758128241267759588
+float[] Short be aligned -149093754530 -652335607320081726
+float[] Short be unaligned -149093754530 2591036192167725988
+float[] Int native aligned 2497893644092768 -6285313486949208253
+float[] Int native unaligned 2497893644092768 3802700654715456160
+float[] Int be aligned 2497893646550368 6121753804284632861
+float[] Int be unaligned 2497893646550368 5462163586438959942
+float[] Long native aligned IllegalArgumentException
+float[] Long native unaligned 8018411706939146378 -288547503330633419
+float[] Long be aligned IllegalArgumentException
+float[] Long be unaligned 8018411706938369399 -6854840073546948895
+float[] Float native aligned -31592492935673736 -6364361232096801648
+float[] Float native unaligned -31592492935673736 7123920891255858443
+float[] Float be aligned -31592492937513336 -3259652598413410128
+float[] Float be unaligned -31592492937513336 -5396888434235986275
+float[] Double native aligned IllegalArgumentException
+float[] Double native unaligned 3758939461382209366 5003684867544528690
+float[] Double be aligned IllegalArgumentException
+float[] Double be unaligned 3758939461384141368 -7577454543849796637
+float[] Byte VarHandle -3749597435811947515 9052091597907748296
+float[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+float[] Char VarHandle -3749597435811932393 -2436030101188868392
+float[] Short VarHandle -3749597435811952433 2675928475184193176
+float[] Int VarHandle -8541639639788494559 -2915728186038709584
+float[] Long VarHandle IllegalArgumentException
+float[] Float VarHandle 3103376819453416553 -3746285019433115392
+float[] Double VarHandle IllegalArgumentException
+double[] Byte native aligned -3757098912 4040371389579651840
+double[] Byte native unaligned -3757098912 4040371389579651840
+double[] Byte be aligned -3757098912 4040371389579651840
+double[] Byte be unaligned -3757098912 4040371389579651840
+double[] Boolean native aligned 59105344 -5172984997979156480
+double[] Boolean native unaligned 59105344 -5172984997979156480
+double[] Boolean be aligned 59105344 -5172984997979156480
+double[] Boolean be unaligned 59105344 -5172984997979156480
+double[] Char native aligned 443139121838 5922877024917208974
+double[] Char native unaligned 443139121838 3883237301635876202
+double[] Char be aligned 443143941458 8403111194998092850
+double[] Char be unaligned 443143941458 -8003993155430125994
+double[] Short native aligned -149091012830 -4514756441779951874
+double[] Short native unaligned -149091012830 -7758128241267759588
+double[] Short be aligned -149093754530 -652335607320081726
+double[] Short be unaligned -149093754530 2591036192167725988
+double[] Int native aligned 2497893644092768 -6285313486949208253
+double[] Int native unaligned 2497893644092768 3802700654715456160
+double[] Int be aligned 2497893646550368 6121753804284632861
+double[] Int be unaligned 2497893646550368 5462163586438959942
+double[] Long native aligned 8018411706938253609 -5806226788186218571
+double[] Long native unaligned 8018411706939146378 -288547503330633419
+double[] Long be aligned 8018411706939290998 -3971175709226841403
+double[] Long be unaligned 8018411706938369399 -6854840073546948895
+double[] Float native aligned -31592492935673736 -6364361232096801648
+double[] Float native unaligned -31592492935673736 7123920891255858443
+double[] Float be aligned -31592492937513336 -3259652598413410128
+double[] Float be unaligned -31592492937513336 -5396888434235986275
+double[] Double native aligned 3758939461384142898 4622716510938300471
+double[] Double native unaligned 3758939461382209366 5003684867544528690
+double[] Double be aligned 3758939461386013396 -3071388080840379157
+double[] Double be unaligned 3758939461384141368 -7577454543849796637
+double[] Byte VarHandle -3749597435811947515 9052091597907748296
+double[] Boolean VarHandle -3749597435811947386 -5058530764015808640
+double[] Char VarHandle -3749597435811932393 -2436030101188868392
+double[] Short VarHandle -3749597435811952433 2675928475184193176
+double[] Int VarHandle -8541639639788494559 -2915728186038709584
+double[] Long VarHandle -2761897949019292538 -8132304563524981440
+double[] Float VarHandle 3103376819453416553 -3746285019433115392
+double[] Double VarHandle 4295057141620003945 -7873673704772213504
+direct buffer Byte native aligned -3757098912 4040371389579651840
+direct buffer Byte native unaligned -3757098912 4040371389579651840
+direct buffer Byte be aligned -3757098912 4040371389579651840
+direct buffer Byte be unaligned -3757098912 4040371389579651840
+direct buffer Boolean native aligned 59105344 -5172984997979156480
+direct buffer Boolean native unaligned 59105344 -5172984997979156480
+direct buffer Boolean be aligned 59105344 -5172984997979156480
+direct buffer Boolean be unaligned 59105344 -5172984997979156480
+direct buffer Char native aligned 443139121838 5922877024917208974
+direct buffer Char native unaligned 443139121838 3883237301635876202
+direct buffer Char be aligned 443143941458 8403111194998092850
+direct buffer Char be unaligned 443143941458 -8003993155430125994
+direct buffer Short native aligned -149091012830 -4514756441779951874
+direct buffer Short native unaligned -149091012830 -7758128241267759588
+direct buffer Short be aligned -149093754530 -652335607320081726
+direct buffer Short be unaligned -149093754530 2591036192167725988
+direct buffer Int native aligned 2497893644092768 -6285313486949208253
+direct buffer Int native unaligned 2497893644092768 3802700654715456160
+direct buffer Int be aligned 2497893646550368 6121753804284632861
+direct buffer Int be unaligned 2497893646550368 5462163586438959942
+direct buffer Long native aligned 8018411706938253609 -5806226788186218571
+direct buffer Long native unaligned 8018411706939146378 -288547503330633419
+direct buffer Long be aligned 8018411706939290998 -3971175709226841403
+direct buffer Long be unaligned 8018411706938369399 -6854840073546948895
+direct buffer Float native aligned -31592492935673736 -6364361232096801648
+direct buffer Float native unaligned -31592492935673736 7123920891255858443
+direct buffer Float be aligned -31592492937513336 -3259652598413410128
+direct buffer Float be unaligned -31592492937513336 -5396888434235986275
+direct buffer Double native aligned 3758939461384142898 4622716510938300471
+direct buffer Double native unaligned 3758939461382209366 5003684867544528690
+direct buffer Double be aligned 3758939461386013396 -3071388080840379157
+direct buffer Double be unaligned 3758939461384141368 -7577454543849796637
+direct buffer Byte VarHandle -3749597435811947515 9052091597907748296
+direct buffer Boolean VarHandle -3749597435811947386 -5058530764015808640
+direct buffer Char VarHandle -3749597435811932393 -2436030101188868392
+direct buffer Short VarHandle -3749597435811952433 2675928475184193176
+direct buffer Int VarHandle -8541639639788494559 -2915728186038709584
+direct buffer Long VarHandle -2761897949019292538 -8132304563524981440
+direct buffer Float VarHandle 3103376819453416553 -3746285019433115392
+direct buffer Double VarHandle 4295057141620003945 -7873673704772213504
+heap buffer Byte native aligned -3757098912 4040371389579651840
+heap buffer Byte native unaligned -3757098912 4040371389579651840
+heap buffer Byte be aligned -3757098912 4040371389579651840
+heap buffer Byte be unaligned -3757098912 4040371389579651840
+heap buffer Boolean native aligned 59105344 -5172984997979156480
+heap buffer Boolean native unaligned 59105344 -5172984997979156480
+heap buffer Boolean be aligned 59105344 -5172984997979156480
+heap buffer Boolean be unaligned 59105344 -5172984997979156480
+heap buffer Char native aligned IllegalArgumentException
+heap buffer Char native unaligned 443139121838 3883237301635876202
+heap buffer Char be aligned IllegalArgumentException
+heap buffer Char be unaligned 443143941458 -8003993155430125994
+heap buffer Short native aligned IllegalArgumentException
+heap buffer Short native unaligned -149091012830 -7758128241267759588
+heap buffer Short be aligned IllegalArgumentException
+heap buffer Short be unaligned -149093754530 2591036192167725988
+heap buffer Int native aligned IllegalArgumentException
+heap buffer Int native unaligned 2497893644092768 3802700654715456160
+heap buffer Int be aligned IllegalArgumentException
+heap buffer Int be unaligned 2497893646550368 5462163586438959942
+heap buffer Long native aligned IllegalArgumentException
+heap buffer Long native unaligned 8018411706939146378 -288547503330633419
+heap buffer Long be aligned IllegalArgumentException
+heap buffer Long be unaligned 8018411706938369399 -6854840073546948895
+heap buffer Float native aligned IllegalArgumentException
+heap buffer Float native unaligned -31592492935673736 7123920891255858443
+heap buffer Float be aligned IllegalArgumentException
+heap buffer Float be unaligned -31592492937513336 -5396888434235986275
+heap buffer Double native aligned IllegalArgumentException
+heap buffer Double native unaligned 3758939461382209366 5003684867544528690
+heap buffer Double be aligned IllegalArgumentException
+heap buffer Double be unaligned 3758939461384141368 -7577454543849796637
+heap buffer Byte VarHandle -3749597435811947515 9052091597907748296
+heap buffer Boolean VarHandle -3749597435811947386 -5058530764015808640
+heap buffer Char VarHandle IllegalArgumentException
+heap buffer Short VarHandle IllegalArgumentException
+heap buffer Int VarHandle IllegalArgumentException
+heap buffer Long VarHandle IllegalArgumentException
+heap buffer Float VarHandle IllegalArgumentException
+heap buffer Double VarHandle IllegalArgumentException
+mapped Byte native aligned -3757098912 4040371389579651840
+mapped Byte native unaligned -3757098912 4040371389579651840
+mapped Byte be aligned -3757098912 4040371389579651840
+mapped Byte be unaligned -3757098912 4040371389579651840
+mapped Boolean native aligned 59105344 -5172984997979156480
+mapped Boolean native unaligned 59105344 -5172984997979156480
+mapped Boolean be aligned 59105344 -5172984997979156480
+mapped Boolean be unaligned 59105344 -5172984997979156480
+mapped Char native aligned 443139121838 5922877024917208974
+mapped Char native unaligned 443139121838 3883237301635876202
+mapped Char be aligned 443143941458 8403111194998092850
+mapped Char be unaligned 443143941458 -8003993155430125994
+mapped Short native aligned -149091012830 -4514756441779951874
+mapped Short native unaligned -149091012830 -7758128241267759588
+mapped Short be aligned -149093754530 -652335607320081726
+mapped Short be unaligned -149093754530 2591036192167725988
+mapped Int native aligned 2497893644092768 -6285313486949208253
+mapped Int native unaligned 2497893644092768 3802700654715456160
+mapped Int be aligned 2497893646550368 6121753804284632861
+mapped Int be unaligned 2497893646550368 5462163586438959942
+mapped Long native aligned 8018411706938253609 -5806226788186218571
+mapped Long native unaligned 8018411706939146378 -288547503330633419
+mapped Long be aligned 8018411706939290998 -3971175709226841403
+mapped Long be unaligned 8018411706938369399 -6854840073546948895
+mapped Float native aligned -31592492935673736 -6364361232096801648
+mapped Float native unaligned -31592492935673736 7123920891255858443
+mapped Float be aligned -31592492937513336 -3259652598413410128
+mapped Float be unaligned -31592492937513336 -5396888434235986275
+mapped Double native aligned 3758939461384142898 4622716510938300471
+mapped Double native unaligned 3758939461382209366 5003684867544528690
+mapped Double be aligned 3758939461386013396 -3071388080840379157
+mapped Double be unaligned 3758939461384141368 -7577454543849796637
+mapped Byte VarHandle -3749597435811947515 9052091597907748296
+mapped Boolean VarHandle -3749597435811947386 -5058530764015808640
+mapped Char VarHandle -3749597435811932393 -2436030101188868392
+mapped Short VarHandle -3749597435811952433 2675928475184193176
+mapped Int VarHandle -8541639639788494559 -2915728186038709584
+mapped Long VarHandle -2761897949019292538 -8132304563524981440
+mapped Float VarHandle 3103376819453416553 -3746285019433115392
+mapped Double VarHandle 4295057141620003945 -7873673704772213504
+bulk -4563527555841260392
+bulk -4563527555841260392
+bulk -4563527555841260392
+past the end: IndexOutOfBoundsException
+before: IndexOutOfBoundsException
+misaligned: IllegalArgumentException
+3 GB offset: IndexOutOfBoundsException
+4 GB + 1 offset: IndexOutOfBoundsException
+3 GB index: IndexOutOfBoundsException
+index that wraps: done
+3 GB slice: IndexOutOfBoundsException
+3 GB length: IndexOutOfBoundsException
+negative allocate: IllegalArgumentException
+read only: IllegalArgumentException
+copy over the end: IndexOutOfBoundsException
+reinterpreted all of memory, reading what was allocated: done
+zero length: IndexOutOfBoundsException
+zero length reinterpreted 0
+heap segment address 8 native false
+16
+target layout: done

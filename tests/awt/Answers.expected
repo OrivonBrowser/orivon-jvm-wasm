@@ -1,0 +1,68 @@
+extra buttons: true
+three buttons at least: true
+a pointer: true
+always on top: true
+dynamic layout: true
+modality MODELESS: true
+modality DOCUMENT_MODAL: true
+modality APPLICATION_MODAL: true
+modality TOOLKIT_MODAL: true
+exclusion: true
+menu key: Ctrl
+lock Caps Lock: false
+lock Num Lock: false
+lock Scroll Lock: false
+lock of no lock: java.lang.IllegalArgumentException: invalid key for Toolkit.getLockingKeyState
+kana lock: false
+setting a lock: java.lang.UnsupportedOperationException: Toolkit.setLockingKeyState
+cursors of 24 by 24: true
+cursor colours: true
+a cursor of one's own: dot true
+a hot spot outside: java.lang.IndexOutOfBoundsException: invalid hotSpot
+copy with no drop: true
+a cursor of the system: Invalid32x32
+clipboard: System
+highlight: true
+resolution: true
+screen: true
+colours: 24
+property awt.multiClickInterval: java.lang.Integer
+property awt.mouse.numButtons: java.lang.Integer
+property awt.wheelMousePresent: none
+property awt.dynamicLayoutSupported: java.lang.Boolean
+property DnD.Autoscroll.cursorHysteresis: java.lang.Integer
+property DnD.gestureMotionThreshold: none
+property DnD.Autoscroll.initialDelay: java.lang.Integer
+property DnD.Autoscroll.interval: java.lang.Integer
+property DnD.isDragImageSupported: none
+property win.defaultGUI.font: none
+property no.such: none
+device: 0 true true
+display mode: true true
+setting the display mode it has: 
+memory: true
+translucency: true
+a volatile image: 1
+a compatible image: 3
+transforms: true true
+image capabilities: true
+a buffer strategy: true
+a flip nobody has: 
+input context: true
+input method control: null
+a recogniser of drags: true
+drag images: 
+a drop target: true
+natives of a flavour: true
+best text: java.awt.datatransfer.DataFlavor[mimetype=application/x-java-serialized-object;representationclass=java.lang.String]
+fonts of attributes: 14
+focus: true
+events of a mouse with four buttons: 3
+an icon: 2
+a window over all: true
+reparenting: true
+order of components: 1
+print to a graphics: 
+a dialog with no owner: 
+beep: 
+full screen: true true

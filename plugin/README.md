@@ -108,14 +108,14 @@ by a name it builds as it runs, or formats for languages other than English (`jd
 with a small console program is about 60 MB (25 MB compressed): the runtime image 31 MB, `java.wasm` 12 MB; one with a
 Swing window is about 53 MB (38 MB compressed), its larger image shipped packed.
 
-Java starts with `-XX:+UseSerialGC -Xmx512m -Xss1m -XX:-UsePerfData`; your own options win.
+Java starts with `-Xmx512m -Xss1m -XX:-UsePerfData`; your own options win, those in `JAVA_TOOL_OPTIONS` and `JDK_JAVA_OPTIONS` too.
 
 ## Windows
 
 Swing, AWT and JavaFX 27 programs show their windows in the page, with the mouse, the keyboard, touch and text the browser
 composes. JavaFX is part of Java here: a program that carries JavaFX's jars gets this one in their place, on Orivon's
 processor, and may use its inner packages as it could from the class path. Letters are DejaVu Sans, Serif and Sans Mono,
-which have Latin, Greek and Cyrillic, and Arabic and Hebrew in part; a program can bring other fonts in its jar.
+which have Latin, Greek and Cyrillic, Arabic, Hebrew, Lao and N'Ko; Arabic's letters join, in JavaFX too. A program can bring other fonts in its jar.
 
 What a page does not have, and what the program is told:
 
@@ -127,10 +127,9 @@ What a page does not have, and what the program is told:
 | Sound (`javax.sound.sampled`) | No mixers, and `IllegalArgumentException` for a `Clip`; `Toolkit.beep()` beeps |
 | `WebView`, `javafx.scene.media` | The classes are not there: `NoClassDefFoundError` |
 | 3D in JavaFX | `Platform.isSupported(ConditionalFeature.SCENE3D)` says `false`, and 3D shapes are not drawn |
-| Dragging into or out of the page | Setting a `DropTarget` is no error and nothing is dropped; `InvalidDnDOperationException` for a drag of AWT's. JavaFX drags within the program |
-| Cursors of its own, window icons, `SplashScreen` | The default cursor; no icon; `getSplashScreen()` is `null` |
+| Dragging into or out of the page | Setting a `DropTarget` is no error and nothing from outside is dropped. AWT, Swing and JavaFX drag within the program |
+| Window icons, `SplashScreen` | No icon; `getSplashScreen()` is `null` |
 | The GTK look | Metal, Nimbus and Motif are there; the system's look is Metal |
-| Caps Lock's state | `UnsupportedOperationException` |
 | The clipboard | Text only. What was copied elsewhere is there once the user has pasted it with the keyboard |
 
 Pictures are drawn without a graphics card and sent to the page whole or in part. A window of 1280x800 redrawn whole came

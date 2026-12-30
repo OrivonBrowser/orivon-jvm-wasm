@@ -1,0 +1,43 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index bb0509b..af9889a 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -862,7 +862,7 @@ int ZeroInterpreter::empty_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   return 0;
+ }
+ 
+-// Math.fma: its own body goes by BigDecimal and takes a hundred microseconds here.
++// Math.fma, see wasmJit.hpp.
+ int ZeroInterpreter::fmaF_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   JavaThread* thread = THREAD;
+   if (SafepointMechanism::should_process(thread)) {
+@@ -870,7 +870,7 @@ int ZeroInterpreter::fmaF_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   }
+   ZeroStack* stack = thread->zero_stack();
+   intptr_t* topOfStack = stack->sp();
+-  float result = fmaf(STACK_FLOAT(-2), STACK_FLOAT(-1), STACK_FLOAT(0));
++  float result = WasmJit::fmaF(STACK_FLOAT(-2), STACK_FLOAT(-1), STACK_FLOAT(0));
+   topOfStack += method->size_of_parameters() - 1;
+   SET_STACK_FLOAT(result, 0);
+   stack->set_sp(topOfStack);
+@@ -885,7 +885,7 @@ int ZeroInterpreter::fmaD_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   ZeroStack* stack = thread->zero_stack();
+   intptr_t* topOfStack = stack->sp();
+   // Two slots each, by the address of the lower one.
+-  double result = fma(STACK_DOUBLE(-4), STACK_DOUBLE(-2), STACK_DOUBLE(0));
++  double result = WasmJit::fmaD(STACK_DOUBLE(-4), STACK_DOUBLE(-2), STACK_DOUBLE(0));
+   topOfStack += method->size_of_parameters() - 2;
+   SET_STACK_DOUBLE(result, 0);
+   stack->set_sp(topOfStack);
+diff --git a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+index c053337..6947170 100644
+--- a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
++++ b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+@@ -143,7 +143,6 @@ address ZeroInterpreterGenerator::generate_slow_signature_handler() {
+ 
+ address ZeroInterpreterGenerator::generate_math_entry(
+     AbstractInterpreter::MethodKind kind) {
+-  // By the C library: it is exact, as Java asks.
+   if (kind == Interpreter::java_lang_math_fmaF) return generate_entry((address) ZeroInterpreter::fmaF_entry);
+   if (kind == Interpreter::java_lang_math_fmaD) return generate_entry((address) ZeroInterpreter::fmaD_entry);
+ 

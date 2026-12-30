@@ -1,0 +1,6 @@
+Agent_OnLoad hi
+caps 0
+VMInit
+main ran
+classes seen true
+Agent_OnUnload

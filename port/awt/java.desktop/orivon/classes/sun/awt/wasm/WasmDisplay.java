@@ -27,19 +27,22 @@ public final class WasmDisplay {
         RESIZABLE = 10,  // a
         LIMITS = 11,     // minimum width and height, maximum width and height
         ON_TOP = 12,     // a
-        CURSOR = 13,     // a: java.awt.Cursor type, 14 open or 15 closed hand, -1 none; of no window in particular
+        CURSOR = 13,     // a: java.awt.Cursor type, 14 open or 15 closed hand, -1 none; or CURSOR_PICTURE. Of no window in particular
         BEEP = 14,
         CLIPBOARD = 15,  // text copied
         OPACITY = 16,    // a: 0 to 255
         BLOCKED = 17,    // a: whether a modal dialog blocks the window
         TEXT_INPUT = 18; // a: whether a field that takes text has the focus
 
+    /** Of CURSOR: the picture at the address in the text, its hot spot at b, c. */
+    public static final int CURSOR_PICTURE = 16;
+
     // ---- from the page: the first number of an event, the second is its window ----
 
     public static final int
-        MOUSE = 1,       // id, button, x, y, modifiers, clicks, popup trigger
+        MOUSE = 1,       // id, button, x, y, modifiers, clicks, popup trigger, locks
         WHEEL = 2,       // x, y, modifiers, rotation in hundredths of a notch
-        KEY = 3,         // id, key code, char, modifiers, location
+        KEY = 3,         // id, key code, char, modifiers, location, locks: 1 capitals, 2 numbers, 4 scroll; 8 if the page told
         TYPED = 4,       // text
         CLOSE = 5,
         RESHAPE = 6,     // x, y, width, height

@@ -42,7 +42,7 @@ export async function serve (root, { isolated = true } = {}) {
     if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) { response.writeHead(404, headers); response.end(); return }
     response.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' })
     // The SDK's page for a visitor without Orivon holds the site back; the stand-in is not Orivon, so it is left out.
-    if (extname(file) === '.html') { response.end(readFileSync(file, 'utf8').replace(/<script src="orivon-gate\/[^"]*"[^>]*><\/script>/g, '')); return }
+    if (extname(file) === '.html') { response.end(readFileSync(file, 'utf8').replace(/<script src="\/?orivon-gate\/[^"]*"[^>]*><\/script>/g, '')); return }
     createReadStream(file).pipe(response)
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -50,7 +50,7 @@ export async function serve (root, { isolated = true } = {}) {
 }
 
 /** The built site of `root`, open in a new page: `{ page, lines, close }`, `lines` the console's. */
-export async function open (root, { allowed = true } = {}) {
+export async function open (root, { allowed = true, orivon = true } = {}) {
   // Orivon isolates a site only once the person allowed what it asks.
   const server = await serve(root, { isolated: allowed })
   const browser = await playwright().chromium.launch()
@@ -60,7 +60,7 @@ export async function open (root, { allowed = true } = {}) {
   page.on('console', (message) => lines.push(`${message.type()}: ${message.text()}`))
   page.on('pageerror', (error) => lines.push(`pageerror: ${error.stack}`))
   // Of the context: a second tab of the site has it too.
-  await context.addInitScript({ content: await stubScript(allowed ? undefined : []) })
+  if (orivon) await context.addInitScript({ content: await stubScript(allowed ? undefined : []) })
   await page.goto(server.url)
   return { page, lines, close: async () => { await browser.close(); server.close() } }
 }

@@ -65,8 +65,8 @@ const promised = (run) => (...args) => {
 }
 
 /** `real` with the starts of Java answered in the page. */
-export function wrapChildProcess (real, data, show, fs) {
-  const java = createJava(data, real.spawn, show, fs)
+export function wrapChildProcess (real, data, show, fs, isFolder) {
+  const java = createJava(data, real.spawn, show, fs, isFolder)
   const env = () => ({ ...(globalThis.process?.env ?? {}), JAVA_HOME: data?.home })
   // What an app reads before it starts Java.
   if (data !== null && data !== undefined && globalThis.process?.env !== undefined) globalThis.process.env.JAVA_HOME ??= data.home

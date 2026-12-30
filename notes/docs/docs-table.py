@@ -14,10 +14,12 @@ import re
 from pathlib import Path
 
 LINE = re.compile(r'^([a-z0-9_/.-]+): (\d+)/(\d+) passed(?:, (\d+) skipped)?(?:, FAILED: (.*?))?(?: \(\d+s\))?$')
-NAMES = {'jit': 'The compiler of hot methods', 'crypto': 'Cryptography', 'files': 'Files', 'gc': 'Memory and collection', 'http': 'HTTP and HTTP/2', 'jars': 'Libraries, as jars',
+NAMES = {'busy': 'Whatever is asked beside threads that compute', 'jit': 'The compiler of hot methods', 'crypto': 'Cryptography', 'files': 'Files', 'gc': 'Memory and collection', 'http': 'HTTP and HTTP/2', 'jars': 'Libraries, as jars',
          'lang': 'Language', 'natives': 'Mapped files, java.lang.foreign, agents', 'net': 'TCP, UDP, multicast', 'nio': 'NIO',
          'process': 'Other processes', 'signals': 'Signals and exit', 'text': 'Text, locales, time', 'threads': 'Threads',
-         'tls': 'TLS'}
+         'tls': 'TLS', 'images': 'Pictures read and written', 'jni': 'Libraries in C and C++ (JNI, JNA)', 'jnisig': 'Every kind of native signature',
+         'ffm': '`java.lang.foreign`: structures, unions, calls', 'load': 'A program under load', 'serve': 'A server', 'order': 'The order of memory between threads',
+         'awt': 'AWT without a window', 'swing': 'Swing', 'javafx': 'JavaFX', 'debugger': 'A debugger'}
 
 p = argparse.ArgumentParser()
 p.add_argument('--host', required=True)

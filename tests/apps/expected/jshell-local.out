@@ -1,0 +1,11 @@
+
+  s1 : import module java.base;
+  int $2 = 46368
+  TreeMap<String,Integer> m = {a=3, b=2, c=1}
+  P $7 = P[n=x, a=3]
+  Sh s = LAMBDA
+  double $10 = 2.5
+  int $11 = 0
+  int $12 = 1666683333
+  C $14 = G
+  String $15 = "text\nblock"

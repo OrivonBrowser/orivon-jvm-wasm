@@ -3,7 +3,7 @@
 // runtime image, then everything those modules require. This needs no JDK. It sees names written in the classes, so a
 // name the program builds at run time is not seen: `"modules"` in "orivon-jvm" adds what it does not.
 import { packagesOf, modulesOf, readImage } from './image.js'
-import { openZip } from './zip.js'
+import { openZip, walkJar } from './zip.js'
 
 /** Kept beside java.base whatever the jars say: the zip file system, which `FileSystems` finds as a service. */
 const ALWAYS = ['java.base', 'jdk.zipfs']
@@ -70,38 +70,39 @@ export function classRefs (bytes) {
   return classes.map((index) => strings[index]).filter(Boolean).map((name) => name.replace(/^\[+L?|;$/g, '')).filter((name) => name.includes('/'))
 }
 
+/** The package of a class entry, below the folder a fat jar or a war keeps its own classes in. */
+const packageOf = (entry) => {
+  const name = entry.replace(/^(?:BOOT|WEB)-INF\/classes\//, '')
+  return name.slice(0, Math.max(0, name.lastIndexOf('/'))).replaceAll('/', '.')
+}
+
 /**
  * The packages the classes of the jar at `path` name (dots), but for those the jar holds itself. A string literal counts
  * only where it is the whole name of a class of `classes` (`java.sql.Driver` for `Class.forName`), so a list of package
  * names in a program, such as one that opens them to reflection, asks for nothing.
  */
 export function packagesNamed (path, classes = new Set()) {
-  const zip = openZip(path)
   const named = new Set()
   const own = new Set()
   const add = (dotted) => {
     const cut = dotted.lastIndexOf('.')
     if (cut > 0) named.add(dotted.slice(0, cut))
   }
-  try {
-    for (const entry of zip.entries) {
-      if (!entry.name.endsWith('.class')) continue
-      own.add(entry.name.slice(0, Math.max(0, entry.name.lastIndexOf('/'))).replaceAll('/', '.'))
-      for (const [text, literal] of classStrings(zip.read(entry))) {
-        if (literal) {
-          const dotted = text.replaceAll('/', '.')
-          if (classes.has(dotted)) add(dotted)
-          continue
-        }
-        for (let [name] of text.matchAll(NAME)) {
-          if (name.startsWith('L') && name.includes('/')) name = name.slice(1)
-          add(name.replaceAll('/', '.'))
-        }
+  walkJar(path, (entry, read) => {
+    if (!entry.endsWith('.class')) return
+    own.add(packageOf(entry))
+    for (const [text, literal] of classStrings(read())) {
+      if (literal) {
+        const dotted = text.replaceAll('/', '.')
+        if (classes.has(dotted)) add(dotted)
+        continue
+      }
+      for (let [name] of text.matchAll(NAME)) {
+        if (name.startsWith('L') && name.includes('/')) name = name.slice(1)
+        add(name.replaceAll('/', '.'))
       }
     }
-  } finally {
-    zip.close()
-  }
+  })
   return [...named].filter((name) => !own.has(name))
 }
 
@@ -155,6 +156,71 @@ export function requiresOf (bytes) {
   return []
 }
 
+/** The methods a class file calls, as `java/nio/charset/Charset.forName`, and the strings it holds. */
+export function callsOf (bytes) {
+  if (bytes.length < 10 || bytes.readUInt32BE(0) !== 0xcafebabe) return { calls: [], strings: [] }
+  const count = bytes.readUInt16BE(8)
+  const pool = []
+  const strings = []
+  const refs = []
+  let at = 10
+  for (let i = 1; i < count; i++) {
+    const tag = bytes[at++]
+    if (tag === 1) {
+      const length = bytes.readUInt16BE(at)
+      pool[i] = bytes.toString('utf8', at + 2, at + 2 + length)
+      at += 2 + length
+    } else if (tag === 5 || tag === 6) {
+      at += 8
+      i++
+    } else if (tag === 7 || tag === 16 || tag === 19 || tag === 20) {
+      pool[i] = bytes.readUInt16BE(at)
+      at += 2
+    } else if (tag === 8) {
+      strings.push(bytes.readUInt16BE(at))
+      at += 2
+    } else if (tag === 9 || tag === 10 || tag === 11 || tag === 12) {
+      pool[i] = [bytes.readUInt16BE(at), bytes.readUInt16BE(at + 2)]
+      if (tag !== 9 && tag !== 12) refs.push(pool[i])
+      at += 4
+    } else if (tag === 15) at += 3
+    else if (tag >= 3 && tag <= 18) at += 4
+    else break
+  }
+  const calls = refs.map(([type, nameAndType]) => `${pool[pool[type]]}.${pool[pool[nameAndType]?.[0]]}`)
+  return { calls, strings: strings.map((index) => pool[index]) }
+}
+
+/**
+ * Modules a program reaches with no name of theirs in it: it asks a registry of java.base for a charset, a tool, a
+ * provider or an address by a string, or for the compiler. `when` is what the class calls; `modules` what it then needs,
+ * or a map of the strings it holds to them.
+ */
+const BY_NAME = [
+  { when: /^java\/nio\/charset\/Charset\.(?:forName|isSupported|availableCharsets)$/, modules: ['jdk.charsets'] },
+  { when: /^javax\/tools\/ToolProvider\.getSystemJavaCompiler$/, modules: ['jdk.compiler'] },
+  { when: /^javax\/management\/remote\/JMXConnector(?:Server)?Factory\./, modules: ['java.management.rmi'] },
+  { when: /^java\/util\/spi\/ToolProvider\.findFirst$/, strings: [[/^javac$/, 'jdk.compiler'], [/^javadoc$/, 'jdk.javadoc'], [/^jar$/, 'jdk.jartool'], [/^jlink$|^jmod$/, 'jdk.jlink'], [/^jdeps$|^javap$/, 'jdk.jdeps']] },
+  { when: /^java\/security\/Security\.getProvider$/, strings: [[/^SunPKCS11/, 'jdk.crypto.cryptoki'], [/^XMLDSig$/, 'java.xml.crypto'], [/^SunSASL$/, 'java.security.sasl'], [/^SunJGSS$/, 'java.security.jgss']] },
+  { when: /^javax\/naming\/(?:InitialContext|directory\/InitialDirContext)\./, strings: [[/^dns:/, 'jdk.naming.dns'], [/^rmi:/, 'jdk.naming.rmi']] }
+]
+
+export function modulesByName (jarFiles) {
+  const found = new Set()
+  for (const file of jarFiles) {
+    walkJar(file, (name, read) => {
+      if (!name.endsWith('.class')) return
+      const { calls, strings } = callsOf(read())
+      for (const rule of BY_NAME) {
+        if (!calls.some((call) => rule.when.test(call))) continue
+        for (const module of rule.modules ?? []) found.add(module)
+        for (const [pattern, module] of rule.strings ?? []) if (strings.some((text) => pattern.test(text))) found.add(module)
+      }
+    })
+  }
+  return [...found]
+}
+
 /**
  * The modules of the image `bytes` that `jarFiles` and `asked` need.
  * @returns {{ modules: string[], missing: Map<string, string[]> }} `missing`: a module the jars name that this Java does
@@ -168,6 +234,7 @@ export function neededModules (bytes, jarFiles, asked = []) {
   const wanted = new Set([...ALWAYS, ...asked].filter((name) => present.has(name)))
   const missing = new Map()
   for (const name of asked) if (!present.has(name)) missing.set(name, [])
+  for (const module of modulesByName(jarFiles)) if (present.has(module)) wanted.add(module)
   for (const file of jarFiles) {
     for (const name of packagesNamed(file, classes)) {
       const module = owner.get(name)
@@ -221,19 +288,13 @@ export function mainUses (file, mainClass) {
 export function usesOf (jarFiles) {
   const uses = { connects: false, listens: false }
   for (const file of jarFiles) {
-    const zip = openZip(file)
-    try {
-      for (const entry of zip.entries) {
-        if (!entry.name.endsWith('.class') || entry.name.startsWith('META-INF/')) continue
-        for (const [text, literal] of classStrings(zip.read(entry))) {
-          if (literal) continue
-          for (const [kind, pattern] of Object.entries(USES)) if (!uses[kind] && pattern.test(text)) uses[kind] = true
-        }
-        if (uses.connects && uses.listens) return uses
+    walkJar(file, (entry, read) => {
+      if (!entry.endsWith('.class') || entry.startsWith('META-INF/') || (uses.connects && uses.listens)) return
+      for (const [text, literal] of classStrings(read())) {
+        if (literal) continue
+        for (const [kind, pattern] of Object.entries(USES)) if (!uses[kind] && pattern.test(text)) uses[kind] = true
       }
-    } finally {
-      zip.close()
-    }
+    })
   }
   return uses
 }
@@ -242,28 +303,16 @@ export function usesOf (jarFiles) {
 export function unheld (bytes, jarFiles) {
   const image = readImage(bytes)
   const held = new Set([...packagesOf(image, bytes).keys()])
-  for (const file of jarFiles) {
-    const zip = openZip(file)
-    try {
-      for (const entry of zip.entries) if (entry.name.endsWith('.class')) held.add(entry.name.slice(0, Math.max(0, entry.name.lastIndexOf('/'))).replaceAll('/', '.'))
-    } finally {
-      zip.close()
-    }
-  }
+  for (const file of jarFiles) walkJar(file, (entry) => { if (entry.endsWith('.class')) held.add(packageOf(entry)) })
   const missing = new Set()
   for (const file of jarFiles) {
-    const zip = openZip(file)
-    try {
-      for (const entry of zip.entries) {
-        if (!entry.name.endsWith('.class') || entry.name.startsWith('META-INF/')) continue
-        for (const ref of classRefs(zip.read(entry))) {
-          const name = ref.slice(0, ref.lastIndexOf('/')).replaceAll('/', '.')
-          if (!held.has(name) && !/^(?:java|javax|jdk|sun|com\.sun|netscape|org\.w3c|org\.xml|org\.ietf)\b/.test(name)) missing.add(name)
-        }
+    walkJar(file, (entry, read) => {
+      if (!entry.endsWith('.class') || entry.startsWith('META-INF/')) return
+      for (const ref of classRefs(read())) {
+        const name = ref.slice(0, ref.lastIndexOf('/')).replaceAll('/', '.')
+        if (!held.has(name) && !/^(?:java|javax|jdk|sun|com\.sun|netscape|org\.w3c|org\.xml|org\.ietf)\b/.test(name)) missing.add(name)
       }
-    } finally {
-      zip.close()
-    }
+    })
   }
   return [...missing].sort()
 }

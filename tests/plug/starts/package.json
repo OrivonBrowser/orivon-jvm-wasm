@@ -1,0 +1,2 @@
+{ "name": "st", "type": "module", "devDependencies": { "orivon-jvm-wasm": "*", "orivon-sdk": "*" },
+  "orivon-jvm": { "jars": ["site.jar", "lib"], "files": ["argfile", "marker.txt", "sub", "Single.java"], "modules": ["jdk.compiler"] } }

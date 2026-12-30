@@ -8,11 +8,16 @@ const END64 = 0x06064b50
 const LOCATOR64 = 0x07064b50
 const CENTRAL = 0x02014b50
 
-function bytesAt (file, position, length) {
+/** `source` is an open file, or the bytes of a zip held inside another. */
+function bytesAt (source, position, length) {
+  if (Buffer.isBuffer(source)) {
+    if (position < 0 || position + length > source.length) throw new Error('the zip ends too early')
+    return source.subarray(position, position + length)
+  }
   const out = Buffer.alloc(length)
   let done = 0
   while (done < length) {
-    const read = readSync(file, out, done, length - done, position + done)
+    const read = readSync(source, out, done, length - done, position + done)
     if (read === 0) throw new Error('the zip ends too early')
     done += read
   }
@@ -45,13 +50,15 @@ function directory (file, size) {
 }
 
 /**
- * The entries of the zip at `path`; `read(entry, atMost)` answers the first bytes of one, or all of it when `atMost` is
+ * The entries of the zip at `path`, or of the zip `path` holds where it is bytes; `read(entry, atMost)` answers the first bytes of one, or all of it when `atMost` is
  * left out. Call `close` when done.
  */
 export function openZip (path) {
-  const file = openSync(path, 'r')
+  const held = Buffer.isBuffer(path)
+  const file = held ? path : openSync(path, 'r')
+  const close = () => { if (!held) closeSync(file) }
   try {
-    const { count, length, offset, base } = directory(file, fstatSync(file).size)
+    const { count, length, offset, base } = directory(file, held ? file.length : fstatSync(file).size)
     const all = bytesAt(file, base + offset, length)
     const entries = []
     let at = 0
@@ -85,9 +92,32 @@ export function openZip (path) {
       const out = inflateRawSync(packed, atMost === undefined ? {} : { finishFlush: constants.Z_SYNC_FLUSH })
       return atMost === undefined ? out : out.subarray(0, atMost)
     }
-    return { entries, read, close: () => { closeSync(file) } }
+    return { entries, read, close }
   } catch (error) {
-    closeSync(file)
+    close()
     throw error
+  }
+}
+
+/** A jar inside a jar, as Spring Boot writes them, is opened as far as this. */
+const DEEP = 3
+
+/**
+ * `visit(name, read, depth)` for each entry of the jar at `path` and of the jars it holds; `read(atMost)` answers its bytes. A jar
+ * held that cannot be read is passed over: Java meets it only where the program opens it.
+ */
+export function walkJar (path, visit, depth = 0) {
+  const zip = openZip(path)
+  try {
+    for (const entry of zip.entries) {
+      visit(entry.name, (atMost) => zip.read(entry, atMost), depth)
+      if (depth < DEEP && entry.name.endsWith('.jar')) {
+        try {
+          walkJar(zip.read(entry), visit, depth + 1)
+        } catch {}
+      }
+    }
+  } finally {
+    zip.close()
   }
 }

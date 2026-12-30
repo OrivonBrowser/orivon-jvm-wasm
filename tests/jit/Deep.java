@@ -10,6 +10,9 @@ public class Deep {
   static int count;
   static IntUnaryOperator[] f = new IntUnaryOperator[1];
   static int reflected(int n) throws ReflectiveOperationException { return n == 0 ? 0 : 1 + (Integer) Deep.class.getDeclaredMethod("reflected", int.class).invoke(null, n - 1); }
+  static int endlesslyReflected(int n) throws ReflectiveOperationException { return n < 0 ? 0 : 1 + (Integer) Deep.class.getDeclaredMethod("endlesslyReflected", int.class).invoke(null, n + 1); }
+  /** The end is found at the bottom of a call that Java's own methods make. */
+  static Object many(int n) { Object[] o = { n }; for (int i = 0; i < 2000; i++) o = new Object[] { o }; return java.util.Arrays.deepHashCode(o); }
   static int endless(int n) { return n < 0 ? 0 : 1 + endless(n + 1); }
   synchronized int endlessLocked(int n) { return n < 0 ? 0 : 1 + endlessLocked(n + 1); }
   static void all() {
@@ -22,7 +25,8 @@ public class Deep {
         try { endless(1); } catch (StackOverflowError e) { overflows++; }
         try { d.endlessLocked(1); } catch (StackOverflowError e) { overflows++; }
         try { f[0].applyAsInt(-1); } catch (StackOverflowError e) { overflows++; }
-        if (overflows != 3 || Thread.holdsLock(d)) System.out.println("round " + i + ": " + overflows + " overflows, locked: " + Thread.holdsLock(d));
+        if (i % 8 == 0) try { endlesslyReflected(1); } catch (StackOverflowError e) { overflows++; } catch (java.lang.reflect.InvocationTargetException e) { Throwable t = e; while (t.getCause() != null) t = t.getCause(); if (t instanceof StackOverflowError) overflows++; } else overflows++;
+        if (many(i).equals(0) || overflows != 4 || Thread.holdsLock(d)) System.out.println("round " + i + ": " + overflows + " overflows, locked: " + Thread.holdsLock(d));
       }
     } catch (ReflectiveOperationException e) { e.printStackTrace(); }
   }

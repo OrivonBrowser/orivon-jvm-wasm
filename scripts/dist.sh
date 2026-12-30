@@ -3,12 +3,14 @@
 # Run again it goes on from what is there: `make` rebuilds what changed, and only the release is written anew. DIST_BUILD=no writes the release of a build that is finished.
 # DIST_JAVAFX=no leaves JavaFX out, in a tree where it was not built.
 # DIST_PIC=yes also builds the program that loads libraries (ORIVON_BUILD=pic, another ten minutes) and adds it as java-pic.wasm.
+# DEBUG_LEVEL=fastdebug builds a Java for finding faults, never for a site: HotSpot's asserts and verifiers are in it. It has a build folder of its own.
 # JV_ROOT and JOBS as in port/build.sh. KIT_ARCHIVE is the archive of the compiler kit (scripts/compiler.sh): it is checked and unpacked into
 # $JV_ROOT/orivon-wasix, and that is the kit of this build, whatever KIT or PATH name. Prints how long each part took.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd); OUT=${1:-$R/dist}; : "${JV_ROOT:?}"
 export ORIVON_BUILD=${ORIVON_BUILD:-eh}
-export JV_ROOT BUILDDIR=${BUILDDIR:-$JV_ROOT/build$([ "$ORIVON_BUILD" = eh ] || echo "-$ORIVON_BUILD")}
+export DEBUG_LEVEL=${DEBUG_LEVEL:-release}
+export JV_ROOT BUILDDIR=${BUILDDIR:-$JV_ROOT/build$([ "$ORIVON_BUILD" = eh ] || echo "-$ORIVON_BUILD")$([ "${DEBUG_LEVEL:-release}" = release ] || echo "-$DEBUG_LEVEL")}
 # lib/modules stays uncompressed: the plugin takes the modules a site's jars need out of it and reads no compressed ones, and packed as one
 # file (below) it is smaller than with --compress=zip-6, 54 MB against 69 with JavaFX, where a site holds no file over 64 MiB.
 export JLINK_FLAGS=${JLINK_FLAGS-}
@@ -88,7 +90,8 @@ listed = {'version': (release.get('JAVA_VERSION') or release['JAVA_RUNTIME_VERSI
 with open(os.path.join(out, 'jdk.json'), 'w') as f: json.dump(listed, f, indent=2); f.write('\n')
 PY
 # The folders of the machine that built it are in no file of a release: they say whose it was, and make two builds of one source differ.
-told=$(grep -rlaF -e "$JV_ROOT/" -e "$kit/" -e "$R/" "$OUT" || true)
+# An assert of HotSpot does name its file, so a fastdebug build is held to this no more than it is ever shipped.
+told=; [ "$DEBUG_LEVEL" != release ] || told=$(grep -rlaF -e "$JV_ROOT/" -e "$kit/" -e "$R/" "$OUT" || true)
 [ -z "$told" ] || { echo "dist.sh: these files name a folder of this machine:" $told >&2; exit 1; }
 if [ "${DIST_PIC:-no}" = yes ]; then
   [ "$ORIVON_BUILD" = eh ] || { echo "dist.sh: DIST_PIC=yes adds the pic program to an eh release" >&2; exit 1; }

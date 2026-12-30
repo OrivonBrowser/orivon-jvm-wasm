@@ -1,0 +1,6 @@
+a.html text/html | Hello world
+a.xml application/xml | text
+a.txt text/plain | plain text here
+a.rtf application/rtf | 
+a.csv text/csv | a,b,c 1,2,3
+in.txt inside a zip

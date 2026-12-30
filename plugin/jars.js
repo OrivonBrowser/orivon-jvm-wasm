@@ -4,7 +4,7 @@
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { hint, problem, warning } from './findings.js'
-import { openZip } from './zip.js'
+import { walkJar } from './zip.js'
 
 /** The newest class file Java 27 reads: 44 plus the release. */
 export const NEWEST_CLASS = 71
@@ -59,32 +59,26 @@ export function mainClassOf (manifest) {
  * `META-INF/versions/` are read by the Java of their number alone and are left out.
  */
 export function inspect (path) {
-  const zip = openZip(path)
-  try {
-    const natives = []
-    let newest = 0
-    let newestClass = ''
-    let classPath = []
-    let mainClass = ''
-    for (const entry of zip.entries) {
-      if (NATIVE.test(entry.name)) natives.push(entry.name)
-      else if (entry.name === 'META-INF/MANIFEST.MF') {
-        const manifest = zip.read(entry).toString('utf8')
-        classPath = classPathOf(manifest)
-        mainClass = mainClassOf(manifest)
-      }
-      else if (entry.name.endsWith('.class') && !entry.name.startsWith('META-INF/')) {
-        const head = zip.read(entry, 8)
-        if (head.length === 8 && head.readUInt32BE(0) === 0xcafebabe && head.readUInt16BE(6) > newest) {
-          newest = head.readUInt16BE(6)
-          newestClass = entry.name
-        }
+  const natives = []
+  let newest = 0
+  let newestClass = ''
+  let classPath = []
+  let mainClass = ''
+  walkJar(path, (entry, read, depth) => {
+    if (NATIVE.test(entry)) natives.push(entry)
+    else if (depth === 0 && entry === 'META-INF/MANIFEST.MF') {
+      const manifest = read().toString('utf8')
+      classPath = classPathOf(manifest)
+      mainClass = mainClassOf(manifest)
+    } else if (entry.endsWith('.class') && !entry.startsWith('META-INF/')) {
+      const head = read(8)
+      if (head.length === 8 && head.readUInt32BE(0) === 0xcafebabe && head.readUInt16BE(6) > newest) {
+        newest = head.readUInt16BE(6)
+        newestClass = entry
       }
     }
-    return { natives, newest, newestClass, classPath, mainClass }
-  } finally {
-    zip.close()
-  }
+  })
+  return { natives, newest, newestClass, classPath, mainClass }
 }
 
 const under = (dir, path) => {
@@ -95,6 +89,12 @@ const under = (dir, path) => {
 /** The path below the project, or undefined where the file is outside it, a link on the way to it included. */
 const inside = (dir, path) => (existsSync(path) && under(realpathSync(dir), realpathSync(path)) === undefined ? undefined : under(dir, path))
 
+/** Whether a path that is there leads out of the project, which is then not looked through. */
+const leaves = (dir, path) => {
+  const rel = relative(realpathSync(dir), realpathSync(path))
+  return rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)
+}
+
 /** The jars asked for, before their class paths are followed. */
 function asked (dir, settings, sources) {
   const found = []
@@ -102,7 +102,10 @@ function asked (dir, settings, sources) {
   for (const name of [...(settings.jar === undefined ? [] : [settings.jar]), ...(settings.jars ?? [])]) {
     const path = resolve(dir, name)
     if (!existsSync(path)) findings.push(problem('package.json', `"orivon-jvm" names ${name}, which is not there`))
-    else if (statSync(path).isDirectory()) found.push(...below(path))
+    else if (statSync(path).isDirectory()) {
+      if (leaves(dir, path)) findings.push(problem('package.json', `"orivon-jvm" names the folder ${name}, which is outside the project, or a link leads out of it to it: a site ships only what the project holds`))
+      else found.push(...below(path))
+    }
     else found.push(path)
   }
   for (const { name, file, line } of namedInCode(sources)) {
@@ -192,6 +195,7 @@ export function findFiles (dir, settings, jars) {
     const { path: name, writable = false } = typeof entry === 'string' ? { path: entry } : entry
     const named = resolve(dir, name)
     if (!existsSync(named)) { findings.push(problem('package.json', `"orivon-jvm".files names ${name}, which is not there`)); continue }
+    if (statSync(named).isDirectory() && leaves(dir, named)) { findings.push(problem('package.json', `"orivon-jvm".files names the folder ${name}, which is outside the project, or a link leads out of it to it: a site ships only what the project holds`)); continue }
     for (const file of statSync(named).isDirectory() ? below(named, '') : [named]) {
       const path = inside(dir, file)
       if (path === undefined) findings.push(problem(file, 'this file is outside the project, or a link leads out of it to it: a site ships only what the project holds'))

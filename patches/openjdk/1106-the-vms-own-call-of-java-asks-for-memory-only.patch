@@ -1,0 +1,18 @@
+diff --git a/src/hotspot/cpu/zero/stubGenerator_zero.cpp b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+index 1a5e54c..d81f9eb 100644
+--- a/src/hotspot/cpu/zero/stubGenerator_zero.cpp
++++ b/src/hotspot/cpu/zero/stubGenerator_zero.cpp
+@@ -249,7 +249,12 @@ EntryFrame *EntryFrame::build(const intptr_t*  parameters,
+                               TRAPS) {
+ 
+   ZeroStack *stack = THREAD->zero_stack();
+-  stack->overflow_check(header_words + parameter_words, CHECK_NULL);
++  // Of the engine's stack it takes nothing: the call that follows goes on to another one
++  // where that is used up.
++  if (stack->available_words() < header_words + parameter_words) {
++    ZeroStack::handle_overflow(THREAD, true);
++    return nullptr;
++  }
+ 
+   stack->push(0); // next_frame, filled in later
+   intptr_t *fp = stack->sp();

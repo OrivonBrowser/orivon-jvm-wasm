@@ -1,0 +1,30 @@
+diff --git a/src/hotspot/cpu/zero/methodHandles_zero.cpp b/src/hotspot/cpu/zero/methodHandles_zero.cpp
+index 3bf8c46..c9d1bbb 100644
+--- a/src/hotspot/cpu/zero/methodHandles_zero.cpp
++++ b/src/hotspot/cpu/zero/methodHandles_zero.cpp
+@@ -143,12 +143,25 @@ int MethodHandles::method_handle_entry_invokeBasic(Method* method, intptr_t UNUS
+ 
+ int MethodHandles::method_handle_entry_linkToStaticOrSpecial(Method* method, intptr_t UNUSED, TRAPS) {
+ 
++  JavaThread *thread = THREAD;
++
+   // Pop appendix argument from stack. This is a MemberName which we resolve to the
+   // target method.
+   oop vmentry = popFromStack(THREAD);
+ 
+   Method* vmtarget = (Method*) java_lang_invoke_MemberName::vmtarget(vmentry);
+ 
++  if (!vmtarget->is_static()) {
++    // Nobody has looked at the receiver: the forms of handles leave that to the call.
++    InterpreterFrame *frame = thread->top_zero_frame()->as_interpreter_frame();
++    intptr_t* topOfStack = frame->interpreter_state()->stack();
++    int numArgs = vmtarget->size_of_parameters();
++    if (STACK_OBJECT(-numArgs) == nullptr) {
++      throw_NPE(THREAD);
++      return 0;
++    }
++  }
++
+   invoke_target(vmtarget, THREAD);
+ 
+   return 0;

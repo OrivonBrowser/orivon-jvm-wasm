@@ -13,5 +13,7 @@ public class Keys {
                 System.out.println(c.getSimpleName() + " " + f.getName() + " " + f.getInt(null));
             }
         }
+        // The two that have no constant.
+        for (int button = 4; button <= 5; button++) System.out.println("InputEvent BUTTON" + button + "_DOWN_MASK " + InputEvent.getMaskForButton(button));
     }
 }

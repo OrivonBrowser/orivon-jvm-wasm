@@ -1,0 +1,16 @@
+diff --git a/src/jdk.security.auth/share/classes/com/sun/security/auth/module/UnixSystem.java b/src/jdk.security.auth/share/classes/com/sun/security/auth/module/UnixSystem.java
+index c0e47fa..c61446d 100644
+--- a/src/jdk.security.auth/share/classes/com/sun/security/auth/module/UnixSystem.java
++++ b/src/jdk.security.auth/share/classes/com/sun/security/auth/module/UnixSystem.java
+@@ -80,8 +80,9 @@ public class UnixSystem {
+             = (ValueLayout.OfByte) LINKER.canonicalLayouts().get("char");
+     private static final ValueLayout.OfInt C_INT
+             = (ValueLayout.OfInt) LINKER.canonicalLayouts().get("int");
+-    private static final ValueLayout.OfLong C_LONG
+-            = (ValueLayout.OfLong) LINKER.canonicalLayouts().get("long");
++    // An int where a C long has 32 bits.
++    private static final ValueLayout C_LONG
++            = (ValueLayout) LINKER.canonicalLayouts().get("long");
+     private static final AddressLayout C_POINTER
+             = ((AddressLayout) LINKER.canonicalLayouts().get("void*"))
+             .withTargetLayout(MemoryLayout.sequenceLayout(java.lang.Long.MAX_VALUE, C_CHAR));

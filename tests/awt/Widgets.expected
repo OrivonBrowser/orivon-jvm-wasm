@@ -1,0 +1,53 @@
+extra buttons: true
+-- several rows
+many: item 0 change=1
+0: many=[0] single=[] choice=red
+many: item 1 change=1
+1: many=[0, 1] single=[] choice=red
+many: item 1 change=2
+1 again: many=[0] single=[] choice=red
+many: item 2 change=1
+many: action row 2
+2 twice: many=[0] single=[] choice=red
+-- several rows by the keyboard
+down: many=[0] single=[] choice=red
+many: item 3 change=1
+space: many=[0, 3] single=[] choice=red
+many: item 3 change=2
+space again: many=[0] single=[] choice=red
+by the program: many=[0, 7] single=[] choice=red
+-- one row
+single: item 1 change=1
+1: many=[0, 7] single=[1] choice=red
+single: item 1 change=1
+1 again: many=[0, 7] single=[1] choice=red
+single: item 2 change=1
+single: action one 2
+2 twice: many=[0, 7] single=[2] choice=red
+single: item 1 change=1
+up: many=[0, 7] single=[1] choice=red
+single: action one 1
+-- a choice
+escape: many=[0, 7] single=[1] choice=red
+choice: item green change=1
+down: many=[0, 7] single=[1] choice=green
+choice: item blue change=1
+down: many=[0, 7] single=[1] choice=blue
+choice: item red change=1
+at the end: many=[0, 7] single=[1] choice=red
+choice: item blue change=1
+up: many=[0, 7] single=[1] choice=blue
+-- a scroll pane
+first: position=0,0 child=0,0 unit=1
+pane: down to 3
+pane: down to 6
+two notches: position=0,6 child=0,-6 unit=1
+pane: down to 3
+one back: position=0,3 child=0,-3 unit=1
+pane: right to 30
+pane: down to 50
+setScrollPosition: position=30,50 child=-30,-50 unit=1
+pane: down to 80
+a notch of 10: position=30,80 child=-30,-80 unit=10
+a notch that is off: position=30,80 child=-30,-80 unit=10
+room for the bars: true, viewport: true, the end: true

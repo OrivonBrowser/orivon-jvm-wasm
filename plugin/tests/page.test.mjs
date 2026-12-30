@@ -27,7 +27,7 @@ test('no code: the console page starts the jar and shows what it prints, and tak
     const said = text.split('\n')
     // The first start's own lines, before what it starts itself says.
     const args = said.slice(0, said.findIndex((line) => line.startsWith('@env '))).map((line) => line.slice(5))
-    assert.deepEqual(args, [`${HOME}/bin/java`, '-XX:+UseSerialGC', '-Xmx512m', '-Xss1m', '-XX:-UsePerfData', '-Dstandin.stdin=1', '-Dstandin.spawn=1', '-jar', 'app.jar', '-hello'], text)
+    assert.deepEqual(args, [`${HOME}/bin/java`, '-Xmx512m', '-Xss1m', '-XX:-UsePerfData', '-Dstandin.stdin=1', '-Dstandin.spawn=1', '-jar', 'app.jar', '-hello'], text)
     assert.ok(said.includes(`@env JAVA_HOME=${HOME}`), text)
     assert.ok(said.includes('@env PWD=/orivon/app'), text)
     assert.ok(said.includes('@cwd /orivon/app'), text)
@@ -78,6 +78,22 @@ test('no code: what a program prints is text, a letter at a time too, and the pa
     assert.match(status, /x{99}<b>x{99}\n/)
     assert.ok(text.includes('x'.repeat(99)))
     assert.ok(pieces < 30, `${String(pieces)} pieces`)
+  } finally {
+    await close()
+  }
+})
+
+test('no code: in a browser that is not Orivon the page says that Java needs it', async () => {
+  const root = project({}, { 'orivon-jvm': { jar: 'app.jar' } })
+  appJar(root)
+  const made = build(root)
+  assert.equal(made.code, 0, made.text)
+  // What the visitor gets after "Continue in this browser": the page's own script, with nothing of Orivon.
+  const { page, lines, close } = await open(join(root, 'dist'), { orivon: false })
+  try {
+    await page.waitForFunction(() => document.getElementById('status')?.className === 'failed', undefined, { timeout: 60_000 })
+    assert.equal(await page.locator('#status').innerText(), 'Java was not started: it needs Orivon. This browser gives a site no sockets and no files.')
+    assert.deepEqual(lines.filter((line) => line.startsWith('pageerror')), [])
   } finally {
     await close()
   }

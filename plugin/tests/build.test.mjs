@@ -104,7 +104,7 @@ test('code that starts java: jars named in code and on a Class-Path are shipped'
   const bundle = readdirSync(join(root, 'dist')).find((name) => /^main\..*\.js$/.test(name))
   const text = readFileSync(join(root, 'dist', bundle), 'utf8')
   assert.match(text, /orivon-jvm-wasm\/java\.wasm/)
-  assert.match(text, /UseSerialGC/)
+  assert.match(text, /-Xmx512m/)
 })
 
 test('a jar that cannot work is a problem that names what', () => {

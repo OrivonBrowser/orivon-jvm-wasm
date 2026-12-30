@@ -1,0 +1,4 @@
+at Dump.inner(Dump.java:5)
+- locked <ADDRESS> (a java.lang.Class for Dump)
+at Dump.middle(Dump.java:4)
+at Dump.outer(Dump.java:3)

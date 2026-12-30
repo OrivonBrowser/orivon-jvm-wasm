@@ -1,0 +1,21 @@
+diff --git a/src/hotspot/share/gc/shared/gcArguments.cpp b/src/hotspot/share/gc/shared/gcArguments.cpp
+index ec3d758..4c53ace 100644
+--- a/src/hotspot/share/gc/shared/gcArguments.cpp
++++ b/src/hotspot/share/gc/shared/gcArguments.cpp
+@@ -107,6 +107,16 @@ void GCArguments::set_heap_size() {
+       reasonable_max = MIN2(reasonable_max, ErgoHeapSizeLimit);
+     }
+ 
++#ifdef __orivon__
++    // The heap is taken whole at the start: there is no memory that is reserved
++    // and not there, and a tab holds 8 GB for all its programs. A quarter of
++    // the 4 GB each of them could address is too much for a Java that starts
++    // others, which are not told how much.
++    if (!has_ram_limit) {
++      reasonable_max = MIN2(reasonable_max, 512 * M);
++    }
++#endif
++
+     reasonable_max = limit_heap_by_allocatable_memory(reasonable_max);
+ 
+     if (!FLAG_IS_DEFAULT(InitialHeapSize)) {

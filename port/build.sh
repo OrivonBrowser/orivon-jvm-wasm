@@ -16,12 +16,13 @@
 #   LIBFFI    libffi prefix (include/, lib/libffi.a); without it, the kit's own
 #   BUILD_CC / BUILD_CXX  native C/C++ compilers for build tools
 #   JVM_PORT_LDFLAGS  link settings for the java launcher
+#   DEBUG_LEVEL  release, or fastdebug: HotSpot with its own checks (assert, the verifiers), which has its own BUILDDIR (JV_ROOT/build-fastdebug)
 #
 # usage: build.sh [host|configure|javafx|make <targets...>|all]
 set -euo pipefail
 
 if [[ -n "${JV_ROOT:-}" ]]; then
-  : "${JDKSRC:=$JV_ROOT/jdksrc}" "${BUILDDIR:=$JV_ROOT/build$([[ ${ORIVON_BUILD:-eh} == eh ]] || echo "-$ORIVON_BUILD")}" "${BOOTJDK:=$JV_ROOT/bootjdk}" "${HOSTBUILDDIR:=$JV_ROOT/host}"
+  : "${JDKSRC:=$JV_ROOT/jdksrc}" "${BUILDDIR:=$JV_ROOT/build$([[ ${ORIVON_BUILD:-eh} == eh ]] || echo "-$ORIVON_BUILD")$([[ ${DEBUG_LEVEL:-release} == release ]] || echo "-$DEBUG_LEVEL")}" "${BOOTJDK:=$JV_ROOT/bootjdk}" "${HOSTBUILDDIR:=$JV_ROOT/host}"
 fi
 : "${JDKSRC:?}" "${BOOTJDK:?}"
 if [[ -z "${BUILD_JDK:-}" ]]; then
@@ -54,6 +55,10 @@ else
   # and each thread that starts makes an object for every one of them.
   table+=" -Wl,--no-export-dynamic -Wl,--export-if-defined=__cpp_exception -Wl,--export-if-defined=__c_longjmp -Wl,--export-if-defined=__sig_call_on"
 fi
+# Calls through libffi go to jit/wasmJitCalls.cpp.
+table+=" -Wl,--wrap=wasix_call_dynamic"
+# And what waits for every thread, to wasmJitHost.cpp, which sees to it that they are heard.
+table+=" -Wl,--wrap=wasix_closure_allocate -Wl,--wrap=wasix_closure_prepare -Wl,--wrap=wasix_closure_free"
 export JVM_PORT_LDFLAGS="${JVM_PORT_LDFLAGS:--O2 -Wl,-z,stack-size=8388608 -Wl,--max-memory=4294967296 $table}"
 
 # Shared by the host and wasm builds so their release strings match, and
@@ -119,6 +124,7 @@ do_configure() {
     --with-extra-cflags="$own" \
     --with-extra-cxxflags="$own" \
     --with-extra-ldflags=-pthread \
+    --with-debug-level="${DEBUG_LEVEL:-release}" \
     CC=orivon-cc CXX=orivon-c++ AR=orivon-ar \
     NM=orivon-nm OBJDUMP=orivon-objdump STRIP=true OBJCOPY=true \
     BUILD_CC="$BUILD_CC" BUILD_CXX="$BUILD_CXX"

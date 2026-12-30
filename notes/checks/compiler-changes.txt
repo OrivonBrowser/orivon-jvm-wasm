@@ -1,0 +1,220 @@
+Changes on purpose in the compiler (scripts/mutate.py) that no test noticed, and why. The line numbers are those of the sources of 29 December 2026.
+same: nothing a program can see changes. slower: the answers are right and take longer. not reached: no test gets there, and why. HOLE: a test could notice it and none does. OPEN: not looked into.
+"same" and "slower" were found by reading, and each change was also run against the tests that get there within the time given.
+500 noticed; not noticed: 91 slower, 79 same, 35 not reached, 5 HOLE, 5 OPEN
+
+OPEN           820 wasmJit.cpp:2539 object_store [left out] before_store(address, objArrayOopDesc::base_offset_in_bytes()) => (left out) -- not looked into
+OPEN          1157 wasmJit.cpp:3278 inline_method [left out] _return_stored = return_stored => (left out) -- not looked into
+OPEN          1201 wasmJit.cpp:3391 inline_invoke [operand] !is_small(callee) => false -- not looked into
+OPEN          1265 wasmJit.cpp:3646 monitor [instruction] op_i32_and => op_i32_or -- not looked into
+OPEN          1293 wasmJit.cpp:3684 return_value [left out] leave_if() => (left out) -- not looked into
+HOLE           161 wasmJit.cpp:582 allocated [operand] object != nullptr => true -- needs a redefinition while an allocation throws
+HOLE           954 wasmJit.cpp:2836 inline_call [operand] entry->is_volatile() => false -- an ordinary load where a volatile one belongs: x86 and this engine keep the order, ARM may not
+HOLE          1048 wasmJit.cpp:3032 call_target [left out] memset((void*) cache, 0, sizeof(WasmCallCache)) => (left out) -- needs memory that was a cache of the same call before
+HOLE          1081 wasmJit.cpp:3130 seen_class [operand] !lives_as_long(klass, _method) => false -- needs another class at the address of one that was unloaded, in code that outlives it
+HOLE          1494 wasmJit.cpp:4415 has_free_slot [left out] warning("%d methods and loops are compiled, and there is no place for  => (left out) -- a warning on standard error, which run.sh does not compare; seen by hand
+not reached     26 wasmJit.cpp:177 initialize [left out] warning("Hot methods are compiled with the serial, parallel and G1 col => (left out) -- a collector other than the three is needed, and this build has none that starts
+not reached     27 wasmJit.cpp:178 initialize [left out] FLAG_SET_ERGO(UseWasmJIT, false) => (left out) -- a collector other than the three is needed, and this build has none that starts
+not reached     39 wasmJit.cpp:246 handle_target [operand] !target->is_static() => true -- no test gets a linkToStatic to jit_call_any; compiled code reads the target itself
+not reached     40 wasmJit.cpp:246 handle_target [operand] stack[1 + target->size_of_parameters()] == 0 => true -- no test gets a linkToStatic to jit_call_any; compiled code reads the target itself
+not reached     41 wasmJit.cpp:246 handle_target [condition] !target->is_static() && stack[1 + target->size_of_parameters()] == 0 => !(!target->is_static() && stack[1 + targ -- no test gets a linkToStatic to jit_call_any; compiled code reads the target itself
+not reached     47 wasmJit.cpp:290 native_get_referent [operand] reference == nullptr => false -- a guard for what the compiler itself never does
+not reached     72 wasmJit.cpp:347 native_clone [operand] object == nullptr => false -- Java looks for null before it calls the native
+not reached     89 wasmJit.cpp:416 jit_call_any [condition] callee->is_old() => !(callee->is_old()) -- compiled code is left at the safepoint of a redefinition, before it can call an old method
+not reached    112 wasmJit.cpp:416 jit_call_any [left out] callee = callee->get_new_method() => (left out) -- compiled code is left at the safepoint of a redefinition, before it can call an old method
+not reached    121 wasmJit.cpp:447 call_native [left out] callee = callee->get_new_method() => (left out) -- compiled code is left at the safepoint of a redefinition, before it can call an old method
+not reached    281 wasmJit.cpp:1275 label_depth [left out] fail("no such label") => (left out) -- a guard for what the compiler itself never does
+not reached    455 wasmJit.cpp:1762 find_blocks [boundary] length <= 0 => length < 0 -- a guard for what the compiler itself never does
+not reached    776 wasmJit.cpp:2387 check_index [boundary] length < 0 => length <= 0 -- the local 0 is the frame, so no length is there
+not reached    871 wasmJit.cpp:2692 inline_unsafe [operand] wasm_orders_weakly => false -- WasmWeakMemory with loadFence: x86 orders loads itself
+not reached   1173 wasmJit.cpp:3315 inline_path [boundary] target <= bci => target < bci -- a branch to itself with nothing on the stack is an endless loop
+not reached   1427 wasmJit.cpp:4055 finish_method [left out] fail("too many variables") => (left out) -- a guard for what the compiler itself never does
+not reached   1485 wasmJit.cpp:4411 has_free_slot [boundary] entry_count < max_entries => entry_count <= max_entries -- one more of what is counted: only the limit moves
+not reached   1488 wasmJit.cpp:4413 has_free_slot [operand] ripe == ripening => true -- one more of what is counted: only the limit moves
+not reached   1500 wasmJit.cpp:4443 after_safepoint [boundary] count - from <= released_size / 2 => count - from < released_size / 2 -- one more of what is counted: only the limit moves
+not reached   1531 wasmJit.cpp:4485 no_room [condition] os::javaTimeNanos() < no_room_until => !(os::javaTimeNanos() < no_room_until) -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1532 wasmJit.cpp:4486 no_room [left out] no_room_until = 0 => (left out) -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1533 wasmJit.cpp:4490 found_no_room [left out] no_room_until = os::javaTimeNanos() + NANOSECS_PER_SEC => (left out) -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1565 wasmJit.cpp:4574 install [operand] index <= 0 => false -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1567 wasmJit.cpp:4574 install [operand] no_room() => false -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1579 wasmJit.cpp:4596 install [condition] entry->index != index => !(entry->index != index) -- needs a module that the engine refuses, or two threads that compile one method at once
+not reached   1583 wasmJit.cpp:4602 install [left out] release_slot(slot) => (left out) -- needs a module that the engine refuses, or two threads that compile one method at once
+not reached   1592 wasmJit.cpp:4631 fill_slots [operand] WasmJitHost::fill(table_start + thread_slots, slots - thread_slots, (v => true -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1595 wasmJit.cpp:4634 fill_slots [left out] found_no_room() => (left out) -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1600 wasmJit.cpp:4656 call_far [operand] !has_slot(index) => false -- needs an engine without memory (tests/jit/no-room.cjs in Node, by hand)
+not reached   1605 wasmJit.cpp:4674 compile [operand] entry != nullptr => true -- needs a module that the engine refuses, or two threads that compile one method at once
+not reached   1606 wasmJit.cpp:4674 compile [operand] entry->index != 0 => true -- needs a module that the engine refuses, or two threads that compile one method at once
+not reached   1610 wasmJit.cpp:4678 compile [operand] JvmtiExport::can_post_interpreter_events() => false -- needs a debugger (tests/debugger)
+not reached   1734 stack_zero.cpp:177 run_elsewhere [operand] _segment_count < most_segments => true -- needs 2,000 parts of a stack, or an engine that cannot switch
+not reached   1737 stack_zero.cpp:177 run_elsewhere [boundary] base >= end + 64 * K => base > end + 64 * K -- needs 2,000 parts of a stack, or an engine that cannot switch
+not reached   1764 stack_zero.cpp:211 run_elsewhere [left out] *link = segment->older => (left out) -- needs 2,000 parts of a stack, or an engine that cannot switch
+slower          15 wasmJit.cpp:161 task [left out] ticks = ticks + 1 => (left out) -- when a loop leaves its code for the engine's better one
+slower          30 wasmJit.cpp:204 jit_safepoint [operand] last_tick.stayed == 0 => false -- when a loop leaves its code for the engine's better one
+slower          31 wasmJit.cpp:204 jit_safepoint [operand] !is_power_of_2(last_tick.stayed) => false -- when a loop leaves its code for the engine's better one
+slower          35 wasmJit.cpp:201 jit_safepoint [left out] last_tick.entry = entry => (left out) -- when a loop leaves its code for the engine's better one
+slower          37 wasmJit.cpp:203 jit_safepoint [left out] last_tick.stayed = same ? last_tick.stayed + 1 : 0 => (left out) -- when a loop leaves its code for the engine's better one
+slower          83 wasmJit.cpp:401 jit_call_any [condition] target != nullptr => !(target != nullptr) -- the interpreter does it
+slower          95 wasmJit.cpp:419 jit_call_any [boundary] entry->exits < WasmJITRecompileExits => entry->exits <= WasmJITRecompileExits -- the interpreter does it
+slower          98 wasmJit.cpp:422 jit_call_any [operand] !stack->extend(words) => true -- the interpreter does it
+slower         103 wasmJit.cpp:429 jit_call_any [operand] entry == nullptr => true -- the interpreter does it
+slower         106 wasmJit.cpp:429 jit_call_any [boundary] ++*callee->wasm_calls_addr() >= WasmJITCallThreshold => ++*callee->wasm_calls_addr() > WasmJITCa -- the interpreter does it
+slower         124 wasmJit.cpp:467 jit_finish_call [condition] method->wasm_entries()->exits >= WasmJITRecompileExits => !(method->wasm_entries()->exits >= WasmJ -- code that leaves often is asked for again later, or by another way
+slower         151 wasmJit.cpp:552 jit_find_interface [condition] (AtomicAccess::load(own) == 0 || ++interfaces.misses % 16 == 0) && liv => !((AtomicAccess::load(own) == 0 || ++int -- the search is made again
+slower         153 wasmJit.cpp:538 jit_find_interface [left out] interfaces.unloads = WasmJit::unloads() => (left out) -- the search is made again
+slower         194 wasmJit.cpp:649 jit_arraycopy [boundary] size > 2 * K => size >= 2 * K -- which of two copies is taken
+slower         287 wasmJit.cpp:1297 is_used [operand] _stack[i].index == local => true -- one copy more between two variables of the engine
+slower         290 wasmJit.cpp:1307 push [condition] is_used(local) => !(is_used(local)) -- one copy more between two variables of the engine
+slower         365 wasmJit.cpp:1503 array_variable [condition] v.kind != Value::local || v.type != A => !(v.kind != Value::local || v.type != A) -- a null check, a length or a variable is read again, or once more than needed
+slower         368 wasmJit.cpp:1519 set_length [condition] is_used(local) => !(is_used(local)) -- one copy more between two variables of the engine
+slower         387 wasmJit.cpp:1557 load_lengths [left out] object = temp(A) => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         394 wasmJit.cpp:1585 load_local [condition] is_used(local) => !(is_used(local)) -- one copy more between two variables of the engine
+slower         397 wasmJit.cpp:1592 load_local [left out] _available |= bit(id) => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         423 wasmJit.cpp:1650 leave [condition] count => !(count) -- how soon a method is compiled again
+slower         444 wasmJit.cpp:1684 is_not_null [left out] _stack[i].non_null = true => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         458 wasmJit.cpp:1772 find_blocks [operand] c == Bytecodes::_fstore => false -- a null check, a length or a variable is read again, or once more than needed
+slower         461 wasmJit.cpp:1773 find_blocks [operand] c == Bytecodes::_dstore => false -- a null check, a length or a variable is read again, or once more than needed
+slower         467 wasmJit.cpp:1775 find_blocks [operand] c == Bytecodes::_fstore_0 => false -- a null check, a length or a variable is read again, or once more than needed
+slower         470 wasmJit.cpp:1775 find_blocks [condition] slot == 0 || c == Bytecodes::_istore_0 || c == Bytecodes::_lstore_0 || => !(slot == 0 || c == Bytecodes::_istore_0 -- a null check, a length or a variable is read again, or once more than needed
+slower         557 wasmJit.cpp:1966 solve [operand] !is_back(_order[i], successors[j]) => true -- more is loaded at the head of a loop, or a guess is a worse one
+slower         568 wasmJit.cpp:1962 solve [left out] b.out = out => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         578 wasmJit.cpp:1999 solve [left out] solve(&Block::lengths) => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         602 wasmJit.cpp:2052 finish_block [boundary] _bci < block.end => _bci <= block.end -- a null check, a length or a variable is read again, or once more than needed
+slower         614 wasmJit.cpp:2044 finish_block [left out] block.vars.use = _gen_use => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         617 wasmJit.cpp:2047 finish_block [left out] block.lengths.use = _lengths_use => (left out) -- a null check, a length or a variable is read again, or once more than needed
+slower         714 wasmJit.cpp:2260 emit_cases [boundary] count >= 4 => count > 4 -- the other form of a switch
+slower         716 wasmJit.cpp:2260 emit_cases [boundary] span <= 3 * (int64_t) count + 8 => span < 3 * (int64_t) count + 8 -- the other form of a switch
+slower         874 wasmJit.cpp:2698 inline_unsafe [operand] !is_put => true -- a small method is not copied into its caller, or another guess is made
+slower         934 wasmJit.cpp:2809 inline_call [operand] callee->is_native() => false -- a small method is not copied into its caller, or another guess is made
+slower         937 wasmJit.cpp:2809 inline_call [condition] callee->is_native() || callee->is_abstract() || callee->is_synchronize => !(callee->is_native() || callee->is_abst -- a small method is not copied into its caller, or another guess is made
+slower         946 wasmJit.cpp:2827 inline_call [operand] callee->code_size() == 5 => true -- a small method is not copied into its caller, or another guess is made
+slower         951 wasmJit.cpp:2831 inline_call [operand] third != Bytecodes::_return => true -- a small method is not copied into its caller, or another guess is made
+slower         961 wasmJit.cpp:2852 implements_check [operand] !entry->is_forced_virtual() => false -- a small method is not copied into its caller, or another guess is made
+slower         986 wasmJit.cpp:2887 invoke [left out] likely = klass == nullptr ? nullptr : seen_target(entry, klass) => (left out) -- a small method is not copied into its caller, or another guess is made
+slower        1015 wasmJit.cpp:2951 invoke_linked [operand] id == vmIntrinsics::_linkToSpecial => false -- a small method is not copied into its caller, or another guess is made
+slower        1039 wasmJit.cpp:3009 call_target [boundary] vtable_index >= 0 => vtable_index > 0 -- what is no recursion is asked whether it is one
+slower        1040 wasmJit.cpp:3009 call_target [operand] _entry->bci == 0 => true -- what is no recursion is asked whether it is one
+slower        1042 wasmJit.cpp:3010 call_target [operand] _method->vtable_index() == vtable_index => true -- what is no recursion is asked whether it is one
+slower        1055 wasmJit.cpp:3097 is_small [operand] callee->is_native() => false -- a small method is not copied into its caller, or another guess is made
+slower        1061 wasmJit.cpp:3098 is_small [boundary] callee->code_size() > max_inline_size => callee->code_size() >= max_inline_size -- a small method is not copied into its caller, or another guess is made
+slower        1064 wasmJit.cpp:3102 is_small [operand] callee->constants()->cache() == nullptr => false -- a small method is not copied into its caller, or another guess is made
+slower        1070 wasmJit.cpp:3104 is_small [operand] holder->super() == nullptr => true -- a small method is not copied into its caller, or another guess is made
+slower        1073 wasmJit.cpp:3114 declared_target [condition] klass->is_interface() => !(klass->is_interface()) -- a small method is not copied into its caller, or another guess is made
+slower        1077 wasmJit.cpp:3115 declared_target [condition] !klass->is_instance_klass() || vtable_index >= klass->vtable_length() => !(!klass->is_instance_klass() || vtable_ -- a small method is not copied into its caller, or another guess is made
+slower        1084 wasmJit.cpp:3139 seen_target [condition] entry->is_vfinal() => !(entry->is_vfinal()) -- a small method is not copied into its caller, or another guess is made
+slower        1086 wasmJit.cpp:3146 inline_small [operand] _inline_total > max_inline_total => false -- a small method is not copied into its caller, or another guess is made
+slower        1189 wasmJit.cpp:3333 inline_path [left out] _depth = depth => (left out) -- more is loaded at the head of a loop, or a guess is a worse one
+slower        1198 wasmJit.cpp:3385 inline_invoke [condition] is_virtual(c, entry) => !(is_virtual(c, entry)) -- more is loaded at the head of a loop, or a guess is a worse one
+slower        1209 wasmJit.cpp:3388 inline_invoke [left out] klass = nullptr => (left out) -- more is loaded at the head of a loop, or a guess is a worse one
+slower        1212 wasmJit.cpp:3416 allocate [instruction] op_i32_gt_u => op_i32_ge_u -- the memory of the thread counts as used up one object sooner
+slower        1285 wasmJit.cpp:3686 return_value [operand] wasm_orders_weakly => true -- a barrier that x86 does not need
+slower        1475 wasmJit.cpp:4397 has_free_slot [operand] ripe != ripening => true -- a place is free a safepoint later or sooner than asked
+slower        1477 wasmJit.cpp:4397 has_free_slot [boundary] safepoints >= ripe_at => safepoints > ripe_at -- a place is free a safepoint later or sooner than asked
+slower        1480 wasmJit.cpp:4405 has_free_slot [operand] released_count != ripe => true -- a place is free a safepoint later or sooner than asked
+slower        1482 wasmJit.cpp:4411 has_free_slot [operand] free_count > 0 => false -- a place is free a safepoint later or sooner than asked
+slower        1518 wasmJit.cpp:4441 after_safepoint [left out] taken_back = count => (left out) -- which modules the engine keeps, and when they are made one
+slower        1519 wasmJit.cpp:4452 after_safepoint [left out] alone[block] = 0 => (left out) -- which modules the engine keeps, and when they are made one
+slower        1525 wasmJit.cpp:4471 after_safepoint [left out] memset(installed, 0, sizeof(installed)) => (left out) -- which modules the engine keeps, and when they are made one
+slower        1526 wasmJit.cpp:4472 after_safepoint [left out] memset(whole, 0, sizeof(whole)) => (left out) -- which modules the engine keeps, and when they are made one
+slower        1527 wasmJit.cpp:4473 after_safepoint [left out] memset(alone, 0, sizeof(alone)) => (left out) -- which modules the engine keeps, and when they are made one
+slower        1528 wasmJit.cpp:4474 after_safepoint [left out] untidy = false => (left out) -- which modules the engine keeps, and when they are made one
+slower        1545 wasmJit.cpp:4526 install [left out] untidy = true => (left out) -- which modules the engine keeps, and when they are made one
+slower        1548 wasmJit.cpp:4535 install_block [boundary] first + block_entries > AtomicAccess::load(&entry_count) => first + block_entries >= AtomicAccess::l -- which modules the engine keeps, and when they are made one
+slower        1551 wasmJit.cpp:4536 install_block [condition] install(first, block_entries) != install_done => !(install(first, block_entries) != insta -- which modules the engine keeps, and when they are made one
+slower        1552 wasmJit.cpp:4538 install_block [left out] alone[block] = 0 => (left out) -- which modules the engine keeps, and when they are made one
+slower        1554 wasmJit.cpp:4552 before_wait [operand] os::javaTimeNanos() - last_install < tidy_after => false -- which modules the engine keeps, and when they are made one
+slower        1557 wasmJit.cpp:4556 before_wait [condition] ((uint32_t*) installed)[block] == 0 => !(((uint32_t*) installed)[block] == 0) -- which modules the engine keeps, and when they are made one
+slower        1559 wasmJit.cpp:4558 before_wait [boundary] alone[block] < most_alone => alone[block] <= most_alone -- which modules the engine keeps, and when they are made one
+slower        1560 wasmJit.cpp:4558 before_wait [condition] alone[block] < most_alone => !(alone[block] < most_alone) -- which modules the engine keeps, and when they are made one
+slower        1563 wasmJit.cpp:4565 before_wait [left out] install_block(block) => (left out) -- which modules the engine keeps, and when they are made one
+slower        1571 wasmJit.cpp:4584 install [condition] any => !(any) -- which modules the engine keeps, and when they are made one
+slower        1574 wasmJit.cpp:4586 install [condition] done && has_bit(installed, slot) => !(done && has_bit(installed, slot)) -- which modules the engine keeps, and when they are made one
+slower        1576 wasmJit.cpp:4591 install [boundary] count < most_alone => count <= most_alone -- which modules the engine keeps, and when they are made one
+slower        1577 wasmJit.cpp:4591 install [condition] count < most_alone => !(count < most_alone) -- which modules the engine keeps, and when they are made one
+slower        1581 wasmJit.cpp:4583 install [left out] any |= has_bit(installed, i) => (left out) -- which modules the engine keeps, and when they are made one
+slower        1617 wasmJit.cpp:4687 compile [operand] first->bci == 0 => true -- the order of a list, a name for a profiler, or one more try to compile
+slower        1627 wasmJit.cpp:4684 compile [left out] entry->method = method => (left out) -- the order of a list, a name for a profiler, or one more try to compile
+slower        1630 wasmJit.cpp:4691 compile [left out] entry->next = first => (left out) -- the order of a list, a name for a profiler, or one more try to compile
+slower        1632 wasmJit.cpp:4702 compile [left out] entry->exits = entry->compiles < 4 ? 0 : (int) -MIN2((jlong) WasmJITRe => (left out) -- the order of a list, a name for a profiler, or one more try to compile
+slower        1637 wasmJit.cpp:4710 compile [left out] entry->exits = min_jint => (left out) -- the order of a list, a name for a profiler, or one more try to compile
+slower        1643 wasmJit.cpp:4727 enter [boundary] ++*method->wasm_calls_addr() < WasmJITCallThreshold => ++*method->wasm_calls_addr() <= WasmJITC -- the order of a list, a name for a profiler, or one more try to compile
+slower        1647 wasmJit.cpp:4732 enter [boundary] entry->exits >= WasmJITRecompileExits => entry->exits > WasmJITRecompileExits -- the order of a list, a name for a profiler, or one more try to compile
+slower        1665 wasmJit.cpp:4762 enter_loop [boundary] entry->exits >= WasmJITRecompileExits => entry->exits > WasmJITRecompileExits -- the order of a list, a name for a profiler, or one more try to compile
+same             5 wasmJit.cpp:122 finish_frames [left out] istate->set_self_link(istate) => (left out) -- a frame that was there before has the same word at that place
+same            17 wasmJit.cpp:175 initialize [operand] UseWasmJIT => true -- the option is off: only a warning would come
+same            63 wasmJit.cpp:334 native_allocate [operand] klass == nullptr => false -- desktop Java itself ends at allocateInstance(null)
+same           127 wasmJit.cpp:462 jit_finish_call [left out] istate->set_prev_link(nullptr) => (left out) -- nobody reads it before it is written
+same           140 wasmJit.cpp:506 interface_target [operand] found != nullptr => true -- an interface that extends another is not there without it
+same           160 wasmJit.cpp:573 take_result [left out] thread->set_vm_result_oop(nullptr) => (left out) -- the next result is written over it
+same           172 wasmJit.cpp:621 jit_is_subtype [condition] !super->can_be_primary_super() => !(!super->can_be_primary_super()) -- the cache holds a class that is a superclass all the same
+same           175 wasmJit.cpp:630 jit_arraycopy [operand] to == nullptr => false -- address 0 can be read in WebAssembly, and what is there is no class
+same           204 wasmJit.cpp:672 jit_lock_method [left out] istate->set_stack(istate->stack_base() - 1) => (left out) -- nobody reads the expression stack at the entry of a method
+same           213 wasmJit.cpp:704 jit_monitorenter [condition] lock->obj() == lockee => !(lock->obj() == lockee) -- another of the free places for a lock, or its memory asked for a word sooner
+same           215 wasmJit.cpp:712 jit_monitorenter [boundary] stack->available_words() < words => stack->available_words() <= words -- another of the free places for a lock, or its memory asked for a word sooner
+same           223 wasmJit.cpp:718 jit_monitorenter [left out] stack->alloc(words * wordSize) => (left out) -- the frame was completed, and the end of its stack set, before
+same           229 wasmJit.cpp:727 jit_monitorenter [left out] VM_CALL(thread, InterpreterRuntime::monitorenter(thread, entry)) => (left out) -- the frame was completed, and the end of its stack set, before
+same           231 wasmJit.cpp:731 jit_monitorenter [left out] istate->set_stack(istate->stack() + 1) => (left out) -- the interpreter goes on with one slot more on the stack, which goes with the frame
+same           235 wasmJit.cpp:784 ~List [left out] os::free(_data) => (left out) -- memory is not given back, or was empty before
+same           242 wasmJit.cpp:806 fill [left out] _length = 0 => (left out) -- memory is not given back, or was empty before
+same           244 wasmJit.cpp:812 give_away [left out] _length = _capacity = 0 => (left out) -- memory is not given back, or was empty before
+same           268 wasmJit.cpp:1125 check_allocated [instruction] op_i32_ne => op_i32_eq -- the interpreter finds the exception by itself
+same           273 wasmJit.cpp:1231 ~WasmCompiler [left out] os::free(_blocks) => (left out) -- memory is not given back, or was empty before
+same           274 wasmJit.cpp:1245 WasmCompiler [left out] _temps_used[i] = 0 => (left out) -- memory is not given back, or was empty before
+same           310 wasmJit.cpp:1377 settle [left out] v.kind = Value::local => (left out) -- who reads the value next takes it from where it was, which is as good
+same           322 wasmJit.cpp:1416 after_safepoint [operand] v.kind == Value::local => true -- who reads the value next takes it from where it was, which is as good
+same           349 wasmJit.cpp:1453 forget [left out] _killed |= bit(id) => (left out) -- the verifier lets nobody read a place as another type than was written last
+same           354 wasmJit.cpp:1460 forget [left out] id = _java_local[(slot - 1) * type_count + t] => (left out) -- the verifier lets nobody read a place as another type than was written last
+same           357 wasmJit.cpp:1464 forget [left out] _dirty &= ~bit(id) => (left out) -- the verifier lets nobody read a place as another type than was written last
+same           360 wasmJit.cpp:1473 forget_objects [left out] _killed |= _object_vars => (left out) -- the verifier lets nobody read a place as another type than was written last
+same           403 wasmJit.cpp:1619 store_local [operand] _stack[i].kind == Value::local => true -- who reads the value next takes it from where it was, which is as good
+same           409 wasmJit.cpp:1603 store_local [left out] v.kind = Value::local => (left out) -- who reads the value next takes it from where it was, which is as good
+same           436 wasmJit.cpp:1684 is_not_null [operand] _stack[i].kind == Value::local => true -- who reads the value next takes it from where it was, which is as good
+same           485 wasmJit.cpp:1753 find_blocks [left out] _own_raw.fill(_size, 0) => (left out) -- the list is new; its memory lies at address 0, where a write does no harm that shows
+same           488 wasmJit.cpp:1756 find_blocks [left out] _exit.fill(_size, 0) => (left out) -- the list is new; its memory lies at address 0, where a write does no harm that shows
+same           584 wasmJit.cpp:2012 start_block [left out] own = new_local(v.type) => (left out) -- who reads the value next takes it from where it was, which is as good
+same           749 wasmJit.cpp:2358 compare [instruction] op_i64_ne => op_i64_eq -- who reads the value next takes it from where it was, which is as good
+same           755 wasmJit.cpp:2359 compare [instruction] op_f32_ne => op_f32_eq -- who reads the value next takes it from where it was, which is as good
+same           761 wasmJit.cpp:2360 compare [instruction] op_f64_ne => op_f64_eq -- who reads the value next takes it from where it was, which is as good
+same           798 wasmJit.cpp:2450 before_store [instruction] op_i32_load8_u => op_i32_load8_s -- the byte is 0 or 1, or the address is below 2 GB in both
+same           802 wasmJit.cpp:2469 card_mark [instruction] op_i32_shr_u => op_i32_shr_s -- the byte is 0 or 1, or the address is below 2 GB in both
+same           829 wasmJit.cpp:2572 memory_access [instruction] op_i32_load8_s => op_i32_load8_u -- the byte is 0 or 1, or the address is below 2 GB in both
+same           989 wasmJit.cpp:2891 invoke [left out] klass = nullptr => (left out) -- who reads the value next takes it from where it was, which is as good
+same          1031 wasmJit.cpp:3041 call_target [instruction] op_i32_shr_u => op_i32_shr_s -- the byte is 0 or 1, or the address is below 2 GB in both
+same          1222 wasmJit.cpp:3453 allocate [condition] at < size => !(at < size) -- a word behind the object is made 0, which is the thread's unused memory
+same          1257 wasmJit.cpp:3600 check_cast [condition] is_test => !(is_test) -- null and 0 are the same number
+same          1316 wasmJit.cpp:3825 constant_at [left out] memcpy(&bits, &d, 8) => (left out) -- the C++ compiler may take what it likes for a value nobody set, and takes the right one
+same          1386 wasmJit.cpp:3871 instruction [operand] w >= Bytecodes::_iload => true -- the opcode behind `wide` is one of those
+same          1389 wasmJit.cpp:3871 instruction [boundary] w <= Bytecodes::_aload => w < Bytecodes::_aload -- the opcode behind `wide` is one of those
+same          1391 wasmJit.cpp:3872 instruction [operand] w >= Bytecodes::_istore => true -- the opcode behind `wide` is one of those
+same          1394 wasmJit.cpp:3872 instruction [boundary] w <= Bytecodes::_astore => w < Bytecodes::_astore -- the opcode behind `wide` is one of those
+same          1405 wasmJit.cpp:4031 finish_loop [left out] _body_at = _code.length() => (left out) -- a loop has no calls of its own number
+same          1433 wasmJit.cpp:4203 compile [operand] !find_blocks() => false -- the verdict was noted before, and ends it one step later
+same          1503 wasmJit.cpp:4450 after_safepoint [condition] ((uint32_t*) installed)[block] == 0 => !(((uint32_t*) installed)[block] == 0) -- nothing is put back a second time, or 0 places are
+same          1504 wasmJit.cpp:4454 after_safepoint [operand] length > 0 => true -- nothing is put back a second time, or 0 places are
+same          1509 wasmJit.cpp:4456 after_safepoint [boundary] length > 0 => length >= 0 -- nothing is put back a second time, or 0 places are
+same          1512 wasmJit.cpp:4460 after_safepoint [boundary] length > 0 => length >= 0 -- nothing is put back a second time, or 0 places are
+same          1516 wasmJit.cpp:4467 after_safepoint [boundary] AtomicAccess::load_acquire(&released_count) - from <= released_size => AtomicAccess::load_acquire(&released_cou -- nothing is put back a second time, or 0 places are
+same          1529 wasmJit.cpp:4484 no_room [condition] no_room_until == 0 => !(no_room_until == 0) -- with nothing set, the time asked for is long over
+same          1535 wasmJit.cpp:4512 install [operand] entries[i] == nullptr => false -- a place without code has no number that fits either
+same          1667 wasmJit.cpp:4766 enter_loop [operand] entry == nullptr => false -- address 0 can be read in WebAssembly, and what is there is no class
+same          1677 wasmJit.cpp:4788 release [boundary] e->index > 0 => e->index >= 0 -- an entry has a number by then
+same          1679 wasmJit.cpp:4784 release [left out] method->set_wasm_entries(nullptr) => (left out) -- the method goes with it, or memory is not given back
+same          1683 wasmJit.cpp:4790 release [left out] os::free(e->own_calls) => (left out) -- the method goes with it, or memory is not given back
+same          1686 wasmJit.cpp:4796 release [left out] os::free(e) => (left out) -- the method goes with it, or memory is not given back
+same          1688 stack_zero.cpp:40 ZeroStack [left out] _shadow_pages_size = StackOverflow::stack_shadow_zone_size() => (left out) -- nobody reads it
+same          1703 stack_zero.cpp:85 extend [condition] step != 0 => !(step != 0) -- the 96 KB kept in reserve are more than any method of 8,000 bytes takes
+same          1705 stack_zero.cpp:72 extend [left out] key = key * 31 + (frame->is_interpreter_frame() ? (uintptr_t) frame->a => (left out) -- the 96 KB kept in reserve are more than any method of 8,000 bytes takes
+same          1708 stack_zero.cpp:88 extend [left out] step = MIN2(required_words, (int) most_native_bytes / (wordSize * nati => (left out) -- the 96 KB kept in reserve are more than any method of 8,000 bytes takes
+same          1714 stack_zero.cpp:133 end_below [boundary] segment->base < place => segment->base <= place -- a part of the stack is ended later, or begun anew
+same          1720 stack_zero.cpp:130 end_below [left out] more = segment->next => (left out) -- a part of the stack is ended later, or begun anew
+same          1725 stack_zero.cpp:138 end_below [left out] segment->older = left => (left out) -- a part of the stack is ended later, or begun anew
+same          1729 stack_zero.cpp:157 release_segments [left out] _first_segment = nullptr => (left out) -- a part of the stack is ended later, or begun anew
+same          1731 stack_zero.cpp:170 run_elsewhere [operand] (here < segment->base + 1 * K || here > segment->base + most_unused) => true -- a part of the stack is ended later, or begun anew
+same          1740 stack_zero.cpp:209 run_elsewhere [condition] !done => !(!done) -- a part of the stack is ended later, or begun anew
+same          1749 stack_zero.cpp:185 run_elsewhere [left out] getcontext(&segment->own) => (left out) -- a part of the stack is ended later, or begun anew
+same          1768 stack_zero.cpp:230 invoke_elsewhere [operand] available_words() >= words => true -- the overflow is thrown a call earlier or later
+same          1778 stack_zero.cpp:254 suggest_size [left out] assert(abi_available >= 0, "available abi stack must be >= 0") => (left out) -- nobody reads it
+same          1779 stack_zero.cpp:272 handle_overflow [operand] !args_are_used => true -- a frame of the interpreter is always on top there
+same          1780 stack_zero.cpp:272 handle_overflow [operand] thread->thread_state() == _thread_in_Java => true -- a frame of the interpreter is always on top there
+same          1782 stack_zero.cpp:272 handle_overflow [operand] top->is_interpreter_frame() => true -- a frame of the interpreter is always on top there
+same          1791 stack_zero.cpp:290 handle_overflow [left out] sp = ((intptr_t *) frame) + 1 => (left out) -- a frame of the interpreter is always on top there
+same          1795 stack_zero.cpp:322 zap [left out] memset(_base, c, available_words() * wordSize) => (left out) -- nobody reads it

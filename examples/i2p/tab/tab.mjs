@@ -35,7 +35,7 @@ const say = (line) => { process.stdout.write(`${new Date().toISOString().slice(1
 // The folder as orivon.fs: the shim's own, which answers as the browser does.
 const { createRealDiskFs } = await (async () => {
   const source = join(SHIM, 'src/shim/tests/support/real-disk-fs.ts')
-  const out = join(tmpdir(), `i2p-tab-fs-${createHash('sha256').update(source).digest('hex').slice(0, 12)}.mjs`)
+  const out = join(tmpdir(), `orivon-i2p-fs-${createHash('sha256').update(source).digest('hex').slice(0, 12)}.mjs`)
   await esbuild.build({ entryPoints: [source], bundle: true, platform: 'node', format: 'esm', outfile: out, logLevel: 'error', absWorkingDir: SHIM })
   return await import(pathToFileURL(out).href)
 })()

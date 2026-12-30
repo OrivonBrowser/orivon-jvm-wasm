@@ -1,0 +1,4 @@
+a virtual method: 60000 NullPointerExceptions, 0 others, true
+an interface's method: 60000 NullPointerExceptions, 0 others, true
+a private method: 60000 NullPointerExceptions, 0 others, true
+a final method: 60000 NullPointerExceptions, 0 others, true

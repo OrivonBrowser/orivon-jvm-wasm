@@ -7,7 +7,7 @@
 # Exit: 0 the same, 1 different (seed, method and first differing round are printed), 2 could not run.
 #   FUZZ_CONFIGS="inline late"  only these sets of options (FuzzRun.CONFIGS)        FUZZ_PROPS  more options for the engine
 #   FUZZ_ONLY="lock alloc"      more of these kinds         FUZZ_REDUCE=300  make each failing program small
-#   FUZZ_SHOW=4 FUZZ_SELFTEST=1 FUZZ_STRICT=1 FUZZ_JOBS=3 FUZZ_BATCH=12 FUZZ_TIMEOUT=240 FUZZ_BUILD
+#   FUZZ_SHOW=4 FUZZ_SELFTEST=1 FUZZ_STRICT=1 FUZZ_JOBS=3 FUZZ_BATCH=12 FUZZ_TIMEOUT=240 FUZZ_HOST_TIMEOUT=120 FUZZ_BUILD
 set -uo pipefail
 S="$(cd "$(dirname "$0")" && pwd)"
 JDK="${JDK:-${DESKTOP_JAVA:?set JDK or DESKTOP_JAVA}}"
@@ -21,8 +21,8 @@ rm -rf "${B:?}"/cand* "${B:?}"/run*.out* "${B:?}"/rt/*
 "$JDK/bin/javac" -encoding UTF-8 -g -nowarn -XDsuppressNotes -Xlint:none -d "$B/rt" "$S/Rt.java" "$S/F0.java" "$S/F0First.java" "$S/Snap.java" || exit 2
 # Every answer is right too where nothing gets compiled, and then this tests the interpreter alone.
 if [ -n "${FUZZ_CMD:-}" ]; then
-  told=$(${FUZZ_CMD//\{dir\}/$B/rt} -XX:+IgnoreUnrecognizedVMOptions -XX:+PrintWasmJIT -XX:WasmJITCallThreshold=1 -version 2>&1 | grep '^wasm jit: .* bytecodes, ')
-  made=$(grep -c ' bytecodes, [1-9][0-9]* bytes, ' <<< "$told"); refused=$(grep -v ' bytecodes, [1-9][0-9]* bytes, ' <<< "$told" | grep -c .)
+  told=$(${FUZZ_CMD//\{dir\}/$B/rt} -XX:+IgnoreUnrecognizedVMOptions -XX:+PrintWasmJIT -XX:WasmJITCallThreshold=1 -version 2>&1 < /dev/null | grep -a '^wasm jit: .* bytecodes, ')
+  made=$(grep -a -c ' bytecodes, [1-9][0-9]* bytes, ' <<< "$told"); refused=$(grep -a -v ' bytecodes, [1-9][0-9]* bytes, ' <<< "$told" | grep -a -c .)
   if [ -n "$told" ]; then echo "java -version compiles $made methods, and $refused not"; [ "$made" -gt $((refused * 20)) ] || { echo "the compiler does not work" >&2; exit 2; }; fi
 fi
 # Desktop Java as the engine gets the options FuzzRun.host gives the desktop Java it is held to, or last bits of Math and some stack traces differ.

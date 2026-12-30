@@ -1,6 +1,6 @@
 {
   "name": "orivon-jvm-wasm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run a Java program, a jar nobody changed, in an Orivon web page: OpenJDK as WebAssembly and the orivon-sdk plugin that ships it",
   "license": "MIT AND GPL-2.0-only AND GPL-2.0-only WITH Classpath-exception-2.0",
   "type": "module",
@@ -24,6 +24,7 @@
     "dist",
     "source",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "LICENSE.GPL-2.0-CE",
     "SOURCE.txt",

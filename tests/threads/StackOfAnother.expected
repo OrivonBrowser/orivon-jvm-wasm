@@ -1,0 +1,9 @@
+getStackTrace 13: inner14 middle13 outer12 outer12 outer12 outer12 outer12 outer12 lambda24
+getAllStackTraces 15: inner14 middle13 outer12 outer12 outer12 outer12 outer12 outer12 lambda24 run-1
+getThreadInfo 15: inner14 middle13 outer12 outer12 outer12 outer12 outer12 outer12 lambda24 run-1
+getThreadInfo 3 3:
+dumpAllThreads 15: inner14 middle13 outer12 outer12 outer12 outer12 outer12 outer12 lambda24 run-1
+monitor java.lang.Object at depth 4 in middle
+monitor java.lang.Object at depth 5 in outer
+synchronizer java.util.concurrent.locks.ReentrantLock$NonfairSync
+deadlocked 2

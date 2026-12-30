@@ -1,0 +1,6 @@
+a loop on small: sees the new method
+called anew: 100 100
+small ended with 0
+a loop on later: sees the new method
+called anew: 100 100
+later ended with 0

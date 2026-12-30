@@ -1,0 +1,548 @@
+refused -client | Unrecognized option: -client
+refused -server | Unrecognized option: -server
+both    -d64 | Unrecognized option: -d64
+same    -Xint
+same    -Xmixed
+same    -Xbatch
+same    -Xcomp
+same    -Xshare:auto
+same    -Xshare:off
+refused -Xshare:on | Shared spaces are not supported in this VM
+same    -Xshare:dump
+same    -XX:SharedArchiveFile=app.jsa
+FAULT   -XX:ArchiveClassesAtExit=app.jsa | exit 0, desktop 0; ; left [] for ['app.jsa']; 
+FAULT   -XX:+AutoCreateSharedArchive -XX:SharedArchiveFile=app.jsa | exit 0, desktop 0; ; left [] for ['app.jsa']; 
+same    -XX:AOTCache=app.aot
+FAULT   -XX:AOTCacheOutput=app.aot | exit 0, desktop 0; ; left [] for ['app.aot']; 
+both    -Xverify:none | Unrecognized verification option: -Xverify:none
+same    -Xverify:all
+same    -Xverify:remote
+both    -noverify | Unrecognized option: -noverify
+both    -XX:-BytecodeVerificationRemote | Error: VM option 'BytecodeVerificationRemote' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+both    -XX:+BytecodeVerificationLocal | Error: VM option 'BytecodeVerificationLocal' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+same    -ea
+same    -esa
+same    -ea:Work
+same    -dsa
+both    -Xfuture | Unrecognized option: -Xfuture
+same    -Xrs
+same    -Xdiag
+same    -Xcheck:jni
+same    -Xcheck:jni -Xint
+same    -Xinternalversion
+same    -Xlog:disable
+same    -showversion
+same    --show-version
+same    -verbose:class
+same    -verbose:gc
+same    -verbose:jni
+same    -verbose:module
+same    -XshowSettings:vm
+same    -Xprof
+same    -XshowSettings:all
+both    -XX:+NoSuchFlagAnywhere | Unrecognized VM option 'NoSuchFlagAnywhere'
+same    -Xnoclassgc
+both    -XX:Flags=some.vmoptions | Unrecognized VM option 'Xmx300m'
+same    -XX:+IgnoreUnrecognizedVMOptions -XX:+NoSuchFlagAnywhere
+same    -XX:VMOptionsFile=some.vmoptions
+same    @some.args
+same    -XX:+PrintFlagsInitial
+same    -XX:+PrintFlagsFinal
+same    -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsRanges
+both    -XX:+UnlockCommercialFeatures | Unrecognized VM option 'UnlockCommercialFeatures'
+same    -XX:+PrintCommandLineFlags
+both    -XX:+PrintVMInfoAtExit | Error: VM option 'PrintVMInfoAtExit' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+same    -XX:+UnlockDiagnosticVMOptions -XX:+PrintVMInfoAtExit
+same    -XX:+UnlockDiagnosticVMOptions -XX:+LogVMOutput -XX:LogFile=vm.log
+same    -XX:+AllowRedefinitionToAddDeleteMethods
+same    -Xms64m -Xmx64m
+both    -Xms256m -Xmx128m | Error occurred during initialization of VM
+same    -Xms256m
+same    -Xmx128m -XX:+AlwaysPreTouch
+refused -Xmx2g | HeapBaseMinAddress (2147483648) or MaxHeapSize (2147483648) is too large. Sum of them must be less than or equal to maximum of size_t (4294967295)
+same    -Xmx1500m
+refused -Xmx3g | HeapBaseMinAddress (2147483648) or MaxHeapSize (3221225472) is too large. Sum of them must be less than or equal to maximum of size_t (4294967295)
+refused -Xmx4g | Invalid maximum heap size: -Xmx4g
+refused -Xmx8g | Invalid maximum heap size: -Xmx8g
+both    -Xmx1m | Error occurred during initialization of VM
+both    -Xmx | Invalid maximum heap size: -Xmx
+same    -Xmx16m
+both    -Xmxabc | Invalid maximum heap size: -Xmxabc
+same    -Xmn400m
+same    -Xmn32m
+same    -XX:NewRatio=1
+same    -XX:NewSize=16m -XX:MaxNewSize=64m
+same    -XX:MaxTenuringThreshold=0
+same    -XX:SurvivorRatio=1
+same    -XX:MaxTenuringThreshold=15
+same    -XX:MaxTenuringThreshold=16
+same    -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=50.0 -XX:MinRAMPercentage=50.0
+same    -XX:MaxRAMPercentage=75
+same    -XX:MaxHeapSize=200m -XX:InitialHeapSize=100m
+same    -XX:MaxRAM=1g
+same    -XX:MaxDirectMemorySize=16m
+same    -XX:MaxMetaspaceSize=128m
+refused -XX:MaxMetaspaceSize=2m | Error occurred during initialization of VM
+same    -XX:MetaspaceSize=64m -XX:MaxMetaspaceSize=256m
+both    -XX:PermSize=64m -XX:MaxPermSize=128m | Unrecognized VM option 'PermSize=64m'
+same    -XX:CompressedClassSpaceSize=64m
+same    -XX:ReservedCodeCacheSize=64m
+same    -XX:ReservedCodeCacheSize=512m
+same    -XX:InitialCodeCacheSize=16m
+same    -XX:+SegmentedCodeCache
+both    -Xss128k | The Java thread stack size specified is too small. Specify at least 256k
+same    -Xss256k
+same    -Xss512k
+same    -Xss2m
+same    -Xss8m
+both    -Xss1k | The Java thread stack size specified is too small. Specify at least 256k
+same    -Xss64m
+both    -Xss2g | Invalid thread stack size: -Xss2g
+same    -XX:ThreadStackSize=512
+same    -XX:VMThreadStackSize=1024
+refused -Xss1g | [1.886s][warning][os,thread] The thread stack size specified is invalid: 1572864k
+same    -XX:CompilerThreadStackSize=1024
+same    -XX:+UseLargePages
+same    -XX:+UseTransparentHugePages
+same    -XX:+UseNUMA
+same    -XX:-UseTLAB
+same    -XX:TLABSize=4k
+more    -XX:TLABSize=1m -XX:-ResizeTLAB
+refused -XX:+UseCompressedOops | Unrecognized VM option 'UseCompressedOops'
+refused -XX:-UseCompressedOops | Unrecognized VM option 'UseCompressedOops'
+same    -XX:-ResizeTLAB
+refused -XX:+UseCompressedClassPointers | Unrecognized VM option 'UseCompressedClassPointers'
+refused -XX:+UseCompactObjectHeaders | Unrecognized VM option 'UseCompactObjectHeaders'
+refused -XX:-UseCompactObjectHeaders | Unrecognized VM option 'UseCompactObjectHeaders'
+refused -XX:ObjectAlignmentInBytes=16 | Unrecognized VM option 'ObjectAlignmentInBytes=16'
+same    -XX:+AlwaysPreTouch
+same    -XX:-UseAdaptiveSizePolicy
+same    -XX:+UseStringDeduplication
+same    -XX:SoftRefLRUPolicyMSPerMB=0
+same    -XX:StringTableSize=1000003
+same    -XX:+UseContainerSupport
+same    -XX:-UseContainerSupport
+same    -XX:NativeMemoryTracking=summary
+same    -XX:NativeMemoryTracking=detail
+same    -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+PrintNMTStatistics
+same    -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20
+same    -XX:+UseSerialGC
+same    -XX:+UseParallelGC
+same    -XX:+UseParallelGC -XX:ParallelGCThreads=1
+same    -XX:+UseParallelGC -XX:ParallelGCThreads=8
+same    -XX:+UseParallelGC -Xmx64m
+both    -XX:+UseParallelOldGC | Unrecognized VM option 'UseParallelOldGC'
+same    -XX:+UseG1GC
+same    -XX:+UseG1GC -Xmx64m
+same    -XX:+UseG1GC -XX:MaxGCPauseMillis=20
+same    -XX:+UseG1GC -Xmx1500m
+same    -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:G1HeapRegionSize=16m -XX:InitiatingHeapOccupancyPercent=10
+same    -XX:+UseG1GC -XX:+UseStringDeduplication
+same    -XX:+UseG1GC -XX:ParallelGCThreads=4 -XX:ConcGCThreads=2
+same    -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC
+same    -XX:+UseG1GC -XX:+ExplicitGCInvokesConcurrent
+same    -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:G1MixedGCLiveThresholdPercent=90 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
+both    -XX:+UseZGC -XX:+ZGenerational | Unrecognized VM option 'ZGenerational'
+refused -XX:+UseZGC | Error occurred during initialization of VM
+refused -XX:+UseShenandoahGC | Error occurred during initialization of VM
+both    -XX:+UseConcMarkSweepGC | Unrecognized VM option 'UseConcMarkSweepGC'
+both    -XX:+UseParNewGC | Unrecognized VM option 'UseParNewGC'
+same    -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC
+both    -XX:+UseSerialGC -XX:+UseG1GC | Error occurred during initialization of VM
+both    -XX:+ScavengeBeforeFullGC | Unrecognized VM option 'ScavengeBeforeFullGC'
+same    -XX:GCTimeRatio=19
+same    -XX:GCTimeLimit=90 -XX:GCHeapFreeLimit=5
+same    -XX:-UseGCOverheadLimit
+same    -XX:TieredStopAtLevel=1
+same    -XX:-TieredCompilation
+same    -XX:TieredStopAtLevel=0
+same    -XX:+TieredCompilation
+same    -XX:CompileThreshold=100
+refused -XX:CICompilerCount=2 | CICompilerCount (2) cannot be greater than 0 because there are no compilers
+both    -XX:+UseJVMCICompiler | Unrecognized VM option 'UseJVMCICompiler'
+both    -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI | Unrecognized VM option 'EnableJVMCI'
+same    -XX:-UseCompiler
+same    -XX:+PrintCompilation
+same    -XX:CompileCommand=exclude,Work::deep
+same    -XX:CompileCommand=quiet
+same    -XX:+UseOnStackReplacement
+same    -XX:-UseOnStackReplacement
+same    -XX:-Inline
+refused -XX:MaxInlineLevel=15 | Unrecognized VM option 'MaxInlineLevel=15'
+refused -XX:+DoEscapeAnalysis | Unrecognized VM option 'DoEscapeAnalysis'
+refused -XX:-DoEscapeAnalysis | Unrecognized VM option 'DoEscapeAnalysis'
+refused -XX:+EliminateLocks | Unrecognized VM option 'EliminateLocks'
+both    -XX:+AggressiveOpts | Unrecognized VM option 'AggressiveOpts'
+refused -XX:+OptimizeStringConcat | Unrecognized VM option 'OptimizeStringConcat'
+both    -XX:+UseBiasedLocking | Unrecognized VM option 'UseBiasedLocking'
+both    -XX:-UseBiasedLocking | Unrecognized VM option 'UseBiasedLocking'
+more    -XX:+UseFastAccessorMethods
+both    -XX:+UseVectorizedMismatchIntrinsic | Error: VM option 'UseVectorizedMismatchIntrinsic' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+same    -XX:-StackTraceInThrowable
+same    -XX:-OmitStackTraceInFastThrow
+both    -XX:+UseAES -XX:+UseAESIntrinsics | Error: VM option 'UseAESIntrinsics' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+refused -XX:UseAVX=2 | Unrecognized VM option 'UseAVX=2'
+same    -XX:MaxJavaStackTraceDepth=5
+refused -XX:UseSSE=2 | Unrecognized VM option 'UseSSE=2'
+refused -XX:+UseSuperWord | Unrecognized VM option 'UseSuperWord'
+FAULT   -XX:+UnlockDiagnosticVMOptions -XX:+PrintAssembly | exit 0, desktop 0; '@= references true kept0' for '@= "{0x00000000e0412ff8})}'; left [] for []; OpenJDK Zero VM warning: PrintAssembly is enabled; turning on DebugNonSafepoints to gain additional output
+same    -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining
+refused -XX:LoopUnrollLimit=1 | Unrecognized VM option 'LoopUnrollLimit=1'
+same    -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints
+more    -XX:-UseWasmJIT
+more    -XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1
+same    -XX:ActiveProcessorCount=1
+same    -XX:ActiveProcessorCount=2
+same    -XX:ActiveProcessorCount=16
+same    -XX:+UseThreadPriorities
+same    -XX:ThreadPriorityPolicy=1
+both    -XX:+UseCriticalJavaThreadPriority | Error: VM option 'UseCriticalJavaThreadPriority' is experimental and must be enabled via -XX:+UnlockExperimentalVMOptions.
+same    -XX:ThreadPriorityPolicy=0
+both    -XX:GuaranteedSafepointInterval=100 | Error: VM option 'GuaranteedSafepointInterval' is diagnostic and must be enabled via -XX:+UnlockDiagnosticVMOptions.
+same    -Djdk.virtualThreadScheduler.parallelism=1
+same    -XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointInterval=10
+both    -XX:+PrintSafepointStatistics | Unrecognized VM option 'PrintSafepointStatistics'
+same    -XX:+SafepointTimeout -XX:SafepointTimeoutDelay=2000
+same    -Xloggc:gc.log
+same    -XX:+PrintGC
+both    -XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log | Unrecognized VM option 'PrintGCDateStamps'
+both    -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=10M | Unrecognized VM option 'PrintGCTimeStamps'
+same    -XX:+PrintGCDetails
+both    -XX:+PrintGCApplicationStoppedTime | Unrecognized VM option 'PrintGCApplicationStoppedTime'
+both    -XX:+PrintHeapAtGC | Unrecognized VM option 'PrintHeapAtGC'
+both    -XX:+PrintTenuringDistribution | Unrecognized VM option 'PrintTenuringDistribution'
+same    -Xlog:gc
+same    -Xlog:gc*
+same    -Xlog:gc*:file=gc.log
+same    -Xlog:gc*=info:file=gc.log:time,uptime,level,tags:filecount=3,filesize=100k
+same    -Xlog:gc*=debug -XX:+UseG1GC
+same    -Xlog:gc*=trace:file=gc.log
+same    -Xlog:all=info:file=all.log
+FAULT   -Xlog:all=debug:file=all.log | HANG, desktop 0; None for '@= overflow'; left ['all.log', 'all.log.N'] for ['all.log', 'all.log.N']; OpenJDK Zero VM warning: Shared spaces are not supported in this VM
+same    -Xlog:async -Xlog:gc*:file=gc.log
+same    -Xlog:safepoint
+same    -Xlog:class+load
+same    -Xlog:class+load:file=load.log
+FAULT   -Xlog:all=trace:file=all.log | HANG, desktop 0; None for '@= numbers 1002881741643020853 1668600905 -1.8469897000000638E8 2001.9901'; left ['all.log', 'all.log.N'] for ['all.log', 'all.log.N', 'all.log.N', 'all.log.N', 'all.log.N', 'all.log.N']; OpenJDK Zero VM warning: Shared spaces are not supported in this VM
+same    -Xlog:os,os+thread,pagesize
+both    -Xlog:nosuchtag | Invalid -Xlog option '-Xlog:nosuchtag', see error log for details.
+same    -Xlog:exceptions
+same    -Xlog:help
+same    -XX:+PrintStringTableStatistics
+same    -XX:+PrintClassHistogram
+same    -XX:+PrintConcurrentLocks
+same    -XX:+ShowCodeDetailsInExceptionMessages
+same    -XX:-ShowCodeDetailsInExceptionMessages
+same    -XX:+ShowMessageBoxOnError
+same    -XX:+CrashOnOutOfMemoryError
+same    -XX:+HeapDumpOnOutOfMemoryError
+same    -XX:HeapDumpPath=dumps
+same    -XX:ErrorFile=error-%p.log
+same    -XX:OnError=true
+same    -XX:+CreateCoredumpOnCrash
+same    -XX:-CreateCoredumpOnCrash
+same    -XX:+ExtensiveErrorReports
+same    -XX:+UsePerfData
+same    -XX:-UsePerfData
+same    -XX:+PerfDisableSharedMem
+FAULT   -XX:+PerfDataSaveToFile | exit 0, desktop 0; ; left [] for ['hsperfdata_N']; 
+same    -XX:+StartAttachListener
+same    -XX:+DisableAttachMechanism
+both    -XX:+ExtendedDTraceProbes | Unrecognized VM option 'ExtendedDTraceProbes'
+refused -XX:+DTraceMethodProbes | DTraceMethodProbes flag is not applicable for this configuration
+refused -XX:+FlightRecorder | Unrecognized VM option 'FlightRecorder'
+refused -XX:StartFlightRecording | Unrecognized VM option 'StartFlightRecording'
+refused -XX:StartFlightRecording=duration=5s,filename=r.jfr | Unrecognized VM option 'StartFlightRecording=duration=5s,filename=r.jfr'
+refused -XX:FlightRecorderOptions=stackdepth=128 | Unrecognized VM option 'FlightRecorderOptions=stackdepth=128'
+same    Full: -Xmx40m
+same    Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError
+same    Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=full.hprof
+same    Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=no/such/folder/full.hprof
+same    Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpGzipLevel=1
+both    Full: -Xmx40m -XX:+ExitOnOutOfMemoryError | Terminating due to java.lang.OutOfMemoryError: Java heap space
+both    Full: -Xmx40m -XX:+CrashOnOutOfMemoryError | Aborting due to java.lang.OutOfMemoryError: Java heap space
+both    Full: -Xmx40m -XX:+HeapDumpOnOutOfMemoryError -XX:+ExitOnOutOfMemoryError | java.lang.OutOfMemoryError: Java heap space
+both    Full: -Xmx40m -XX:+CrashOnOutOfMemoryError -XX:ErrorFile=error.log | Aborting due to java.lang.OutOfMemoryError: Java heap space
+same    Full: -Xmx40m -XX:OnOutOfMemoryError=true
+same    Full: -Xmx40m -XX:+UseG1GC
+same    Full: -Xmx40m -XX:+UseG1GC -XX:+HeapDumpOnOutOfMemoryError
+same    Full: -Xmx40m -XX:+UseParallelGC
+same    Full: -Xmx40m -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError
+same    Full: -Xmx1500m
+same    Full: -Xmx1500m -XX:+UseG1GC
+same    -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:0
+more    -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:0 | Listening for transport dt_socket at address: 41893
+both    -agentlib:jdwp=transport=dt_socket,server=n,suspend=n,address=127.0.0.1:1 | ERROR: transport error 202: connect failed: Connection refused
+same    -agentlib:jdwp=help
+same    -Xdebug
+both    -Xrunhprof | Error occurred during initialization of VM
+same    -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=0
+both    -agentlib:hprof=cpu=samples | Error occurred during initialization of VM
+both    -agentlib:nosuch | Error occurred during initialization of VM
+both    -agentpath:/no/such.so | Error occurred during initialization of VM
+both    -javaagent:no-such.jar | Error occurred during initialization of VM
+same    -Dcom.sun.management.jmxremote
+same    -Dcom.sun.management.jmxremote.port=39471 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false
+same    -XX:+EnableDynamicAgentLoading
+same    --enable-preview
+both    --source 27 | error: source file not found: Work
+same    --list-modules
+same    --add-modules=ALL-SYSTEM
+same    --add-modules=jdk.jdwp.agent,java.sql
+both    --add-modules=no.such.module | Error occurred during initialization of boot layer
+same    --add-opens=java.base/java.lang=ALL-UNNAMED --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-reads=java.base=java.logging
+same    --illegal-access=permit
+same    --limit-modules=java.base
+same    --enable-native-access=ALL-UNNAMED
+same    --illegal-native-access=deny
+same    --sun-misc-unsafe-memory-access=allow
+both    --no-such-option | Unrecognized option: --no-such-option
+same    --finalization=disabled
+both    -Djava.security.manager | Error occurred during initialization of VM
+both    -Djava.security.manager=allow | Error occurred during initialization of VM
+same    -Djava.security.egd=file:/dev/./urandom
+same    -Djava.awt.headless=true
+same    -Dfile.encoding=UTF-8
+same    -Dfile.encoding=COMPAT
+same    -Dfile.encoding=ISO-8859-1
+same    -Dsun.jnu.encoding=UTF-8
+same    -Djava.net.preferIPv4Stack=true
+same    -Dstdout.encoding=UTF-8
+same    -Duser.language=de -Duser.country=DE
+same    -Djava.net.preferIPv6Addresses=true
+same    -Duser.timezone=Europe/Rome
+same    -Djava.util.logging.config.file=logging.properties
+both    -Djava.endorsed.dirs=x | -Djava.endorsed.dirs=x is not supported. Endorsed standards and standalone APIs
+both    -Djava.ext.dirs=x | -Djava.ext.dirs=x is not supported.  Use -classpath instead.
+same    -Djava.library.path=/no/such
+both    -Xbootclasspath:some.jar | -Xbootclasspath is no longer a supported option.
+same    -Xbootclasspath/a:some.jar
+same    -Dsun.zip.disableMemoryMapping=true
+same    -Djdk.internal.httpclient.debug=true
+same    -Djdk.tracePinnedThreads=full
+same    -splash:none.png
+both    -jre-restrict-search | Unrecognized option: -jre-restrict-search
+same    -XX:+AOTClassLinking
+same    -XX:ActiveProcessorCount=-1
+same    -XX:ActiveProcessorCount=-2
+same    -XX:AdaptiveSizeDecrementScaleFactor=2
+same    -XX:AdaptiveSizeDecrementScaleFactor=8
+same    -XX:AdaptiveSizePolicyWeight=5
+same    -XX:AdaptiveSizePolicyWeight=20
+same    -XX:+AdjustStackSizeForTLS
+both    -XX:AllocateInstancePrefetchLines=0 | Improperly specified VM option 'AllocateInstancePrefetchLines=0'
+same    -XX:AllocateInstancePrefetchLines=2
+same    -XX:AllocatePrefetchDistance=1
+same    -XX:AllocatePrefetchInstr=1
+same    -XX:AllocatePrefetchLines=1
+same    -XX:AllocatePrefetchLines=6
+same    -XX:AllocatePrefetchStepSize=8
+same    -XX:AllocatePrefetchStepSize=32
+same    -XX:AllocatePrefetchStyle=0
+same    -XX:AllocatePrefetchStyle=2
+same    -XX:+AllowParallelDefineClass
+same    -XX:+AllowRedefinitionToAddDeleteMethods
+same    -XX:+AllowUserSignalHandlers
+same    -XX:+AlwaysCompileLoopMethods
+same    -XX:+AlwaysPreTouch
+same    -XX:+AlwaysRestoreFPU
+same    -XX:+AlwaysTenure
+same    -XX:AsyncLogBufferSize=1048576
+same    -XX:AsyncLogBufferSize=4194304
+more    -XX:+AutoCreateSharedArchive
+same    -XX:BCEATraceLevel=1
+both    -XX:CICompilerCount=1 | CICompilerCount (1) cannot be greater than 0 because there are no compilers
+same    -XX:+BackgroundCompilation
+same    -XX:+CICompilerCountPerCPU
+same    -XX:+CITime
+same    -XX:+CheckJNICalls
+same    -XX:-ClassUnloading
+same    -XX:-ClassUnloadingWithConcurrentMark
+same    -XX:-ClipInlining
+same    -XX:CodeCacheExpansionSize=32768
+same    -XX:CodeCacheExpansionSize=131072
+same    -XX:-CompactStrings
+same    -XX:CompileThreshold=1
+same    -XX:CompileThresholdScaling=0.5
+same    -XX:CompileThresholdScaling=2.0
+same    -XX:CompilerThreadPriority=-1
+both    -XX:CompilerThreadStackSize=1 | The CompilerThreadStackSize specified is too small. Specify at least 256k
+same    -XX:CompilerThreadPriority=-2
+same    -XX:CompressedClassSpaceSize=536870912
+same    -XX:CompressedClassSpaceSize=2147483648
+same    -XX:ConcGCThreads=1
+same    -XX:ContendedPaddingWidth=64
+same    -XX:ContendedPaddingWidth=256
+same    -XX:+CrashOnOutOfMemoryError
+refused -XX:+DTraceAllocProbes | DTraceAllocProbes flag is not applicable for this configuration
+same    -XX:-CreateCoredumpOnCrash
+refused -XX:+DTraceMethodProbes | DTraceMethodProbes flag is not applicable for this configuration
+refused -XX:+DTraceMonitorProbes | DTraceMonitorProbes flag is not applicable for this configuration
+same    -XX:+DisableAttachMechanism
+same    -XX:+DisableExplicitGC
+same    -XX:+DisplayVMOutputToStderr
+same    -XX:+DisplayVMOutputToStdout
+same    -XX:-DontCompileHugeMethods
+same    -XX:-DumpReplayDataOnError
+same    -XX:+EagerXrunInit
+same    -XX:-EnableContended
+same    -XX:-EnableDynamicAgentLoading
+same    -XX:ErgoHeapSizeLimit=1
+same    -XX:+ErrorFileToStderr
+same    -XX:+ErrorFileToStdout
+same    -XX:ErrorLogTimeout=60
+same    -XX:ErrorLogTimeout=240
+same    -XX:-EstimateArgEscape
+same    -XX:+ExecutingUnitTests
+same    -XX:+ExitOnOutOfMemoryError
+same    -XX:+ExplicitGCInvokesConcurrent
+same    -XX:+ExtensiveErrorReports
+same    -XX:+ForceTimeHighResolution
+same    -XX:FullGCHeapDumpLimit=1
+same    -XX:G1ConcMarkStepDurationMillis=5.0
+same    -XX:G1ConcMarkStepDurationMillis=20.0
+same    -XX:G1ConcRefinementThreads=1
+same    -XX:G1ConfidencePercent=25
+same    -XX:G1ConfidencePercent=100
+FAULT   -XX:G1HeapRegionSize=1 | exit 143, desktop 0; None for '@= numbers 1002881741643020853 1668600905 -1.8469897000000638E8 2001.9901'; left [] for []; 
+FAULT   -XX:G1HeapWastePercent=2 | exit 143, desktop 0; None for '@= numbers 1002881741643020853 1668600905 -1.8469897000000638E8 2001.9901'; left [] for []; 
+same    -XX:G1HeapWastePercent=10
+same    -XX:G1IHOP=22
+same    -XX:G1IHOP=90
+same    -XX:G1MixedGCCountTarget=4
+same    -XX:G1MixedGCCountTarget=16
+same    -XX:G1PeriodicGCInterval=1
+same    -XX:-G1PeriodicGCInvokesConcurrent
+same    -XX:G1PeriodicGCSystemLoadThreshold=0.0
+same    -XX:G1PeriodicGCSystemLoadThreshold=1.0
+same    -XX:G1RSetUpdatingPauseTimePercent=5
+same    -XX:G1RSetUpdatingPauseTimePercent=20
+same    -XX:G1RefProcDrainInterval=500
+same    -XX:G1RefProcDrainInterval=2000
+same    -XX:G1ReservePercent=5
+same    -XX:G1SATBBufferEnqueueingThresholdPercent=30
+same    -XX:G1ReservePercent=20
+both    -XX:G1SATBBufferEnqueueingThresholdPercent=120 | Improperly specified VM option 'G1SATBBufferEnqueueingThresholdPercent=120'
+same    -XX:G1SATBBufferSize=512
+same    -XX:G1SATBBufferSize=2048
+same    -XX:-G1UseAdaptiveIHOP
+refused -XX:GCCardSizeInBytes=1024 | Improperly specified VM option 'GCCardSizeInBytes=1024'
+same    -XX:GCCardSizeInBytes=256
+same    -XX:GCDrainStackTargetSize=32
+same    -XX:GCDrainStackTargetSize=128
+same    -XX:GCHeapFreeLimit=1
+same    -XX:GCHeapFreeLimit=4
+more    -XX:GCPauseIntervalMillis=1
+same    -XX:GCTimeLimit=49
+both    -XX:GCTimeLimit=196 | Improperly specified VM option 'GCTimeLimit=196'
+same    -XX:GCTimeRatio=49
+same    -XX:GCTimeRatio=198
+refused -XX:HeapBaseMinAddress=4294967296 | Improperly specified VM option 'HeapBaseMinAddress=4294967296'
+same    -XX:HeapBaseMinAddress=1073741824
+FAULT   -XX:+HeapDumpAfterFullGC | exit 0, desktop 0; ; left ['java_pidN.hprof', 'java_pidN.hprof.N'] for ['java_pidN.hprof']; Dumping heap to java_pid2.hprof ...
+FAULT   -XX:+HeapDumpBeforeFullGC | exit 0, desktop 0; ; left ['java_pidN.hprof', 'java_pidN.hprof.N'] for ['java_pidN.hprof']; Dumping heap to java_pid2.hprof ...
+same    -XX:HeapDumpGzipLevel=1
+same    -XX:+HeapDumpOnOutOfMemoryError
+same    -XX:HeapSearchSteps=1
+same    -XX:HeapSearchSteps=6
+same    -XX:HeapSizePerGCThread=16777216
+same    -XX:HeapSizePerGCThread=67108864
+same    -XX:+IgnoreEmptyClassPaths
+same    -XX:+IgnoreUnrecognizedVMOptions
+both    -XX:IncreaseFirstTierCompileThresholdAt=100 | Improperly specified VM option 'IncreaseFirstTierCompileThresholdAt=100'
+same    -XX:IncreaseFirstTierCompileThresholdAt=25
+same    -XX:InitialCodeCacheSize=81920
+same    -XX:InitialCodeCacheSize=327680
+same    -XX:InitialHeapSize=16777216
+same    -XX:InitialHeapSize=67108864
+same    -XX:InitialRAMPercentage=0.0
+same    -XX:InitialRAMPercentage=1.0
+same    -XX:InitialSurvivorRatio=4
+same    -XX:InitialSurvivorRatio=16
+same    -XX:InitialTenuringThreshold=3
+same    -XX:InitialTenuringThreshold=14
+same    -XX:InitiatingHeapOccupancyPercent=22
+same    -XX:InitiatingHeapOccupancyPercent=90
+same    -XX:-Inline
+same    -XX:InterpreterProfilePercentage=16
+same    -XX:InterpreterProfilePercentage=66
+same    -XX:-JavaMonitorsInStackTrace
+same    -XX:JavaPriority10_To_OSPriority=-1
+same    -XX:JavaPriority10_To_OSPriority=-2
+same    -XX:JavaPriority1_To_OSPriority=-1
+same    -XX:JavaPriority1_To_OSPriority=-2
+same    -XX:JavaPriority2_To_OSPriority=-1
+same    -XX:JavaPriority2_To_OSPriority=-2
+same    -XX:JavaPriority3_To_OSPriority=-1
+same    -XX:JavaPriority3_To_OSPriority=-2
+same    -XX:JavaPriority4_To_OSPriority=-1
+same    -XX:JavaPriority4_To_OSPriority=-2
+same    -XX:JavaPriority5_To_OSPriority=-1
+same    -XX:JavaPriority5_To_OSPriority=-2
+same    -XX:JavaPriority6_To_OSPriority=-1
+same    -XX:JavaPriority6_To_OSPriority=-2
+same    -XX:JavaPriority7_To_OSPriority=-1
+same    -XX:JavaPriority7_To_OSPriority=-2
+same    -XX:JavaPriority8_To_OSPriority=-1
+same    -XX:JavaPriority8_To_OSPriority=-2
+same    -XX:JavaPriority9_To_OSPriority=-1
+same    -XX:JavaPriority9_To_OSPriority=-2
+same    -XX:LargePageHeapSizeThreshold=67108864
+same    -XX:LargePageHeapSizeThreshold=268435456
+same    -XX:LargePageSizeInBytes=1
+same    -XX:-LoadExecStackDllInVMThread
+refused -XX:+ManagementServer | Error occurred during initialization of VM
+same    -XX:MarkStackSize=32768
+same    -XX:MarkStackSize=131072
+same    -XX:MarkStackSizeMax=2097152
+same    -XX:MarkStackSizeMax=8388608
+same    -XX:MarkSweepAlwaysCompactCount=2
+same    -XX:MarkSweepAlwaysCompactCount=8
+same    -XX:MarkSweepDeadRatio=2
+same    -XX:MarkSweepDeadRatio=10
+same    -XX:MaxBCEAEstimateLevel=2
+same    -XX:MaxBCEAEstimateLevel=10
+same    -XX:MaxBCEAEstimateSize=75
+same    -XX:MaxBCEAEstimateSize=300
+same    -XX:MaxDirectMemorySize=1
+same    -XX:-MaxFDLimit
+same    -XX:MaxGCPauseMillis=2147483647
+refused -XX:MaxGCPauseMillis=8589934588 | Improperly specified VM option 'MaxGCPauseMillis=8589934588'
+refused -XX:MaxHeapFreeRatio=35 | MinHeapFreeRatio (40) must be less than or equal to MaxHeapFreeRatio (35)
+both    -XX:MaxHeapFreeRatio=140 | Improperly specified VM option 'MaxHeapFreeRatio=140'
+same    -XX:MaxHeapSize=268435456
+same    -XX:MaxHeapSize=1073741824
+same    -XX:MaxJNILocalCapacity=32768
+same    -XX:MaxJNILocalCapacity=131072
+same    -XX:MaxJavaStackTraceDepth=512
+same    -XX:MaxJavaStackTraceDepth=2048
+same    -XX:MaxMetaspaceExpansion=2097152
+same    -XX:MaxMetaspaceExpansion=8388608
+both    -XX:MaxMetaspaceFreeRatio=35 | MaxMetaspaceFreeRatio (35) must be greater than or equal to MinMetaspaceFreeRatio (40)
+both    -XX:MaxMetaspaceFreeRatio=140 | Improperly specified VM option 'MaxMetaspaceFreeRatio=140'
+refused -XX:MaxMetaspaceSize=8589934590 | Improperly specified VM option 'MaxMetaspaceSize=8589934590'
+same    -XX:MaxMetaspaceSize=2147483647
+same    -XX:MaxNewSize=89456640
+same    -XX:MaxNewSize=357826560
+same    -XX:MaxRAMPercentage=12.5
+same    -XX:MaxRAMPercentage=50.0
+both    -XX:MaxTenuringThreshold=30 | uint MaxTenuringThreshold=30 is outside the allowed range [ 0 ... 16 ]
+same    -XX:MaxTenuringThreshold=7
+same    -XX:MetaspaceSize=8388608
+same    -XX:MetaspaceSize=33554432
+same    -XX:-MethodFlushing
+same    -XX:MinHeapDeltaBytes=65536
+same    -XX:MinHeapDeltaBytes=262144
+same    -XX:MinHeapFreeRatio=20
+refused -XX:MinHeapFreeRatio=80 | MinHeapFreeRatio (80) must be less than or equal to MaxHeapFreeRatio (70)
+same    -XX:MinHeapSize=16777216
+same    -XX:MinHeapSize=67108864
+same    -XX:MinMetaspaceExpansion=131072
+same    -XX:MinMetaspaceExpansion=524288
+both    -XX:MinMetaspaceFreeRatio=80 | MaxMetaspaceFreeRatio (70) must be greater than or equal to MinMetaspaceFreeRatio (80)
+same    -XX:MinMetaspaceFreeRatio=20
+same    -XX:MinRAMPercentage=25.0
+both    -XX:MinSurvivorRatio=1 | Improperly specified VM option 'MinSurvivorRatio=1'
+same    -XX:MinRAMPercentage=100.0
+same    -XX:MinSurvivorRatio=6
+same    -XX:MinTLABSize=1024

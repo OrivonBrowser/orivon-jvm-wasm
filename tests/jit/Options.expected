@@ -1,0 +1,19 @@
+[] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:-UseWasmJIT] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:-WasmJITInline -XX:WasmJITCallThreshold=20] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:WasmJITRecompileExits=1 -XX:WasmJITCallThreshold=5] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+PrintWasmJIT -XX:WasmJITCallThreshold=5] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:-UseTLAB] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+ZeroTLAB] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:TLABSize=2k -XX:MinTLABSize=1k -XX:-ResizeTLAB -Xmn1m] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+WasmWeakMemory] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+WasmWeakMemory -XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:-UseFastAccessorMethods] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+UnlockDiagnosticVMOptions -XX:-UseObjectMonitorTable] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+UnlockDiagnosticVMOptions -XX:+UseObjectMonitorTable] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+UseParallelGC] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:+UseG1GC] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-Xint] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-Xss256k] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0
+[-XX:-RewriteBytecodes] wrong 0; done e64ebb3de5244e35 -8170763565117533861 true; 0

@@ -45,6 +45,8 @@ Little endian. Every message: `u32 length` of what follows the first 8 bytes, `u
 | Java | 18 PIXELS | `i32 window, width, height, x, y, w, h`, then `w * h * 4` bytes RGBA, the rows of the changed rectangle without a gap |
 
 Sizes and places in every message are in CSS pixels, except those of PIXELS: a window drawn at `scale` sends `width * scale / 100` by `height * scale / 100` of them, and the page draws them into the window's CSS size. Java may always draw at 100.
+`op` 13 CURSOR with `a` 16 shows a picture of the program's own: `text` is its `data:image/png;base64,` address, `b`, `c` the hot spot. A MOUSE event has the keys that lock in `data[9]` and a KEY event in `data[7]`: 1 capitals, 2 numbers, 4 scroll, and 8 to say that the page knows.
+An open menu of AWT's is a window of kind 0, with a number of its own, that the program's windows do not know of.
 `op` 18 TEXT_INPUT (`a`: whether a field that takes text has the focus) lets the page show or hide a phone's keyboard; the page works without it.
 
 Numbers of `op` and of the kinds of event: `port/awt/java.desktop/orivon/classes/sun/awt/wasm/WasmDisplay.java`. At most one PIXELS of a window is on its way: the next waits for PRESENTED.
@@ -87,7 +89,7 @@ Numbers of `op` and of the kinds of event: `port/awt/java.desktop/orivon/classes
 
 `patches/openjdk/`: 0001 to 0006 came from browser-jvm and are changed in place where they name Emscripten. Later ones are numbered by what
 they change: HotSpot from 0100, the class library's native code 0200, the compiler of hot methods 0300, windows 0400, JNI 0500, the start 0600,
-the network 0700, files 0800, each up to 99 more.
+the network 0700, files 0800, each up to 99 more. From 1000 on they are numbered as they were made: mends of what tests found, whatever they change.
 
 ## J6. What "it works" means
 

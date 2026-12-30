@@ -1,0 +1,28 @@
+diff --git a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+index 5bbe553..8949741 100644
+--- a/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
++++ b/src/hotspot/share/interpreter/zero/bytecodeInterpreter.cpp
+@@ -2261,8 +2261,8 @@ void BytecodeInterpreter::run(interpreterState istate) {
+ 
+         ResolvedMethodEntry* entry = cp->resolved_method_entry_at(index);
+         // One that has to be called as a virtual method is never marked as resolved,
+-        // so that who is to be called gets checked each time. It has to be public,
+-        // which can be seen here (below).
++        // so that who is to be called gets checked each time. It has to be public, and
++        // the receiver of the interface, which can both be seen here (below).
+         if (!entry->is_resolved((Bytecodes::Code)opcode) &&
+             !(entry->is_forced_virtual() && entry->is_resolved(Bytecodes::_invokevirtual))) {
+           CALL_VM(InterpreterRuntime::resolve_from_cache(THREAD, (Bytecodes::Code)opcode),
+@@ -2276,6 +2276,12 @@ void BytecodeInterpreter::run(interpreterState istate) {
+         Method* callee = nullptr;
+         if (entry->is_forced_virtual()) {
+           CHECK_NULL(STACK_OBJECT(-(entry->number_of_parameters())));
++          ConstantPool* pool = METHOD->constants();
++          Klass* asked = pool->resolved_klass_at(pool->uncached_klass_ref_index_at(entry->constant_pool_index()));
++          if (!STACK_OBJECT(-(entry->number_of_parameters()))->klass()->is_subtype_of(asked)) {
++            CALL_VM(InterpreterRuntime::resolve_from_cache(THREAD, (Bytecodes::Code)opcode),
++                    handle_exception);
++          }
+           if (entry->is_vfinal()) {
+             callee = entry->method();
+           } else {

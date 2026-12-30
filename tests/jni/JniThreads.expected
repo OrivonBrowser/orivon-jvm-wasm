@@ -1,0 +1,25 @@
+OnLoad ran 1
+threads 1 bad 0 calls 2
+threads 8 bad 0 calls 16008
+many times over, calls 720
+threads 1 bad 0 calls 2
+threads 8 bad 0 calls 16008
+many times over, calls 720
+in named by C daemon false group main loader false
+named done
+stress 2000
+unload: OnLoad
+ping 1
+second loader: UnsatisfiedLinkError true
+unload: OnUnload after 1
+loader collected true
+unload: OnLoad
+ping 1
+unload: OnUnload after 1
+loader collected true
+unload: OnLoad
+ping 1
+unload: OnUnload after 1
+loader collected true
+main ends
+the thread of C is done

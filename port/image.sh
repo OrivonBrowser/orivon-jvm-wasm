@@ -42,6 +42,11 @@ if grep -q javafx "$BUILDDIR/support/static-native/launcher/orivon/static_dlfcn.
 
 mkdir -p "$HOME_DIR/bin" "$HOME_DIR/lib" "$OUT/tmp"
 cp "$LAUNCHER" "$HOME_DIR/bin/java"
+if [[ ${ORIVON_BUILD:-eh} == pic ]]; then
+  [[ -z "${KIT:-}" ]] || PATH="$KIT/bin:$PATH"
+  sysroot=$(cd "$(dirname "$(command -v orivon-cc)")/../sysroots/sysroot-exnref-ehpic/lib/wasm32-wasi" && pwd)
+  python3 "$(dirname "${BASH_SOURCE[0]}")/trim_exports.py" "$HOME_DIR/bin/java" "$sysroot"/lib{c,m,pthread,dl,rt,resolv,util,crypt}.a "$sysroot"/libwasi-emulated-*.a
+fi
 # The host's rewriting of the program, done once instead of at each start.
 if [[ -f "${SHIM:-}/scripts/wasix-runnable.mjs" ]]; then node "$SHIM/scripts/wasix-runnable.mjs" "$HOME_DIR/bin/java"; fi
 cp "$WORK/image/lib/modules" "$HOME_DIR/lib/modules"

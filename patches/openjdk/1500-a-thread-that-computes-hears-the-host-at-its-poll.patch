@@ -1,0 +1,22 @@
+diff --git a/src/hotspot/share/runtime/safepointMechanism.cpp b/src/hotspot/share/runtime/safepointMechanism.cpp
+index 3dc4438..80fdef5 100644
+--- a/src/hotspot/share/runtime/safepointMechanism.cpp
++++ b/src/hotspot/share/runtime/safepointMechanism.cpp
+@@ -37,6 +37,7 @@
+ #endif
+ #ifdef __wasm__
+ #include "wasmJit.hpp"
++#include "wasmJitHost.hpp"
+ #endif
+ 
+ uintptr_t SafepointMechanism::_poll_word_armed_value;
+@@ -137,6 +138,9 @@ void SafepointMechanism::update_poll_values(JavaThread* thread) {
+   // A safepoint arms the poll of every thread, and only here a thread disarms its own:
+   // so each gets here between a safepoint and the next Java code it runs.
+   WasmJit::after_safepoint();
++  // Another thread may be waiting in the host until this one has heard of a library or a
++  // function, and one that computes asks the host nothing.
++  if (HostWait::look()) arm_local_poll(thread);
+ #endif
+ }
+ 

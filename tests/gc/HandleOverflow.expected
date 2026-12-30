@@ -1,0 +1,3 @@
+a static method: 150 StackOverflowErrors, true
+a virtual method: 150 StackOverflowErrors, true
+an interface's method: 150 StackOverflowErrors, true

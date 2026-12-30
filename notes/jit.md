@@ -8,13 +8,30 @@ function. It comes from browser-jvm; ideas for what is quicker here come from Wj
   took as it compiled are replaced by their block's when it waits (`before_wait`, `notes/memory.md`).
 - **A frame** is an interpreter's frame, of which compiled code writes four words; `ready()` completes it before the VM may look at it.
   Whatever a C++ helper does that may get to a safepoint, throw, or make a frame has to call `ready()` first (`VM_CALL` does).
+- **The interpreter's own function is not below compiled code.** It returns to the frame manager (`ZeroInterpreter::main_loop`) before a call and before a compiled loop
+  begins (message `compiled_loop`), so that a recursion takes compiled code's own frames only.
 - **The table** has 48,000 places. A thread fills the first 8,192 when it first runs compiled code (about 1 ms) and the others if it gets there. When all
-  are used, what is new is interpreted. The place of a method that is gone is not used again.
-- **A redefined class** (an agent, a debugger) ends all compiled code for good: everything is interpreted from then on.
+  are used by methods that are still there, what is new is interpreted, a warning says so once, and it is compiled when some have gone.
+- **A place is used again** after its method was unloaded, or compiled anew. Each thread has the old code in its own table, where nobody else can write. So
+  `release_slot` notes the place in a list; every thread puts `install_and_run` back into what is new in it before it runs Java again after a safepoint
+  (`WasmJit::after_safepoint`, called where a thread disarms its poll, which a safepoint arms for all, those that sleep or are in a native included); and
+  `take_slot` gives a place out only when a whole safepoint has passed since. No thread is at a safepoint between reading a place's number and calling it.
+  A frame that still runs the old code needs no place: the engine keeps the function for it, and drops the module after the last frame and place.
+- **A method is compiled again** when its code met something not resolved 50 times. From the fourth time on the price doubles, so that a method with many
+  ways through it gets good code for each, and one that never settles costs some 25 compilations in all.
+- **`WasmEntry::index` is read once**, with acquire, and that number is what is tested and called. Another thread may write a new place or -1 at any moment that does not hold the lock.
+- **"Not now" is never "never".** `not_now` (no room on the engine's stack, no place, a debugger there), `install_gone` (compiled again by another thread meanwhile) and
+  `install_no_room` (the engine has no memory: this thread interprets for a second) leave the method as it was. Only code that the engine refuses is given up.
+- **A redefined class** (an agent, a debugger) ends all compiled code for good: everything is interpreted from then on. Code that is running at that moment has methods copied
+  into it and the addresses of others, which HotSpot frees. So whatever it calls that may get to a safepoint says so in its answer (`call_result`, `allocated`), and the
+  code goes on in the interpreter from there. A new helper that can reach a safepoint has to do the same.
+- **Collectors**: serial, parallel (the same card mark) and G1. With any other one nothing is compiled, and a warning says so.
+- **Locks and the engine's stack**: `ZeroStack::limit` says how far the engine's stack is known to reach. Only a call takes of that; a monitor or an entry frame asks
+  `available_words`, the thread's memory.
 - **Natives** that need no frame (`hashCode`, `Class.isInstance`, `clone`, `Reference.get`, `nanoTime`...) are answered from the caller's stack.
 - **Barriers**: WebAssembly has the full one only, 20 ns on x86, where most of the VM's need none. The VM finds out which processor it is on from the
-  sign of 0/0 and leaves them out on x86. On others compiled code also has one after `new` and at the end of a constructor.
-  **No run on ARM was made**: a tab on a phone should run `tests/run.sh threads` and `fuzz` before anyone relies on it.
+  sign of 0/0 and leaves them out on x86. On others compiled code also has one after `new` and at the end of a constructor, called or copied. `notes/memory-order.md` has every place
+  that needs an order, and how to test it.
 
 ## Deep recursion
 

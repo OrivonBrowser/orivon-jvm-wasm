@@ -1,0 +1,12 @@
+int or float: 4 bytes, 01080f16 fef7f0e9 201581006
+byte or boolean: 1 bytes, 01 fe 6761
+short or char: 2 bytes, 0108 fef7 209749
+long or double: 8 bytes, 01080f161d242b32 fef7f0e9e2dbd4cd -1040076096
+int or double: 8 bytes, 01080f161d242b32 fef7f0e9e2dbd4cd -1040076096
+one int: 4 bytes, 01080f16 fef7f0e9 201581006
+one double: 8 bytes, 01080f161d242b32 fef7f0e9e2dbd4cd -1040076096
+bytes or a long: 24 bytes, 01080f161d242b323940474e555c636a71787f868d949ba2 fef7f0e9e2dbd4cdc6bfb8b1aaa39c958e878079726b645d -1661732984
+a struct or an int: 16 bytes, 01080f161d242b323940474e555c636a fef7f0e9e2dbd4cdc6bfb8b1aaa39c95 1846224036
+a union in a struct: 16 bytes, 01080f161d242b323940474e555c636a fef7f0e9e2dbd4cdc6bfb8b1aaa39c95 1846224036
+a union alone in a struct: 8 bytes, 01080f161d242b32 fef7f0e9e2dbd4cd -1040076096
+unions in a row: 16 bytes, 01080f161d242b323940474e555c636a fef7f0e9e2dbd4cdc6bfb8b1aaa39c95 1846224036

@@ -56,15 +56,19 @@ jobs:
           "$home/bin/java" -version
           echo "DESKTOP_JAVA=$home" >> "$GITHUB_ENV"
 
-      - run: node packaging/program.mjs
+      - id: program
+        run: node packaging/program.mjs
 
       - name: Programs of tests/
         run: JAVA_WASM="$PWD/dist/java.wasm" JAVA_HOME_IMAGE="$PWD/dist/jdk" tests/run.sh threads jit lang gc text nio
 
+      # This step and the next run after a red one too: what is wrong in one hides nothing of the others.
       - name: The same with every method compiled at its first call
+        if: ${{ !cancelled() && steps.program.outcome == 'success' }}
         run: LAUNCH_OPTIONS="-XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1" JAVA_WASM="$PWD/dist/java.wasm" JAVA_HOME_IMAGE="$PWD/dist/jdk" tests/run.sh threads jit
 
       - name: Random programs
+        if: ${{ !cancelled() && steps.program.outcome == 'success' }}
         run: |
           export JAVA_ROOT="$PWD/build/top" FUZZ_BUILD="$PWD/build/top/fuzz" FUZZ_JOBS=2
           home="$JAVA_ROOT/usr/lib/jvm/orivon"

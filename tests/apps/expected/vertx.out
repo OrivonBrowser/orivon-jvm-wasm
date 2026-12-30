@@ -1,0 +1,5 @@
+200 vertx /a
+800
+child: 200 vertx /a
+child exit 0
+x pong ping

@@ -1,0 +1,21 @@
+runs getStackTrace work:9 holds:10 top:11 
+runs getAllStackTraces work:9 holds:10 top:11 
+runs getThreadInfo work:9 holds:10 top:11 holds StringBuilder in holds 
+runs dumpAllThreads work:9 holds:10 top:11 holds StringBuilder in holds 
+sleeps getStackTrace work:9 holds:10 top:11 
+sleeps getAllStackTraces work:9 holds:10 top:11 
+sleeps getThreadInfo work:9 holds:10 top:11 holds StringBuilder in holds 
+sleeps dumpAllThreads work:9 holds:10 top:11 holds StringBuilder in holds 
+waits getStackTrace work:9 holds:10 top:11 
+waits getAllStackTraces work:9 holds:10 top:11 
+waits getThreadInfo work:9 holds:10 top:11 holds StringBuilder in holds 
+waits dumpAllThreads work:9 holds:10 top:11 holds StringBuilder in holds 
+parks getStackTrace work:9 holds:10 top:11 
+parks getAllStackTraces work:9 holds:10 top:11 
+parks getThreadInfo work:9 holds:10 top:11 holds StringBuilder in holds 
+parks dumpAllThreads work:9 holds:10 top:11 holds StringBuilder in holds 
+blocked getStackTrace work:9 holds:10 top:11 
+blocked getAllStackTraces work:9 holds:10 top:11 
+blocked getThreadInfo work:9 holds:10 top:11 holds StringBuilder in holds 
+blocked dumpAllThreads work:9 holds:10 top:11 holds StringBuilder in holds 
+this one main:23 

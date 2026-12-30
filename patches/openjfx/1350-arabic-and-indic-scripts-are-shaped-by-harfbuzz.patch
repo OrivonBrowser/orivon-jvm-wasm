@@ -1,0 +1,16 @@
+diff --git a/modules/javafx.graphics/src/main/java/com/sun/javafx/font/freetype/FTFontFile.java b/modules/javafx.graphics/src/main/java/com/sun/javafx/font/freetype/FTFontFile.java
+index 0800970..963757f 100644
+--- a/modules/javafx.graphics/src/main/java/com/sun/javafx/font/freetype/FTFontFile.java
++++ b/modules/javafx.graphics/src/main/java/com/sun/javafx/font/freetype/FTFontFile.java
+@@ -134,6 +134,11 @@ class FTFontFile extends PrismFontFile {
+         return outline;
+     }
+ 
++    /** WasmGlyphLayout.shape for this font. */
++    synchronized int[] shape(char[] text, int start, int length, boolean rightToLeft) {
++        return WasmGlyphLayout.shape(face, text, start, length, rightToLeft);
++    }
++
+     synchronized void initGlyph(FTGlyph glyph, FTFontStrike strike) {
+         float size = strike.getSize();
+         if (size == 0) {

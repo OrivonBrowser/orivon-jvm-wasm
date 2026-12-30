@@ -9,7 +9,7 @@ import { DIST_ENV, readDist } from '../plugin/dist.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 // Every file of the plugin but its tests and what a developer keeps in a checkout.
-const PLUGIN_FILES = readdirSync(join(ROOT, 'plugin')).filter((name) => name.endsWith('.js') || ['package.json', 'README.md', 'runtime', 'pages'].includes(name))
+const PLUGIN_FILES = readdirSync(join(ROOT, 'plugin')).filter((name) => name.endsWith('.js') || ['package.json', 'README.md', 'CHANGELOG.md', 'runtime', 'pages'].includes(name))
 
 /** Scripts a build does not run: they carry a build from one machine to another, and write a patch down. */
 const OWN_TOOLS = ['kit.sh', 'save-patch.sh']

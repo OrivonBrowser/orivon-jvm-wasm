@@ -1,0 +1,29 @@
+diff --git a/src/hotspot/cpu/zero/stack_zero.cpp b/src/hotspot/cpu/zero/stack_zero.cpp
+index a0185e3..5748622 100644
+--- a/src/hotspot/cpu/zero/stack_zero.cpp
++++ b/src/hotspot/cpu/zero/stack_zero.cpp
+@@ -84,7 +84,7 @@ bool ZeroStack::extend(int required_words) {
+       if (step != 0) continue;
+       // The last try, with just the one frame.
+       words = required_words;
+-      step = MIN2(required_words, (int) (1 * M)) * wordSize * native_ratio;
++      step = MIN2(required_words, (int) most_native_bytes / (wordSize * native_ratio)) * wordSize * native_ratio;
+     }
+     if (native_stack_has(step)) {
+       _limit = MAX2(_base, _sp - words);
+diff --git a/src/hotspot/cpu/zero/stack_zero.hpp b/src/hotspot/cpu/zero/stack_zero.hpp
+index cf8528b..642342c 100644
+--- a/src/hotspot/cpu/zero/stack_zero.hpp
++++ b/src/hotspot/cpu/zero/stack_zero.hpp
+@@ -145,7 +145,10 @@ class ZeroStack {
+   // stack: compiled methods with many variables see to that. In V8 the
+   // interpreter's take 3.5 times (a method without variables) to 4.2 times, and
+   // a compiled one with few some 7 times until V8 has made better code of it.
+-  enum { native_ratio = 12 };
++  // One frame never takes more than the other number: the interpreter's has one size
++  // however many variables the method has, and the compiler leaves a method to it that
++  // would take more.
++  enum { native_ratio = 12, most_native_bytes = 160 * K };
+ 
+   // Whether the engine's stack has this much left, besides what the VM needs
+   // for its own functions.

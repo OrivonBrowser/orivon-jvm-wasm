@@ -1,0 +1,17 @@
+# Tests that take desktop Java minutes, so ours an hour: <test> 0 generic-all. all.sh runs them with LONG=1 alone.
+runtime/InvocationTests/invokeinterfaceTests.java#current-comp 0 generic-all
+runtime/InvocationTests/invokeinterfaceTests.java#current-int 0 generic-all
+runtime/InvocationTests/invokeinterfaceTests.java#old-int 0 generic-all
+runtime/InvocationTests/invokespecialTests.java#current-comp 0 generic-all
+runtime/InvocationTests/invokespecialTests.java#current-int 0 generic-all
+runtime/InvocationTests/invokespecialTests.java#old-int 0 generic-all
+runtime/InvocationTests/invokevirtualTests.java#current-comp 0 generic-all
+runtime/InvocationTests/invokevirtualTests.java#current-int 0 generic-all
+runtime/InvocationTests/invokevirtualTests.java#old-int 0 generic-all
+
+# Starts 500 threads at once, each a Worker of Node with some 17 MB: 8 to 10 GB. On a machine of 15 GB with other tests beside it the kernel ends it (status 137).
+serviceability/jvmti/HeapMonitor/MyPackage/HeapMonitorInitialAllocationTest.java 0 generic-all
+
+# 400 and 300 threads at once, for the same reason.
+serviceability/jvmti/DynamicCodeGenerated/DynamicCodeGeneratedTest.java 0 generic-all
+java/lang/StackWalker/AcrossThreads.java 0 generic-all
