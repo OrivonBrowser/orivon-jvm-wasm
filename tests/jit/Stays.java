@@ -115,7 +115,8 @@ public class Stays {
     for (String options : new String[] { "", "-XX:-WasmJITInline", "-XX:+UseParallelGC", "-XX:+UseG1GC" }) {
       List<String> which = options.contains("GC") ? List.of("arrays", "stores", "fields", "calls", "loops") : List.of("all");
       List<String> c = new ArrayList<>(List.of(System.getProperty("java.home") + "/bin/java", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:+PrintWasmJIT", "-Xmx200m")); if (!options.isEmpty()) c.add(options); c.addAll(List.of("-cp", System.getProperty("java.class.path"), "Stays")); c.addAll(which);
-      Process p = new ProcessBuilder(c).redirectErrorStream(true).start(); Set<String> made = new HashSet<>(); Map<String, Integer> slow = new TreeMap<>(); boolean tells = false;
+      // Which methods get code of their own is asked of the thresholds as they are, not of those this run was given for every Java.
+      ProcessBuilder asked = new ProcessBuilder(c).redirectErrorStream(true); asked.environment().remove("JDK_JAVA_OPTIONS"); Process p = asked.start(); Set<String> made = new HashSet<>(); Map<String, Integer> slow = new TreeMap<>(); boolean tells = false;
       for (String l : new String(p.getInputStream().readAllBytes()).split("\n")) {
         Matcher m = MADE.matcher(l), s = SLOW.matcher(l); int at = l.indexOf("wasm jit: "); tells |= at >= 0;
         if (m.find()) made.add(m.group(1)); else if (s.find()) slow.merge(s.group(2), Integer.parseInt(s.group(1)), Math::max); else if (at < 0 && !l.startsWith("NOTE") && !l.contains("warning")) System.out.println(l);

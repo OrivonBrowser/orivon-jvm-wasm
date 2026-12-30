@@ -16,6 +16,7 @@
 # A program is <Name>.java (class Name has main; names are unique within an area), or <Name>.run for one that is all jars.
 # Comment lines in its head say what it needs:
 #   // needs: network | multicast | internet    (internet is skipped without --internet)
+#   // needs: quiet                             measures time: runs by itself, once the area's others have ended
 #   // release: 21                              javac --release (17)
 #   // vm: -Xmx128m                             options for the virtual machine
 #   // args: a b c                              arguments of the program
@@ -34,7 +35,7 @@
 # SHARD=<k>/<n> runs the k-th of n shares (from 1) of the programs named.
 # A program that cannot run here (a `// native:` one of ours without the compiler kit on Linux x86-64, or on a JAVA_WASM that loads no
 # library; one for --internet; one of another share) is told as not run and is no failure; a name that matches no program is one. The
-# last lines count every program named: ran, and not run and why. Exit 0 needs no failure and at least one pass.
+# last lines count every program named: ran, and not run and why. Exit 0 needs no failure and at least one program that ran.
 # What is compared is standard output, and a last line `[exit N]` when the status is not 0 (`[timeout]` when it ran out).
 # <Name>.ours, beside <Name>.expected, is what ours prints in its place where notes/docs/java.mdx names the difference: taken whole from a run, never
 # written. Such a program is told as "differs as known" and is no failure; with any other answer it is one.
@@ -225,11 +226,15 @@ for w in "${wanted[@]}"; do
   natives "$area" || { echo "$area: the libraries did not build"; broken=1; }
   [ $broken = 1 ] && { failed=$((failed + ${#names[@]})); unbuilt=$((unbuilt + ${#names[@]})); continue; }
   ran=$((ran + ${#names[@]}))
+  quiet=()
   for n in "${names[@]}"; do
+    f=$TESTS/$area/$n.java; [ -f "$f" ] || f=$TESTS/$area/$n.run
+    if head_of "$f" needs | grep -qw quiet; then quiet+=("$n"); continue; fi
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
     one "$area" "$n" &
   done
   wait
+  for n in ${quiet[@]+"${quiet[@]}"}; do one "$area" "$n"; done
   ok=0; bad=() known=()
   for n in "${names[@]}"; do
     r=$(cat "$OUT/$area/$n.result" 2> /dev/null || echo "FAIL the runner lost it")
@@ -252,4 +257,4 @@ for w in "${!reasons[@]}"; do echo "  not run: ${reasons[$w]}, as $w"; done
 [ $unbuilt = 0 ] || echo "  not run: $unbuilt did not build (counted as failed)"
 [ -z "$left_out" ] || echo "  not among them, having runs of their own:$left_out"
 echo "total: $passed ok, $failed failed$([ $differ = 0 ] || echo ", $differ differ as known")"
-[ $failed = 0 ] && [ $passed -gt 0 ]
+[ $failed = 0 ] && [ $((passed + differ)) -gt 0 ]

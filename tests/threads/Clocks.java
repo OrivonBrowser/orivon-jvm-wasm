@@ -1,4 +1,5 @@
 // timeout: 120
+// needs: quiet
 // Time does not go back between threads, and nothing that waits comes back early. What is measured goes to standard error.
 import java.util.*;
 import java.util.concurrent.*;

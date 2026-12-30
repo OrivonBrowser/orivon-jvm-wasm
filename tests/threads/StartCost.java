@@ -1,3 +1,4 @@
+// needs: quiet
 // Threads start quickly enough that a pool of fifty is no wait: in the program that loads libraries too (run.sh with java-pic.wasm).
 public class StartCost {
     public static void main(String[] args) throws Exception {

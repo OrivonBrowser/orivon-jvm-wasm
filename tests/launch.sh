@@ -14,8 +14,9 @@ set -u
 root=$1 seconds=$2; shift 2
 if [ -n "${LAUNCH_JAVA:-}" ]; then
   cd "$root/work" || exit 125
+  limit=$(command -v timeout) || exit 125  # on a Mac it is in none of the folders the program is given
   exec env -i PATH="$DESKTOP_JAVA/bin:/usr/bin:/bin" JAVA_HOME="$DESKTOP_JAVA" HOME="$root/home" TMPDIR="$root/tmp" LANG=C.UTF-8 TZ=UTC \
-    timeout -k 5 "$seconds" $LAUNCH_JAVA "-Djava.io.tmpdir=$root/tmp" "${@//@APP@/$root/app}"
+    "$limit" -k 5 "$seconds" $LAUNCH_JAVA "-Djava.io.tmpdir=$root/tmp" "${@//@APP@/$root/app}"
 fi
 # What these options say, the defaults below do not say again: they would win, or a second collector would end Java. Nor may they name another
 # collector than the arguments do.
