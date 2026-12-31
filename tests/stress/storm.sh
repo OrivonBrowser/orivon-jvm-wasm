@@ -6,7 +6,7 @@
 set -u
 k=${1:?k} n=${2:?n}; here=$(cd "$(dirname "$0")" && pwd)
 : "${DESKTOP_JAVA:?}" "${JAVA_WASM:?}" "${JAVA_HOME_IMAGE:?}" "${SHIM:?}"; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-export JSPAWNHELPER=${JSPAWNHELPER:-$(dirname "$JAVA_WASM")/jspawnhelper.wasm}
+export ORIVON_WASIX_NOTES=1 JSPAWNHELPER=${JSPAWNHELPER:-$(dirname "$JAVA_WASM")/jspawnhelper.wasm}  # the notes tell of refused code
 out=${STORM_OUT:-${TMPDIR:-/tmp}/storm-out}; mkdir -p "$out"; seconds=${STORM_SECONDS:-300} threads=${STORM_THREADS:-40}
 sets=("-XX:WasmJITCallThreshold=1 -XX:WasmJITLoopThreshold=1" "-XX:WasmJITCallThreshold=20 -XX:WasmJITLoopThreshold=60" "" "-XX:WasmJITCallThreshold=20 -XX:WasmJITLoopThreshold=60 -XX:WasmJITRecompileExits=2"
   "-XX:+WasmWeakMemory -XX:WasmJITCallThreshold=20 -XX:WasmJITLoopThreshold=60" "-Xmn2m -XX:WasmJITRecompileExits=1" "-XX:-WasmJITInline -XX:WasmJITCallThreshold=5" "-XX:TLABSize=2k -XX:MinTLABSize=1k -XX:-ResizeTLAB -XX:WasmJITCallThreshold=20"

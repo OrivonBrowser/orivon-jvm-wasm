@@ -54,7 +54,7 @@ Before anything is distributed:
 | What | Why |
 |---|---|
 | `https://github.com/OrivonBrowser/orivon-jvm-wasm` holds the commit `SOURCE.txt` names | The commit is that of the checkout the program was built in |
-| The compiler kit's source is at the address `deps.json` names, at a commit whose `libc/patches` and `libc/orivon` give the SHA-256 in the kit's `VERSION` | Kit 0.1.1's `VERSION` names commit 4aa7edb2bdac, which is there |
+| The compiler kit's source is at the address `deps.json` names, at a commit whose `libc/patches` and `libc/orivon` give the SHA-256 in the kit's `VERSION` | Kit 0.3.0's `VERSION` names commit 9889a9a56029, which is there and gives that SHA-256 once `libc/orivon/portable/fetch.sh` has laid the pinned vector headers (as the kit's build does first) |
 
 ## Files without a notice
 

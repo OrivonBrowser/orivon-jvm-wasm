@@ -1,0 +1,42 @@
+hotspot/jtreg/gc	gc/TestAllocateHeapAt.java	pass	7	Execution successful
+hotspot/jtreg/gc	gc/TestFillerObjectInstantiation.java	pass	4	Execution successful
+hotspot/jtreg/gc	gc/TestNativeReferenceGet.java	pass	10	Execution successful
+hotspot/jtreg/gc	gc/TestReferenceClearDuringReferenceProcessing.java#Z	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/TestTransparentHugePagesHeap.java#G1	fail	9	Execution failed: `main' threw exception: java.lang.RuntimeException: Expected to get exit value of [0], exit value is: [1]	interpreted: fail
+hotspot/jtreg/gc	gc/arguments/TestDynMinHeapFreeRatio.java	pass	21	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestHeapFreeRatio.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestNewSizeFlags.java	pass	24	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestSoftMaxHeapSizeFlag.java	pass	11	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestVerifyBeforeAndAfterGCFlags.java	pass	21	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestClasses.java	pass	15	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestHelloWorld.java	pass	4	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestPrintHeapSteps.java	pass	9	Execution successful
+hotspot/jtreg/gc	gc/g1/TestConcurrentSystemGC.java	pass	7	Execution successful
+hotspot/jtreg/gc	gc/g1/TestGreyReclaimedHumongousObjects.java	pass	95	Execution successful
+hotspot/jtreg/gc	gc/g1/TestLargePageUseForHeap.java	left out	8	the test skips itself: Large page support does not seem to be available on this platform.
+hotspot/jtreg/gc	gc/g1/TestParallelAlwaysPreTouch.java	pass	3	Execution successful
+hotspot/jtreg/gc	gc/g1/TestRemarkCleanupMXBeanCollectionUsage.java	pass	10	Execution successful
+hotspot/jtreg/gc	gc/g1/TestSkipRebuildRemsetPhase.java	pass	14	Execution successful
+hotspot/jtreg/gc	gc/g1/humongousObjects/TestNoAllocationsInHRegions.java	fail	18	Execution failed: `main' threw exception: java.lang.OutOfMemoryError: Java heap space	interpreted: fail
+hotspot/jtreg/gc	gc/g1/pinnedobjs/TestDroppedRetainedTAMS.java	pass	11	Execution successful
+hotspot/jtreg/gc	gc/logging/TestGCId.java	pass	15	Execution successful
+hotspot/jtreg/gc	gc/metaspace/TestMetaspaceSizeFlags.java	pass	9	Execution successful
+hotspot/jtreg/gc	gc/shenandoah/TestAllocObjectArrays.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestJcmdHeapDump.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestReferenceShortcutCycle.java#generational-100	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestSmallArrayInit.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestWeakReferenceCAS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestBarrierAboveProj.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestLinkToNativeRBP.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestShenandoahLRBInOuterStripMinedLoop.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/jni/TestJNICritical.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/mxbeans/TestPauseNotifications.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestExplicitGC.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestModeUnlock.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestThreadCounts.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/TestStressIHOPMultiThread.java#id0	pass	124	Execution successful
+hotspot/jtreg/gc	gc/stress/gcold/TestGCOldWithG1.java	pass	31	Execution successful
+hotspot/jtreg/gc	gc/stress/jfr/TestStressAllocationGCEventsWithShenandoah.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stringdedup/TestStringDeduplicationAgeThreshold.java#G1	pass	12	Execution successful
+hotspot/jtreg/gc	gc/z/TestAllocateHeapAtWithHugeTLBFS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/z/TestSmallHeap.java	left out	0	not selected: @requires, @key or left-out.txt

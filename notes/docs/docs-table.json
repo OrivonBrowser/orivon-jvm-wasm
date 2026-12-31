@@ -1,6 +1,6 @@
 {
-  "build": "3ccfc12f94be",
-  "host": "0057d638",
+  "build": "0.1.2",
+  "host": "0.16.0",
   "areas": [
     {
       "area": "busy",
@@ -82,7 +82,7 @@
     {
       "area": "jdk/java/nio",
       "programs": 63,
-      "passed": 61,
+      "passed": 62,
       "skipped": 0,
       "failed": []
     },
@@ -95,19 +95,17 @@
     },
     {
       "area": "jit",
-      "programs": 37,
-      "passed": 37,
+      "programs": 52,
+      "passed": 52,
       "skipped": 0,
       "failed": []
     },
     {
       "area": "jni",
-      "programs": 19,
-      "passed": 18,
+      "programs": 20,
+      "passed": 20,
       "skipped": 0,
-      "failed": [
-        "JniThreads"
-      ]
+      "failed": []
     },
     {
       "area": "jnisig",
@@ -147,12 +145,9 @@
     {
       "area": "nio",
       "programs": 12,
-      "passed": 10,
+      "passed": 12,
       "skipped": 0,
-      "failed": [
-        "ListAfterDelete",
-        "SymlinkDepth"
-      ]
+      "failed": []
     },
     {
       "area": "order",
@@ -163,8 +158,8 @@
     },
     {
       "area": "process",
-      "programs": 9,
-      "passed": 8,
+      "programs": 10,
+      "passed": 9,
       "skipped": 0,
       "failed": [
         "Handles"
@@ -206,6 +201,6 @@
       "failed": []
     }
   ],
-  "programs": 556,
-  "passed": 546
+  "programs": 573,
+  "passed": 567
 }

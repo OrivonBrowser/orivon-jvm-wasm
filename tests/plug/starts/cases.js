@@ -52,7 +52,18 @@ export function makeCases ({ cp, fs, java, base }) {
   c.execFileSync = () => tryIt(() => ({ out: clip(cp.execFileSync('java', ['-version'], { encoding: 'utf8' })) }))
   c.javaHomeAbs = () => end(cp.spawn(`${process.env.JAVA_HOME}/bin/java`, [...J, 'args', 'abs']))
   c.javaHomeEnv = () => Promise.resolve({ set: !!process.env.JAVA_HOME })
-  c.javaHomeExists = () => tryIt(async () => ({ bin: fs.existsSync(`${process.env.JAVA_HOME}/bin/java`), release: fs.existsSync(`${process.env.JAVA_HOME}/release`), javac: fs.existsSync(`${process.env.JAVA_HOME}/bin/javac`) }))
+  // An app that looks for Java before it starts it: what Node's fs, a shell and the PATH answer.
+  const inHome = (path) => `${process.env.JAVA_HOME}/${path}`
+  c.javaHomeExists = () => tryIt(async () => ({ home: fs.existsSync(process.env.JAVA_HOME), bin: fs.existsSync(inHome('bin/java')), release: fs.existsSync(inHome('release')) }))
+  c.javaHomeJavac = () => tryIt(async () => ({ javac: fs.existsSync(inHome('bin/javac')) }))
+  c.javaHomeStat = () => tryIt(async () => { fs.accessSync(inHome('bin/java'), fs.constants.X_OK); return { file: fs.statSync(inHome('bin/java')).isFile(), folder: fs.statSync(inHome('bin')).isDirectory(), listed: fs.readdirSync(inHome('bin')).includes('java') } })
+  c.javaHomeLater = () => tryIt(async () => { await fs.promises.access(inHome('bin/java'), fs.constants.X_OK); return { listed: (await fs.promises.readdir(process.env.JAVA_HOME)).includes('release') } })
+  c.javaHomeRelease = () => tryIt(async () => ({ version: /^JAVA_VERSION="(\d+)/m.exec(fs.readFileSync(inHome('release'), 'utf8'))?.[1] }))
+  c.shellTest = () => cbRun((cb) => cp.exec('test -x "$JAVA_HOME/bin/java" && echo there || echo missing', cb))
+  c.shellList = () => cbRun((cb) => cp.exec('ls "$JAVA_HOME/bin" | grep -c "^java$"', cb))
+  c.shellFind = () => cbRun((cb) => cp.exec('command -v java > /dev/null && echo found || echo none', cb))
+  c.shellWhich = () => cbRun((cb) => cp.exec('which java > /dev/null && echo found || echo none', cb))
+  c.javaFindsJava = () => end(spawnJ([...J, 'start', 'java', '-jar', 'site.jar', 'args', 'inner']))
   c.javaw = () => end(cp.spawn('javaw', [...J, 'args', 'w']))
   c.relBin = () => end(cp.spawn('jre/bin/java', [...J, 'args', 'rel']))
   c.otherBin = () => end(cp.spawn('/nonexistent/bin/java', [...J, 'args', 'none']))
@@ -124,6 +135,8 @@ export function makeCases ({ cp, fs, java, base }) {
   c.parallel = () => Promise.all([1, 2, 3, 4].map((i) => end(spawnJ([...J, 'args', String(i)])))).then((r) => ({ all: r.map((x) => `${x.code}:${x.out.trim()}`) }))
   c.eventOrder = () => new Promise((resolve) => { const got = []; const child = spawnJ([...J, 'args', 'ev']); got.push(`pid ${typeof child.pid}`); child.on('spawn', () => got.push('spawn')); child.stdout.on('data', () => got.push('data')); child.stderr.resume(); child.on('exit', () => got.push('exit')); child.on('close', () => { got.push('close'); resolve({ got: got.join(',') }) }) })
   if (java) {
+    // A program of the site's own, built by make.sh from there.c.
+    c.java_programLooks = () => end(cp.spawn('/public/there.wasm', [inHome('bin/java')]))
     c.java_basic = () => end(java([...J, 'args', 'from', 'java()']))
     c.java_env = () => end(java([...J, 'env', 'K'], { env: { K: 'v' } }))
     c.java_cwd = () => end(java(['-jar', '../site.jar', 'cwd'], { cwd: 'sub' }))

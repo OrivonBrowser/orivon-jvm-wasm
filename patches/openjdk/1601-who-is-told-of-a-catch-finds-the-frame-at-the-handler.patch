@@ -1,0 +1,13 @@
+diff --git a/src/hotspot/share/interpreter/interpreterRuntime.cpp b/src/hotspot/share/interpreter/interpreterRuntime.cpp
+index a8f3d50..dcb0b3f 100644
+--- a/src/hotspot/share/interpreter/interpreterRuntime.cpp
++++ b/src/hotspot/share/interpreter/interpreterRuntime.cpp
+@@ -559,6 +559,8 @@ JRT_ENTRY(address, InterpreterRuntime::exception_handler_for_exception(JavaThrea
+     continuation = Interpreter::dispatch_table(vtos)[*handler_pc];
+ #else
+     continuation = (address)(intptr_t) handler_bci;
++    // The interpreter itself goes there after this. An agent that is told of the catch asks where the frame stands.
++    if (JvmtiExport::can_post_on_exceptions()) last_frame.set_bcp(handler_pc);
+ #endif
+   }
+ 

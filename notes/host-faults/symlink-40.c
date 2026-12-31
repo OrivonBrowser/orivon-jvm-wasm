@@ -1,5 +1,6 @@
 // A path that goes through 40 symbolic links resolves on Linux, and 41 are ELOOP. Linux prints ok, ok for 39 and 40, and
-// "Too many levels of symbolic links" twice for 41
+// "Too many levels of symbolic links" twice for 41. The C library of the kit 0.3.0 refuses 40 in realpath (musl counts with `++cnt ==
+// SYMLOOP_MAX`, which wants `cnt++`); Java follows one link by itself (realpath_orivon.h).
 #include <errno.h>
 #include <limits.h>
 #include <stdlib.h>

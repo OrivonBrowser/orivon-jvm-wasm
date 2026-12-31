@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: OrivonBrowser/orivon-shim
-          ref: v0.14.1
+          ref: v0.15.0
           path: build/shim
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -55,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.13.0 --repo OrivonBrowser/orivon-shim --pattern 'orivon-wasix-*-linux-x64.tar.xz' --output kit.tar.xz
+          gh release download v0.15.0 --repo OrivonBrowser/orivon-shim --pattern 'orivon-wasix-0.3.0-linux-x64.tar.xz' --output kit.tar.xz
           node -e "const {createHash}=require('crypto'),fs=require('fs');const want=require('./deps.json').kit.sha256;if(createHash('sha256').update(fs.readFileSync('kit.tar.xz')).digest('hex')!==want)throw new Error('the kit is not the one deps.json pins')"
           mkdir -p "$KIT" && tar -xJf kit.tar.xz -C "$KIT" --strip-components=1
           "$KIT/bin/orivon-setup"

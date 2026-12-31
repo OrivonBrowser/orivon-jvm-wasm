@@ -2,6 +2,7 @@
  * Linux prints: -0 / 1.50000012 / -0
  * The kit's 0.1.1 prints: 0 / 1.50000024 / 0: a product too small for a double loses its sign when zero is added, and
  * where the sum lies half way between two floats, what the double lost of it does not count.
+ * The kit 0.3.0 prints Linux's line.
  *   cc -fno-builtin fma.c -o f -lm && ./f */
 #include <math.h>
 #include <stdio.h>

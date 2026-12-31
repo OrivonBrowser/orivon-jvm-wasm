@@ -122,8 +122,8 @@ public class Stays {
         if (m.find()) made.add(m.group(1)); else if (s.find()) slow.merge(s.group(2), Integer.parseInt(s.group(1)), Math::max); else if (at < 0 && !l.startsWith("NOTE") && !l.contains("warning")) System.out.println(l);
       }
       System.out.println("[" + options + "] " + p.waitFor());
-      // Where small methods go into who calls them these three are never called, and so no code of their own.
-      if (tells || which.size() > 1 && System.getProperty("java.vm.name").contains("Zero")) for (String n : which.size() > 1 ? which : CASES.keySet()) if (options.isEmpty() && Set.of("divides", "bits", "constants").contains(n) ? made.contains(n) : !made.contains(n)) System.out.println((made.contains(n) ? "not in its caller: " : "not compiled: ") + n);
+      // Where small methods go into who calls them these four are never called, and so no code of their own.
+      if (tells || which.size() > 1 && System.getProperty("java.vm.name").contains("Zero")) for (String n : which.size() > 1 ? which : CASES.keySet()) if (options.isEmpty() && Set.of("divides", "bits", "constants", "catches").contains(n) ? made.contains(n) : !made.contains(n)) System.out.println((made.contains(n) ? "not in its caller: " : "not compiled: ") + n);
       // The first times are the interpreter's, and one of some hundred objects finds its thread's memory used up.
       for (var e : slow.entrySet()) if (e.getValue() >= ROUNDS / 4) System.out.println(e.getValue() + " times " + e.getKey());
     }

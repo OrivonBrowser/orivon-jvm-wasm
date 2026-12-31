@@ -95,8 +95,9 @@ compiler/exceptions/TestAccessErrorInCatch.java 0 generic-all
 gc/TestUseGCOverheadLimit.java#G1 0 generic-all
 gc/arguments/TestParallelGCThreads.java#DefaultValue 0 generic-all
 
-# Gives the cache of HotSpot's compiled code too little room, and waits for it to say so.
+# Gives the cache of HotSpot's compiled code too little room, and waits for it to say so: compiled Java is not kept there here.
 compiler/startup/SmallCodeCacheStartup.java 0 generic-all
+gc/g1/TestCodeCacheWhiteBox.java 0 generic-all
 # Calls a method until the VM says it is compiled (cha/Utils.compile), for ever.
 
 # Catches a class of jdk.management.agent, which no module of ours asks for: desktop Java has it for jdk.jconsole, which is not built.

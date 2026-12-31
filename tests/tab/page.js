@@ -112,7 +112,7 @@ async function run ({ id, java, entries, args, cwd, env }) {
     cwd: `${APP}${cwd === '/' ? '' : cwd}`,
     env,
     stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
-    inPage: { sha256: java.program.sha256, files: [{ path: `${APP}${home}/bin/java`, ...java.program }, ...files, ...site] }
+    inPage: { path: `${home}/bin/java`, sha256: java.program.sha256, files: [{ path: `${APP}${home}/bin/java`, ...java.program }, ...files, ...site] }
   })
   running = { id, child, before }
   child.stdin.on('error', () => {})

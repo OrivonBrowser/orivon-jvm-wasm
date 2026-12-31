@@ -70,15 +70,17 @@ JNIEXPORT jlong JNICALL Java_JniThreads_stress(JNIEnv *env, jclass k, jint round
     return n * 2;
 }
 /* A daemon that never ends must not keep the VM; one that is no daemon keeps it until it detaches. */
+static volatile int attached;
 static void *sleeper(void *arg) {
     JNIEnv *env;
-    if (arg) { (*vm)->AttachCurrentThreadAsDaemon(vm, (void **)&env, NULL); for (;;) sleep(1); }
-    (*vm)->AttachCurrentThread(vm, (void **)&env, NULL);
+    if (arg) { (*vm)->AttachCurrentThreadAsDaemon(vm, (void **)&env, NULL); attached = 1; for (;;) sleep(1); }
+    (*vm)->AttachCurrentThread(vm, (void **)&env, NULL); attached = 1;
     sleep(1);
     printf("the thread of C is done\n"); fflush(stdout);
     (*vm)->DetachCurrentThread(vm);
     return NULL;
 }
 JNIEXPORT void JNICALL Java_JniThreads_leaveRunning(JNIEnv *env, jclass k, jboolean daemon) {
-    pthread_t t; pthread_create(&t, NULL, sleeper, daemon ? (void *)1 : NULL); pthread_detach(t); usleep(100000);
+    /* A thread that is not attached yet keeps no VM, here or on a desktop: a busy computer takes long to begin one. */
+    pthread_t t; attached = 0; pthread_create(&t, NULL, sleeper, daemon ? (void *)1 : NULL); pthread_detach(t); while (!attached) usleep(1000);
 }

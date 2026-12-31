@@ -1,0 +1,42 @@
+hotspot/jtreg/gc	gc/CondCardMark/Basic.java	pass	35	Execution successful
+hotspot/jtreg/gc	gc/TestAlwaysPreTouchBehavior.java#Epsilon	pass	11	Execution successful
+hotspot/jtreg/gc	gc/TestHumongousReferenceObject.java#id0	pass	4	Execution successful
+hotspot/jtreg/gc	gc/TestObjectAlignment.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/TestSmallHeap.java	pass	18	Execution successful
+hotspot/jtreg/gc	gc/TestVerifySilently.java	pass	7	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestG1ConcRefinementThreads.java	pass	13	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestMaxNewSize.java#id0	pass	16	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestParallelGCThreads.java#DefaultValue	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/arguments/TestTargetSurvivorRatioFlag.java	pass	21	Execution successful
+hotspot/jtreg/gc	gc/cslocker/TestCSLocker.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/gc	gc/epsilon/TestDieWithOnError.java	pass	15	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestManyThreads.java	pass	75	Execution successful
+hotspot/jtreg/gc	gc/ergonomics/TestDynamicNumberOfGCThreads.java	pass	21	Execution successful
+hotspot/jtreg/gc	gc/g1/TestEdenSurvivorLessThanMax.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/g1/TestHumongousCodeCacheRoots.java	pass	23	Execution successful
+hotspot/jtreg/gc	gc/g1/TestMixedGCLiveThreshold.java#0percent	pass	18	Execution successful
+hotspot/jtreg/gc	gc/g1/TestPeriodicLogMessages.java	pass	14	Execution successful
+hotspot/jtreg/gc	gc/g1/TestRemsetLoggingThreads.java	pass	16	Execution successful
+hotspot/jtreg/gc	gc/g1/humongousObjects/TestHeapCounters.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/g1/ihop/TestIHOPStatic.java	pass	51	Execution successful
+hotspot/jtreg/gc	gc/g1/pinnedobjs/TestPinnedOldObjectsEvacuation.java	pass	22	Execution successful
+hotspot/jtreg/gc	gc/logging/TestUnifiedLoggingSwitchStress.java	pass	68	Execution successful
+hotspot/jtreg/gc	gc/parallel/TestDynShrinkHeap.java	pass	9	Execution successful
+hotspot/jtreg/gc	gc/shenandoah/TestArrayCopyStress.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestLargeObjectAlignment.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestRegionSamplingLogging.java#default-rotation	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestStringDedup.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/BarrierInInfiniteLoop.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestBarrierOnLoopBackedge.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestLostAntiDependencyAtExpansion.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestUnsafeOffheapSwap.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/jvmti/TestHeapDump.java#aggressive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/oom/TestThreadFailure.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestHeuristicsUnlock.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestPassiveModeWithCardBarrier.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestWrongBarrierEnable.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/gcbasher/TestGCBasherWithG1.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/gcold/TestGCOldWithShenandoah.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/jfr/TestStressBigAllocationGCEventsWithShenandoah.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stringdedup/TestStringDeduplicationPrintOptions.java#G1	pass	13	Execution successful
+hotspot/jtreg/gc	gc/z/TestMappedCacheHarvest.java	left out	0	not selected: @requires, @key or left-out.txt

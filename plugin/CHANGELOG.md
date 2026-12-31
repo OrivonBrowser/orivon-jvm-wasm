@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.2
+
+### Faster
+- Loops over direct buffers, `MemorySegment` and `VarHandle`: 3 to 11 times. A place in the code that sees several kinds of segment stays as slow as it was
+- Throwing and catching an exception takes about half the time it took in 0.1.1, less than in 0.1.0
+- Copying a few elements of an array
+
+### Mended
+- An app that looks for Java before it starts it finds it: `process.env.JAVA_HOME` names a folder that is there, with `bin/java` and `release`, and `which java` answers
+- A Java that starts `java` by its name, found on the `PATH`, no longer ends with "Failed setting boot class path"
+- Calling a method that a class should have but lacks throws `AbstractMethodError`; it ended Java
+- A path that goes through exactly 40 symbolic links is taken, as on Linux
+- A debugger or an agent that asks where the program stands when an exception is caught is given the line that catches it, not the line that threw it
+
+### With orivon-shim 0.15.0 or later
+- A library whose class loader is gone is unloaded: loaded again, it starts anew
+- A thread of a site with native libraries takes some 15 MB of the tab, not 35
+- Small prints and small reads and writes in a tab cost what they cost in Node, a tenth of a millisecond at most
+- A folder that is being listed no longer names a file deleted meanwhile, and `System.nanoTime()` is one clock for all threads
+
+### Changed
+- Built with the compiler kit 0.3.0
+
 ## 0.1.1
 
 ### Faster

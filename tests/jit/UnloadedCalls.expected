@@ -1,0 +1,4 @@
+calls of dropped callers, wrong: 0
+virtual calls to classes that went, wrong: 0
+interface calls to classes that went, wrong: 0
+classes unloaded: true

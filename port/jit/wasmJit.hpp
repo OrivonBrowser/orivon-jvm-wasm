@@ -14,6 +14,7 @@
 
 class JavaThread;
 class Method;
+class ResolvedMethodEntry;
 
 // The code of a method, or of a loop in it, as a WebAssembly function. Each
 // thread instantiates it, in a module, when it first gets there. The index is a
@@ -25,6 +26,7 @@ struct WasmEntry {
   int index;      // 0: not compiled, -1: cannot be
   int exits;      // how often the code met something not resolved in time
   int compiles;
+  bool no_copies; // the engine refused its first code: no method is copied into it
   int frame_words;
   unsigned char* bytes;
   int length;
@@ -76,6 +78,10 @@ class WasmJit : AllStatic {
   // Changes whenever classes are unloaded, or a method is. The interpreter
   // notes the class of a call's receiver together with it.
   static int unloads() { return _unloads; }
+
+  // The interpreter is about to call the guard of a VarHandle, with what says which access
+  // it is: notes the method that does it for this handle.
+  static void see_access(ResolvedMethodEntry* entry, oop handle, oop descriptor);
 
   // Math.fma, whose own body goes by BigDecimal: that takes a microsecond compiled and
   // a hundred interpreted.

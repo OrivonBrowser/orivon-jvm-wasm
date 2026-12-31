@@ -1,0 +1,17 @@
+diff --git a/src/hotspot/os/posix/os_posix.cpp b/src/hotspot/os/posix/os_posix.cpp
+index 6b41357..14f88ec 100644
+--- a/src/hotspot/os/posix/os_posix.cpp
++++ b/src/hotspot/os/posix/os_posix.cpp
+@@ -1149,6 +1149,12 @@ void os::jvm_path(char *buf, jint buflen) {
+   }
+   fname = dli_fname;
+ #endif // AIX
++#ifdef __orivon__
++  // The C library names a static program by its argv[0], which has no folder where the PATH found it.
++  if (strchr(fname, '/') == nullptr) {
++    fname = "/proc/self/exe";
++  }
++#endif
+   char* rp = nullptr;
+   if (fname[0] != '\0') {
+     rp = os::realpath(fname, buf, buflen);

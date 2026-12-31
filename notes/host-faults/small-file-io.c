@@ -1,4 +1,5 @@
 // Small reads and writes of a file: each call costs a round trip to the host. Linux does 20000 of each in tens of milliseconds.
+// One 4-core machine, Node: 664 and 2910 ms on orivon-shim 0.14.1, 529 and 716 ms on 0.15.0, 20 to 30 microseconds a call.
 #include <fcntl.h>
 #include <stdio.h>
 #include <time.h>

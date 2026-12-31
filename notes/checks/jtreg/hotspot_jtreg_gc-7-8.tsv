@@ -1,0 +1,42 @@
+hotspot/jtreg/gc	gc/TestAllocateHeapAtError.java	pass	7	Execution successful
+hotspot/jtreg/gc	gc/TestFullGCCount.java	pass	5	Execution successful
+hotspot/jtreg/gc	gc/TestNoPerfCounter.java	pass	4	Execution successful
+hotspot/jtreg/gc	gc/TestReferenceRefersTo.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/TestUseGCOverheadLimit.java#G1	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/arguments/TestG1CompressedOops.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/arguments/TestInitialTenuringThreshold.java	pass	13	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestObjectTenuringFlags.java	pass	28	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestSoftRefLRUPolicyMSPerMBOverflow.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/class_unloading/TestClassUnloadingDisabled.java#id0	pass	10	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestDieDefault.java	pass	17	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestInitAllocs.java#coh	fail	6	Execution failed: `main' threw exception: java.lang.RuntimeException: Expected to get exit value of [0], exit value is: [1]	interpreted: fail
+hotspot/jtreg/gc	gc/epsilon/TestRefArrays.java	pass	28	Execution successful
+hotspot/jtreg/gc	gc/g1/TestEagerReclaimHumongousRegionsLog.java	pass	14	Execution successful
+hotspot/jtreg/gc	gc/g1/TestHumongousAllocConcurrentStart.java	pass	8	Execution successful
+hotspot/jtreg/gc	gc/g1/TestMarkStackOverflow.java	pass	5	Execution successful
+hotspot/jtreg/gc	gc/g1/TestPeriodicCollection.java	fail	13	Execution failed: `main' threw exception: java.lang.RuntimeException: committed free heap size is not less than committed full heap size, heap hasn't been shrunk? MinHeapFreeRatio = 5 MaxHeapFreeRatio = 25: expected that 67108864 < 67108864	interpreted: fail
+hotspot/jtreg/gc	gc/g1/TestRemsetLogging.java	pass	20	Execution successful
+hotspot/jtreg/gc	gc/g1/TestVerificationInConcurrentCycle.java#id1	pass	11	Execution successful
+hotspot/jtreg/gc	gc/g1/humongousObjects/TestObjectCollected.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/g1/pinnedobjs/TestPinnedHumongousFragmentation.java	pass	37	Execution successful
+hotspot/jtreg/gc	gc/logging/TestMetaSpaceLog.java	pass	15	Execution successful
+hotspot/jtreg/gc	gc/metaspace/TestPerfCountersAndMemoryPools.java#id0	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestAllocObjects.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestLargeArrayInit.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestRefprocSanity.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestSmallHeap.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestWithLogLevel.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestBarrierExpandCallProjection.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestLoadBypassesNullCheck.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestSinkingNodeDropsNotNullCast.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/jni/TestJNIGlobalRefs.java#aggressive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/oom/TestAllocOutOfMemory.java#heap	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestExplicitGCNoConcurrent.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestObjectAlignment.java#16b	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestThreadCountsOverride.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/TestStressRSetCoarsening.java#id0	pass	280	Execution successful
+hotspot/jtreg/gc	gc/stress/gcold/TestGCOldWithParallel.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/stress/jfr/TestStressBigAllocationGCEventsWithDefNew.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stringdedup/TestStringDeduplicationFullGC.java#G1	pass	10	Execution successful
+hotspot/jtreg/gc	gc/z/TestAlwaysPreTouch.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/z/TestUncommit.java	left out	0	not selected: @requires, @key or left-out.txt

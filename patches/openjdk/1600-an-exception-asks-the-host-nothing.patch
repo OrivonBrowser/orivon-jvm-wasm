@@ -1,0 +1,41 @@
+diff --git a/src/hotspot/share/runtime/safepointMechanism.cpp b/src/hotspot/share/runtime/safepointMechanism.cpp
+index 80fdef5..ac52f29 100644
+--- a/src/hotspot/share/runtime/safepointMechanism.cpp
++++ b/src/hotspot/share/runtime/safepointMechanism.cpp
+@@ -100,6 +100,9 @@ void SafepointMechanism::update_poll_values(JavaThread* thread) {
+   assert(thread->thread_state() != _thread_blocked, "Must not be");
+   assert(thread->thread_state() != _thread_in_native, "Must not be");
+ 
++#ifdef __wasm__
++  const bool was_armed = local_poll_armed(thread);
++#endif
+   for (;;) {
+     bool armed = has_pending_safepoint(thread);
+     uintptr_t stack_watermark = StackWatermarkSet::lowest_watermark(thread);
+@@ -139,8 +142,9 @@ void SafepointMechanism::update_poll_values(JavaThread* thread) {
+   // so each gets here between a safepoint and the next Java code it runs.
+   WasmJit::after_safepoint();
+   // Another thread may be waiting in the host until this one has heard of a library or a
+-  // function, and one that computes asks the host nothing.
+-  if (HostWait::look()) arm_local_poll(thread);
++  // function, and one that computes asks the host nothing. Whoever waits has armed the poll.
++  // An exception gets here at each frame it leaves, and the host's answer takes as long as all the rest.
++  if ((was_armed || HostWait::pending()) && HostWait::look()) arm_local_poll(thread);
+ #endif
+ }
+ 
+diff --git a/src/hotspot/share/runtime/stackWatermarkSet.cpp b/src/hotspot/share/runtime/stackWatermarkSet.cpp
+index 9a2b087..3669107 100644
+--- a/src/hotspot/share/runtime/stackWatermarkSet.cpp
++++ b/src/hotspot/share/runtime/stackWatermarkSet.cpp
+@@ -92,6 +92,10 @@ void StackWatermarkSet::before_unwind(JavaThread* jt) {
+ void StackWatermarkSet::after_unwind(JavaThread* jt) {
+   verify_processing_context();
+   assert(jt->has_last_Java_frame(), "must have a Java frame");
++#ifdef __wasm__
++  // The collectors here have none, and what follows costs a fence at each frame that an exception leaves.
++  if (head(jt) == nullptr) return;
++#endif
+   for (StackWatermark* current = head(jt); current != nullptr; current = current->next()) {
+     current->after_unwind();
+   }

@@ -1,0 +1,94 @@
+diff --git a/src/java.base/unix/native/libjava/canonicalize_md.c b/src/java.base/unix/native/libjava/canonicalize_md.c
+index 0585aa3..e679968 100644
+--- a/src/java.base/unix/native/libjava/canonicalize_md.c
++++ b/src/java.base/unix/native/libjava/canonicalize_md.c
+@@ -36,6 +36,9 @@
+ 
+ #include "jdk_util.h"
+ #include "path_util.h"
++#ifdef __orivon__
++#include "realpath_orivon.h"
++#endif
+ 
+ /* Note: The comments in this file use the terminology
+          defined in the java.io.File class */
+diff --git a/src/java.base/unix/native/libjava/realpath_orivon.h b/src/java.base/unix/native/libjava/realpath_orivon.h
+new file mode 100644
+index 0000000..772471b
+--- /dev/null
++++ b/src/java.base/unix/native/libjava/realpath_orivon.h
+@@ -0,0 +1,60 @@
++/*
++ * Copyright (c) 2026, Orivon contributors. All rights reserved.
++ * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
++ *
++ * This code is free software; you can redistribute it and/or modify it
++ * under the terms of the GNU General Public License version 2 only, as
++ * published by the Free Software Foundation.  Orivon designates this
++ * particular file as subject to the "Classpath" exception as provided
++ * in the LICENSE file that accompanied this code.
++ */
++
++#ifndef REALPATH_ORIVON_H
++#define REALPATH_ORIVON_H
++
++#include <errno.h>
++#include <limits.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++/*
++ * realpath() of the C library refuses the 40th symbolic link of a path, where
++ * the system takes 40 and refuses the 41st. A path the system takes has its
++ * first link followed here, and the library is left with one less.
++ */
++static char *orivon_realpath(const char *path, char *out)
++{
++    char at[PATH_MAX + 1], to[PATH_MAX + 1];
++    struct stat s;
++    char *found = realpath(path, out);
++
++    if (found != NULL || errno != ELOOP || (stat(path, &s) != 0 && errno == ELOOP)) {
++        return found;
++    }
++    for (size_t end = 0; path[end] != '\0'; ) {
++        while (path[end] == '/') end++;
++        while (path[end] != '\0' && path[end] != '/') end++;
++        memcpy(at, path, end);
++        at[end] = '\0';
++        ssize_t length = readlink(at, to, PATH_MAX);
++        if (length > 0) {
++            char *name = strrchr(at, '/');
++            size_t folder = to[0] == '/' || name == NULL ? 0 : (size_t)(name + 1 - at);
++            if (folder + length + strlen(path + end) > PATH_MAX) {
++                errno = ENAMETOOLONG;
++                return NULL;
++            }
++            memcpy(at + folder, to, length);
++            strcpy(at + folder + length, path + end);
++            return realpath(at, out);
++        }
++    }
++    errno = ELOOP;
++    return NULL;
++}
++
++#define realpath(path, out) orivon_realpath(path, out)
++
++#endif /* REALPATH_ORIVON_H */
+diff --git a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
+index 4b5cfab..2839c3e 100644
+--- a/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
++++ b/src/java.base/unix/native/libnio/fs/UnixNativeDispatcher.c
+@@ -155,6 +155,9 @@ struct my_statx
+ #include "jlong.h"
+ 
+ #include "sun_nio_fs_UnixNativeDispatcher.h"
++#ifdef __orivon__
++#include "realpath_orivon.h"
++#endif
+ 
+ /**
+  * Size of password or group entry when not available via sysconf

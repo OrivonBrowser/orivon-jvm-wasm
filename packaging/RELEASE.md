@@ -17,7 +17,7 @@ no settings for a package it does not hold, so the first version is sent by hand
 From a fresh clone of the commit that holds the sources, with the compiler kit whose archive `deps.json` pins:
 
 ```bash
-export JV_ROOT=<a folder with about 10 GB free> KIT_ARCHIVE=<orivon-wasix-0.1.1-linux-x64.tar.xz>
+export JV_ROOT=<a folder with about 10 GB free> KIT_ARCHIVE=<orivon-wasix-0.3.0-linux-x64.tar.xz>
 DIST_PIC=yes bash scripts/dist.sh dist
 DESKTOP_JAVA=<a JDK 27> SHIM=<a checkout of orivon-shim> JAVA_WASM=$PWD/dist/java.wasm JAVA_HOME_IMAGE=$PWD/dist/jdk tests/run.sh all
 node packaging/make.mjs

@@ -68,7 +68,8 @@ if [ $mode = ours ]; then
   JSPAWNHELPER=${JSPAWNHELPER:-$(dirname "$JAVA_WASM")/jspawnhelper.wasm}
   [ -f "$JAVA_WASM" ] && [ -f "$JAVA_HOME_IMAGE/lib/modules" ] || { echo "no $JAVA_WASM or $JAVA_HOME_IMAGE/lib/modules" >&2; exit 2; }
   TIMEOUT_SCALE=${TIMEOUT_SCALE:-6}
-  export JAVA_WASM JAVA_HOME_IMAGE JSPAWNHELPER SHIM
+  # What the host has to say, on standard error: `one` looks there for code that the engine refused.
+  export JAVA_WASM JAVA_HOME_IMAGE JSPAWNHELPER SHIM ORIVON_WASIX_NOTES=1
 fi
 TIMEOUT_SCALE=${TIMEOUT_SCALE:-1}
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/java-tests.XXXXXX") || exit 2
@@ -185,7 +186,7 @@ one () {
     elif [ $mode = ours ] && cmp -s "$TESTS/$1/$2.ours" "$d/1/out"; then result=known
     else result="FAIL"; fi
     # Java goes on in the interpreter where the engine takes no module of the compiler's: right answers, and a fault all the same.
-    [ $mode = ours ] && grep -q 'code the program made was refused' "$d/1/err" && result="FAIL the compiler made code that no engine takes"
+    [ $mode = ours ] && grep -sq 'code the program made was refused' "$d/1/err" "$d/1/tab.log" && result="FAIL the compiler made code that no engine takes"
     [ $mode = ours ] && rm -rf "$d/1/root"
   fi
   echo "$result" > "$OUT/$area/$name.result"
