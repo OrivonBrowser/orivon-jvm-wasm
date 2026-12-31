@@ -1,0 +1,63 @@
+hotspot/jtreg/runtime	runtime/8176717/TestInheritFD.java	left out	6	the test skips itself: Could not find lsof like command
+hotspot/jtreg/runtime	runtime/CheckUnhandledOops/TestOutOfMemory.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/ClassUnload/ConstantPoolDependsTest.java	pass	9	Execution successful
+hotspot/jtreg/runtime	runtime/CommandLine/FlagWithInvalidValue.java	pass	4	Execution successful
+hotspot/jtreg/runtime	runtime/CommandLine/VMAliasOptions.java	pass	4	Execution successful
+hotspot/jtreg/runtime	runtime/ElfDecoder/TestElfDirectRead.java#id0	fail	9	Execution failed: `main' threw exception: java.lang.RuntimeException: Failed to find jcmd, looked in test.jdk (/jt/jdk) and compile.jdk (/jt/cjdk)	interpreted: fail
+hotspot/jtreg/runtime	runtime/FieldLayout/FieldDensityTest.java#id0	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/HiddenClasses/TestHiddenClassUnloading.java	fail	7	Execution failed: `main' threw exception: java.lang.RuntimeException: private static void compiler.classUnloading.hiddenClass.TestHiddenClassUnloading.doWork(java.lang.Class) throws java.lang.InstantiationException,java.lang.IllegalAccessException not compiled	interpreted: fail
+hotspot/jtreg/runtime	runtime/LoaderConstraints/duplicateLE/Test.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/Metaspace/MaxMetaspaceSizeTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/Monitor/UseObjectMonitorTableTest.java#ExtremeDeflation	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/NMT/JcmdWithNMTDisabled.java	fail	5	Execution failed: `main' threw exception: java.lang.RuntimeException: Expected to get exit value of [0], exit value is: [1]	interpreted: fail
+hotspot/jtreg/runtime	runtime/NMT/ReleaseCommittedMemory.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/Nestmates/membership/TestDynamicNestmateMembership.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/Nestmates/privateMethods/TestInvokeErrors.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/NonWriteableProperty.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/SelectionResolution/InvokeInterfaceICCE.java	pass	69	Execution successful
+hotspot/jtreg/runtime	runtime/StringIntrinsic/StringIndexOfChar.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/Thread/TestThreadDumpSMRInfo.java	fail	4	Execution failed: `main' threw exception: java.lang.ExceptionInInitializerError	interpreted: fail
+hotspot/jtreg/runtime	runtime/Unsafe/FieldOffset.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/Unsafe/SetMemory.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/cds/MaxMetaspaceSize.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/TestDefaultArchiveLoading.java#coops_coh	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/DumpClassListWithLF.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/LambdaVerificationFailedDuringDump.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/OldInfExtendsInfDefMeth.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/SharedRegionAlignmentTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/VerifierTest_1A.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotCache/ClassPathLogging.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotCache/RedefineCriticalClasses.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotClassLinking/TestSetupAOTTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/cacheObject/HeapFragmentationTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/customLoader/LoaderSegregationTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/BasicLambdaTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/JFRDynamicCDS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/ModularJarWithNonExistentJar.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/TestAutoCreateSharedArchive.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/CheckUnsupportedDumpingOptions.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/classpathtests/ClassPathTests.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jvmti/InstrumentationTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/redefineClass/RedefineBasicTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/serviceability/ReplaceCriticalClassesForSubgraphs.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/classFileParserBug/InitInInterface.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/clone/NoClones.jasm	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/contended/Inheritance1.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/exceptionMsgs/NullPointerException/NullPointerExceptionTest.java#id0	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/handshake/SuspendBlocked.java	desktop	6	desktop fail: Execution failed: `main' threw exception: java.lang.UnsatisfiedLinkError: no JvmtiUtils in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib | ours fail: Execution failed: `main' threw exception: java.lang.UnsatisfiedLinkError: no JvmtiUtils in java.library.path
+hotspot/jtreg/runtime	runtime/jni/FindClass/FindClassFromBoot.java	left out	2	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/jni/getCreatedJavaVMs/TestGetCreatedJavaVMs.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/linkResolver/TestDeletedMethod.java	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/logging/LoaderConstraintsTest.java	pass	10	Execution successful
+hotspot/jtreg/runtime	runtime/memory/LargePages/TestLargePagesFlags.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/DiffCL_UmodUpkg.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/UmodUpkgDiffCL_NotExp.java	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheckWorks.java	pass	11	Execution successful
+hotspot/jtreg/runtime	runtime/modules/PatchModule/PatchModule2Dirs.java	pass	8	Execution successful
+hotspot/jtreg/runtime	runtime/os/AvailableProcessors.java	left out	4	the test skips itself: Could not find taskset command
+hotspot/jtreg/runtime	runtime/sealedClasses/GetPermittedSubclassesTest.java	pass	4	Execution successful
+hotspot/jtreg/runtime	runtime/signal/TestSiginfo.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/signal/TestSigtstp.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/stack/Stack007.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/stringtable/StringTableCorruptionTest.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/verifier/VerifyProtectedConstructor.java	pass	2	Execution successful

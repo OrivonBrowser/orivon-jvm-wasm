@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3
+
+### Mended
+- **Wrong data in a site's own C++ library**: where the last thing a function does is to hand on a struct by value, the function called could read other bytes. Build each C++ library again with this version's `scripts/jni-lib.sh`. Object files and static libraries (`.o`, `.a`) in C++ that you built elsewhere with the compiler kit 0.3.0 are compiled again too, with `-fno-optimize-sibling-calls`: the script links them as they are
+- A tab that is full of threads: one thread too many is an `OutOfMemoryError` again. In 0.1.2 Java ended in half of the tries, for want of memory of its own
+- A Java that is started right after one that ended with hundreds of threads waits for its room, five seconds at most, and no longer ends with "Could not reserve enough space for object heap"
+- A program gets the module `jdk.incubator.vector` only when it asks for it with `--add-modules`, and the warning that comes with it, as on desktop Java
+- The release at the end of a drag, by mouse or finger, has a click count of 0, as on a desktop
+
+### Faster
+- An access by a `VarHandle` whose result nobody uses, as `COUNT.getAndAdd(this, 1)`
+
 ## 0.1.2
 
 ### Faster

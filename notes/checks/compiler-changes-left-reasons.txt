@@ -1,0 +1,24 @@
+Changes on purpose (scripts/mutate.py) that no program noticed or that none reaches, by why. Numbers are those of `mutate.py list` for compiler-changes-left.list.sha.
+Every reason below is from reading the code unless it says "run".
+
+Only speed: what is printed cannot differ.
+  An access by a VarHandle that is not copied into its loop: tests/jit/AccessCopied asks the compiler's own report, and notices 65 such changes (run).
+  32 36 (when a long loop leaves its code), 80 (the caller would ask for room again), 729 (which shape a switch takes), 1033 1252 1256 (a second way to the same
+  method), 1289 (which class is remembered as the guards'), 1527 (wide istore is then interpreted), 1699 (the same work again before a wait).
+Cannot be seen on x86: the engine here keeps the order of stores, and copies whole elements.
+  1217 1363 1380 1429 (a fence left out), 193 196 (arraycopy of wider elements by the engine's copy; tests/threads/CopyWhole reads while it copies and saw
+  no half element under 196, run). A machine with ARM is where these could be seen.
+Guards that nothing can reach: the other value does not occur.
+  VarHandle code: 1286 1287 (a symbol that exists), 1296-1299 1303 (the JDK's own fields are there), 1305 1306 1308 (a VarForm has all its modes), 1327 1328
+  (a noted call has its appendix and a static method), 1329 (every method of an access is the JDK's own), 1333 1334 1336 1341 (the guard's one linkToStatic).
+  179 (an array's layout is never neutral), 1121 (an index equal to the length), 1250 1251 1258, 1709 (an install that succeeded has its bit), 1708.
+Ends the same either way, or the difference needs a place no program here got to:
+  16 (no program needs a computing thread to look at the host), 71 (without a TLAB the allocation fails and takes the same way), 97 98 1844 1918 (exactly as much
+  room as asked for), 108 128 133 (a field the frame's next use writes first), 150 (a class that goes and another at its address: 400 classes unloaded under
+  this change gave no wrong answer, run), 478 889 1078 1102 1123 1280 1292 1312 1528 1742 1830 1886 1934.
+  1276 (a null handle: the copied guard throws the same NullPointerException with the same words and trace; tried, run).
+  1279 (another handle at the same place reaches the same method: one access type has one; a second handle was tried, run).
+The copy of an access whose result nobody takes, and where the method takes other values than the call has (after 0.1.2):
+  1261 (a path that ended has no stack left), 1263 (the stack is cut to its length before the call right after), 1322 (a result of 32 bits is copied all the same; since then
+  tests/jit/AccessCopied asks for a long too), 1323 (no guard that gives something has a method that gives nothing). From reading.
+  1714 (the way after the engine refused a module: it refuses none here).

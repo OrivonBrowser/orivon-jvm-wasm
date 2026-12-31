@@ -1,0 +1,78 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AEAD/GCMIncrementDirect4.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/TestKATForECB_VK.java	pass	5	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/HPKE/Compliance.java	pass	7	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/RSA/TestOAEPParameterSpec.java	pass	3	Execution successful
+jdk/:tier1	com/sun/jdi/RequestReflectionTest.java	pass	5	Execution successful
+jdk/:tier1	java/foreign/TestDowncallStack.java	left out	2	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/foreign/TestSegmentOffset.java	pass	14	Execution successful
+jdk/:tier1	java/foreign/critical/TestCriticalUpcall.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Character/CharacterName.java	pass	4	Execution successful
+jdk/:tier1	java/lang/Class/ProtectionDomainRace.java	pass	6	Execution successful
+jdk/:tier1	java/lang/Class/getModifiers/ForStaticInnerClass.java	pass	2	Execution successful
+jdk/:tier1	java/lang/ClassLoader/getResource/modules/ResourcesTest.java	pass	10	Execution successful
+jdk/:tier1	java/lang/Integer/Unsigned.java	pass	3	Execution successful
+jdk/:tier1	java/lang/Math/Ieee754SpecialCaseTests.java	pass	4	Execution successful
+jdk/:tier1	java/lang/Package/IsCompatibleWithDriver.java	pass	6	Execution successful
+jdk/:tier1	java/lang/ProcessHandle/InfoTest.java	pass	12	Execution successful
+jdk/:tier1	java/lang/Short/ByteSwap.java	pass	2	Execution successful
+jdk/:tier1	java/lang/StrictMath/HypotTests.java	pass	5	Execution successful
+jdk/:tier1	java/lang/String/CompactString/RegionMatches.java	pass	10	Execution successful
+jdk/:tier1	java/lang/String/RegionMatches.java	pass	5	Execution successful
+jdk/:tier1	java/lang/String/nativeEncoding/StringPlatformChars.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/StringBuilder/EnsureCapacity.java	pass	3	Execution successful
+jdk/:tier1	java/lang/System/LoggerFinder/internal/SimpleConsoleLoggerTest/SimpleConsoleLoggerTest.java	pass	38	Execution successful
+jdk/:tier1	java/lang/Thread/ThreadSleepEvent.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Thread/virtual/stress/CompletableFutureTimedGet.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Throwable/SuppressedExceptions.java	pass	3	Execution successful
+jdk/:tier1	java/lang/annotation/package-info.java	pass	2	Execution successful
+jdk/:tier1	java/lang/constant/ModuleDescTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/ExplicitCastArgumentsTest.java	pass	4	Execution successful
+jdk/:tier1	java/lang/invoke/MethodHandlesAsCollectorTest.java	pass	21	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestAccessChar.java	pass	24	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestMethodTypeString.java	pass	27	Execution successful
+jdk/:tier1	java/lang/invoke/defineHiddenClass/StaticInvocableTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/invokeSpecial/InvokeSpecialMethodTest.java	pass	5	Execution successful
+jdk/:tier1	java/lang/ref/FinalizeOverride.java	pass	9	Execution successful
+jdk/:tier1	java/lang/reflect/ChainedReflection.java	pass	6	Execution successful
+jdk/:tier1	java/lang/reflect/Generics/TestParameterizedType.java	pass	3	Execution successful
+jdk/:tier1	java/lang/reflect/Proxy/BridgeMethodsTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/reflect/records/CheckEqualityIsBasedOnFields.java	pass	7	Execution successful
+jdk/:tier1	java/math/BigDecimal/StrippingZerosTest.java	pass	6	Execution successful
+jdk/:tier1	java/nio/Buffer/BulkPutBuffer.java	pass	21	Execution successful
+jdk/:tier1	java/util/ArrayList/SortingModCount.java	pass	3	Execution successful
+jdk/:tier1	java/util/Calendar/Bug4302966.java	pass	6	Execution successful
+jdk/:tier1	java/util/Calendar/JapaneseLenientEraTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/Collections/AsLifoQueue.java	pass	3	Execution successful
+jdk/:tier1	java/util/Collections/Ser.java	pass	3	Execution successful
+jdk/:tier1	java/util/DoubleStreamSums/CompensatedSums.java	pass	44	Execution successful
+jdk/:tier1	java/util/Formatter/NullArg.java	pass	3	Execution successful
+jdk/:tier1	java/util/IllegalFormatException/TestFormatSpecifierBounds.java	pass	5	Execution successful
+jdk/:tier1	java/util/Locale/JDK7LocaleServiceDiffs.java	pass	6	Execution successful
+jdk/:tier1	java/util/Locale/bcp47u/CurrencyFormatTests.java	pass	6	Execution successful
+jdk/:tier1	java/util/PluggableLocale/CalendarDataProviderTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/Properties/LoadAndStoreXMLWithDefaults.java	pass	3	Execution successful
+jdk/:tier1	java/util/Random/RandomTestCoverage.java	pass	3	Execution successful
+jdk/:tier1	java/util/ResourceBundle/TestBug4179766.java	pass	4	Execution successful
+jdk/:tier1	java/util/Spliterator/SpliteratorLateBindingTest.java	pass	6	Execution successful
+jdk/:tier1	java/util/TimeZone/UTCAliasTest.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/BlockingQueue/DrainToFails.java	pass	4	Execution successful
+jdk/:tier1	java/util/concurrent/CopyOnWriteArrayList/EqualsRace.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/Phaser/Basic.java	pass	5	Execution successful
+jdk/:tier1	java/util/concurrent/atomic/AtomicUpdaters.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/tck/JSR166TestCase.java#default	fail	210	Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure	interpreted: fail
+jdk/:tier1	java/util/jar/Manifest/IncludeInExceptionsTest.java	pass	17	Execution successful
+jdk/:tier1	java/util/logging/LogManager/Configuration/rootLoggerHandlers/BadRootLoggerHandlers.java	pass	13	Execution successful
+jdk/:tier1	java/util/logging/LoggingNIOChange.java	pass	2	Execution successful
+jdk/:tier1	java/util/regex/CaseFoldingTest.java	desktop	6	desktop fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure | ours fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure
+jdk/:tier1	java/util/stream/boottest/java.base/java/util/stream/SpinedBufferLongTest.java	pass	16	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/IntUniqOpTest.java	pass	14	Execution successful
+jdk/:tier1	java/util/zip/ConstructInflaterOutput.java	pass	3	Execution successful
+jdk/:tier1	java/util/zip/TestCRC32.java	pass	3	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/MultiThreadedReadTest.java	pass	4	Execution successful
+jdk/:tier1	jdk/classfile/ArrayTest.java	pass	5	Execution successful
+jdk/:tier1	jdk/classfile/SignaturesTest.java	pass	12	Execution successful
+jdk/:tier1	jdk/internal/loader/URLClassPath/ClassnameCharTest.java	pass	6	Execution successful
+jdk/:tier1	jdk/internal/util/ArraysSupport/Reverse.java	pass	4	Execution successful
+jdk/:tier1	jdk/jfr/jcmd/TestJcmdStartStopDefault.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	sun/invoke/util/WrapperTest.java	pass	6	Execution successful
+jdk/:tier1	sun/util/resources/TimeZone/Bug6442006.java	pass	3	Execution successful

@@ -1,0 +1,77 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/Test4626070.java	pass	7	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/ChaCha20/unittest/Poly1305UnitTestDriver.java#id0	pass	5	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/PBE/PBESealedObject.java	pass	8	Execution successful
+jdk/:tier1	com/sun/jdi/InstanceFilter.java	pass	10	Execution successful
+jdk/:tier1	java/foreign/TestAddressDereference.java	left out	4	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/foreign/TestMemorySession.java	pass	25	Execution successful
+jdk/:tier1	java/foreign/TestVarHandleCombinators.java	pass	6	Execution successful
+jdk/:tier1	java/foreign/virtual/TestVirtualCalls.java	left out	1	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/lang/Class/ArrayMethods.java	pass	4	Execution successful
+jdk/:tier1	java/lang/Class/getEnclosingClass/T4992170.java	pass	5	Execution successful
+jdk/:tier1	java/lang/ClassLoader/LibraryPathProperty.java	pass	6	Execution successful
+jdk/:tier1	java/lang/Float/Constants.java	pass	1	Compilation successful
+jdk/:tier1	java/lang/Math/AbsPositiveZero.java	pass	5	Execution successful
+jdk/:tier1	java/lang/ModuleLayer/LayerAndLoadersTest.java	pass	14	Execution successful
+jdk/:tier1	java/lang/ProcessBuilder/NonPipelineLeaksFD.java#FORK	pass	14	Execution successful
+jdk/:tier1	java/lang/RuntimeTests/exec/SleepyCat.java	pass	11	Execution successful
+jdk/:tier1	java/lang/StackWalker/StackStreamState.java	pass	4	Execution successful
+jdk/:tier1	java/lang/String/CompactString/Contains.java	pass	13	Execution successful
+jdk/:tier1	java/lang/String/HashCode.java	pass	10	Execution successful
+jdk/:tier1	java/lang/String/concat/HugeConcatTest.java	fail	8	Execution failed: `main' threw exception: java.lang.OutOfMemoryError: Java heap space	interpreted: fail
+jdk/:tier1	java/lang/StringBuffer/SetLength.java	pass	5	Execution successful
+jdk/:tier1	java/lang/System/LoggerFinder/DefaultLoggerFinderTest/DefaultLoggerFinderTest.java	pass	10	Execution successful
+jdk/:tier1	java/lang/System/finalization/FinInterrupt.java	pass	5	Execution successful
+jdk/:tier1	java/lang/Thread/virtual/ParkWithFixedThreadPool.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/ThreadLocal/ImmutableLocal.java	pass	5	Execution successful
+jdk/:tier1	java/lang/annotation/MalformedAnnotationTest.java	pass	8	Execution successful
+jdk/:tier1	java/lang/annotation/typeAnnotations/TestReceiverTypeParameterizedConstructor.java	pass	4	Execution successful
+jdk/:tier1	java/lang/invoke/CallSiteTest.java	pass	57	Execution successful
+jdk/:tier1	java/lang/invoke/MethodHandleInvokeUOE.java	pass	8	Execution successful
+jdk/:tier1	java/lang/invoke/StringConcatFactory/BasicTest.java	pass	5	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestMethodHandleAccessFloat.java	pass	14	Execution successful
+jdk/:tier1	java/lang/invoke/condy/CondyNestedTest.java	pass	15	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/LambdaReturn.java	pass	5	Execution successful
+jdk/:tier1	java/lang/module/ModuleReferenceTest.java	pass	7	Execution successful
+jdk/:tier1	java/lang/reflect/AccessFlag/RequiredMethodParameterFlagTest.java	pass	10	Execution successful
+jdk/:tier1	java/lang/reflect/Field/mutateFinals/jni/JNIAttachMutatorTest.java	desktop	25	desktop fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure | ours fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure
+jdk/:tier1	java/lang/reflect/Method/invoke/TestPrivateInterfaceMethodReflect.java	pass	5	Execution successful
+jdk/:tier1	java/lang/reflect/Proxy/nonPublicProxy/DefaultMethodProxy.java	pass	10	Execution successful
+jdk/:tier1	java/math/BigDecimal/IntegralValueTests.java	pass	5	Execution successful
+jdk/:tier1	java/math/BigInteger/PrimeTest.java	pass	46	Execution successful
+jdk/:tier1	java/util/AbstractList/FailFastIterator.java	pass	4	Execution successful
+jdk/:tier1	java/util/Base64/TestBase64.java	pass	16	Execution successful
+jdk/:tier1	java/util/Calendar/CalendarLeapYearAddTest.java	pass	9	Execution successful
+jdk/:tier1	java/util/Calendar/bug4401223.java	pass	8	Execution successful
+jdk/:tier1	java/util/Collections/EqualsTest.java	pass	3	Execution successful
+jdk/:tier1	java/util/Currency/CurrencyTest.java	pass	18	Execution successful
+jdk/:tier1	java/util/EnumSet/Range.java	pass	7	Execution successful
+jdk/:tier1	java/util/Hashtable/IllegalLoadFactor.java	pass	7	Execution successful
+jdk/:tier1	java/util/Locale/CaseCheckVariant.java	pass	13	Execution successful
+jdk/:tier1	java/util/Locale/MatchEmptyWeightCorrectly.java	pass	14	Execution successful
+jdk/:tier1	java/util/Map/MapFactories.java	pass	14	Execution successful
+jdk/:tier1	java/util/Properties/BlankLines.java	pass	8	Execution successful
+jdk/:tier1	java/util/PropertyPermission/PropertyPermissionCollection.java	pass	7	Execution successful
+jdk/:tier1	java/util/ResourceBundle/Control/ControlFactoryTest.java	pass	8	Execution successful
+jdk/:tier1	java/util/ServiceLoader/LinkageErrorsTest.java	pass	21	Execution successful
+jdk/:tier1	java/util/TimeZone/DaylightTimeTest.java	pass	11	Execution successful
+jdk/:tier1	java/util/Vector/ArrayManagement.java	pass	14	Execution successful
+jdk/:tier1	java/util/concurrent/ConcurrentHashMap/MapLoops.java	pass	26	Execution successful
+jdk/:tier1	java/util/concurrent/FutureTask/BlockingTaskExecutor.java	pass	17	Execution successful
+jdk/:tier1	java/util/concurrent/ThreadPoolExecutor/ConfigChanges.java	pass	12	Execution successful
+jdk/:tier1	java/util/concurrent/locks/Lock/TimedAcquire.java	pass	8	Execution successful
+jdk/:tier1	java/util/jar/JarFile/TurkCert.java	pass	14	Execution successful
+jdk/:tier1	java/util/logging/Handler/StreamHandlerLockingTest.java	pass	10	Execution successful
+jdk/:tier1	java/util/logging/Logger/isLoggable/TestIsLoggable.java	pass	9	Execution successful
+jdk/:tier1	java/util/logging/modules/LogManagerInModule/LogManagerInModuleTest.java	pass	17	Execution successful
+jdk/:tier1	java/util/stream/GatherersWindowSlidingTest.java	pass	15	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/CountTest.java	pass	42	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/StreamParSeqTest.java	pass	10	Execution successful
+jdk/:tier1	java/util/zip/InflateIn_DeflateOut.java	pass	13	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/DeleteTempJarTest.java	pass	22	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/ZipSourceCache.java	pass	14	Execution successful
+jdk/:tier1	jdk/classfile/LimitsTest.java	pass	23	Execution successful
+jdk/:tier1	jdk/classfile/examples/TransformExamples.java	pass	2	Compilation successful
+jdk/:tier1	jdk/internal/misc/Unsafe/CopyMemoryLarge.java	pass	9	Execution successful
+jdk/:tier1	jdk/jfr/api/recording/event/TestLoadEventAfterStart.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	jdk/modules/etc/JdkQualifiedExportTest.java	pass	9	Execution successful
+jdk/:tier1	sun/util/logging/SourceClassName.java	pass	10	Execution successful

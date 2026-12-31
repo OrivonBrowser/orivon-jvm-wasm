@@ -42,7 +42,8 @@ for s in "${sources[@]}"; do
   n=$((n + 1)); o=$tmp/$n.o
   case $s in
     *.c) orivon-cc -O2 -c "$s" -o "$o" -I"$include" -I"$include/linux" ${flags[@]+"${flags[@]}"} ;;
-    *) cxx=yes; orivon-c++ -O2 -c "$s" -o "$o" -I"$include" -I"$include/linux" ${flags[@]+"${flags[@]}"} ;;
+    # A last call that hands on a struct by value would read it in a frame that is given back: port/build.sh says more.
+    *) cxx=yes; orivon-c++ -O2 -fno-optimize-sibling-calls -c "$s" -o "$o" -I"$include" -I"$include/linux" ${flags[@]+"${flags[@]}"} ;;
   esac
   objects+=("$o")
 done

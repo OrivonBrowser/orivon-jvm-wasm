@@ -29,7 +29,13 @@ cp "$MODULES/java.base/jdk/internal/util/Architecture.class" "$WORK/base/jdk/int
 java=("$BOOTJDK/bin/java" --patch-module "java.base=$WORK/base")
 # The notes make leaves beside the classes (_the.*, _element_lists.*) are no part of Java: some megabytes, with the build's own paths in them.
 jmod=("${java[@]}" -m jdk.jlink/jdk.tools.jmod.Main create --target-platform linux-wasm32 --module-version "${version%%[+-]*}" --exclude '**_{the.*,element_lists.marker*}')
-for module in "$MODULES"/*/; do basename "$module"; done | grep -vx java.base | xargs -P "$JOBS" -I{} "${jmod[@]}" --class-path "$MODULES/{}" "$WORK/jmods/{}.jmod"
+for module in "$MODULES"/*/; do basename "$module"; done | grep -vx java.base | grep -v '^jdk\.incubator\.' | xargs -P "$JOBS" -I{} "${jmod[@]}" --class-path "$MODULES/{}" "$WORK/jmods/{}.jmod"
+# An incubating module is there only for who asks for it (--add-modules), and says so: without these marks it is
+# among the modules every program gets, which OpenJDK's own build sees to in make/CreateJmods.gmk.
+for module in "$MODULES"/jdk.incubator.*/; do
+  [ -d "$module" ] || continue; name=$(basename "$module")
+  "${jmod[@]}" --do-not-resolve-by-default --warn-if-resolved=incubating --class-path "$MODULES/$name" "$WORK/jmods/$name.jmod"
+done
 # java.base last, with the hashes of the others, as OpenJDK builds it (make/CreateJmods.gmk): without them every
 # stack trace names a version beside each module, which no desktop Java prints. java.compiler alone may be replaced.
 "${jmod[@]}" --class-path "$MODULES/java.base" --module-path "$WORK/jmods" --hash-modules '^(?!java\.compiler$)' "$WORK/jmods/java.base.jmod"

@@ -3512,6 +3512,7 @@ bool WasmCompiler::inline_invoke() {
       Method* linked = _linked;
       _linked = nullptr;
       bool done = inline_method(linked, parameters - 1, -1, nullptr);
+      if (done && callee->result_type() == T_VOID && linked->result_type() != T_VOID) pop();
       _linked = linked;
       return done;
     }
@@ -3575,8 +3576,8 @@ void WasmJit::see_access(ResolvedMethodEntry* entry, oop handle, oop descriptor)
 }
 
 // Whether the method takes what the guard was called with, all but the last, and gives what the
-// guard gives. Where the call converts, as an int for the handle of a long, the guard does not
-// call the method but goes by asType. A copy would have an i32 where an i64 belongs, and the
+// guard gives, or something where the guard gives nothing: a result that nobody takes. Where the
+// call converts, as an int for the handle of a long, the guard does not call the method but goes by asType. A copy would have an i32 where an i64 belongs, and the
 // engine refuses the whole module, though that part of it is never run.
 bool WasmCompiler::is_direct_access(Method* guard, Method* target) {
   SignatureStream given(guard->signature()), taken(target->signature());
@@ -3585,8 +3586,9 @@ bool WasmCompiler::is_direct_access(Method* guard, Method* target) {
   }
   if (given.at_return_type()) return false;
   given.next();
-  return given.at_return_type() && (given.type() == T_VOID) == (taken.type() == T_VOID) &&
-         type_of(as_TosState(given.type())) == type_of(as_TosState(taken.type()));
+  if (!given.at_return_type()) return false;
+  if (given.type() == T_VOID || taken.type() == T_VOID) return given.type() == T_VOID;
+  return type_of(as_TosState(given.type())) == type_of(as_TosState(taken.type()));
 }
 
 Method* WasmCompiler::seen_access(ResolvedMethodEntry* entry) {
@@ -3596,10 +3598,12 @@ Method* WasmCompiler::seen_access(ResolvedMethodEntry* entry) {
   return target;
 }
 
-// The guard has a second way to the method, for a result that nobody takes. Only the first is copied.
 bool WasmCompiler::inline_access(Method* guard, int parameters, Method* linked) {
   _linked_bci = -1;
-  for (int bci = 0; _linked_bci < 0 && bci < guard->code_size(); ) {
+  // A guard that gives nothing has two such calls, the second for a method that gives something:
+  // one is copied, the one this method goes by.
+  bool dropped = guard->result_type() == T_VOID && linked->result_type() != T_VOID;
+  for (int bci = 0; (_linked_bci < 0 || dropped) && bci < guard->code_size(); ) {
     address p = guard->code_base() + bci;
     Bytecodes::Code c = Bytecodes::java_code((Bytecodes::Code) *p);
     if (c == Bytecodes::_invokestatic) {

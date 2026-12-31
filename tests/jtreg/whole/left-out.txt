@@ -9,12 +9,16 @@ runtime/NMT/JcmdBaselineDetail.java 0 generic-all
 runtime/NMT/SummaryDiffThreadCount.java 0 generic-all
 runtime/NMT/ReleaseNoCommit.java 0 generic-all
 runtime/Thread/TestThreadDumpMonitorContention.java 0 generic-all
+runtime/NMT/MallocTrackingVerify.java 0 generic-all
+runtime/NMT/ThreadedVirtualAllocTestType.java 0 generic-all
 runtime/jcmd/JcmdCmdLine.java 0 generic-all
 runtime/NMT/ThreadedMallocTestType.java 0 generic-all
 runtime/NMT/VirtualAllocTestType.java 0 generic-all
 compiler/compilercontrol/jcmd/AddLogTest.java 0 generic-all
 
 # Asks whether, or by which of HotSpot's compilers, a method was compiled.
+runtime/HiddenClasses/TestHiddenClassUnloading.java 0 generic-all
+runtime/BootClassAppendProp/BootClassPathAppend.java 0 generic-all
 compiler/intrinsics/mathexact/OverflowTest.java#id6 0 generic-all
 compiler/intrinsics/mathexact/sanity/DecrementExactIntTest.java 0 generic-all
 compiler/longcountedloops/TestShortRunningLongCountedLoop.java 0 generic-all
@@ -111,3 +115,101 @@ serviceability/jvmti/DynamicCodeGenerated/DynamicCodeGeneratedTest.java 0 generi
 
 # Wants a wrong number of HotSpot's compiler threads refused, which nothing here looks at.
 compiler/arguments/CheckCICompilerCount.java 0 generic-all
+
+# Asks how large HotSpot's thread stacks are or how much of them is committed: a thread here has its stack and a half as
+# much again for the interpreter, in one memory that has no commit (port/build.sh, patches/openjdk/0300).
+runtime/Thread/TestAlwaysPreTouchStacks.java 0 generic-all
+runtime/whitebox/WBStackSize.java 0 generic-all
+
+# Wants a too long path to a C library to end Java as it starts: the libraries are part of the program, so no path is built.
+runtime/LoadLibrary/TestSunBootLibraryPath.java 0 generic-all
+
+# jcmd and jstack again, asked for by a program the test starts.
+runtime/NMT/JcmdWithNMTDisabled.java 0 generic-all
+runtime/NMT/JcmdSummaryDiff.java 0 generic-all
+runtime/NMT/JcmdSummaryStatistics.java 0 generic-all
+runtime/CommandLine/OptionsValidation/TestJcmdOutput.java 0 generic-all
+runtime/cds/DumpSymbolAndStringTable.java 0 generic-all
+runtime/Thread/TestThreadDumpClassInitMonitor.java 0 generic-all
+runtime/Thread/TestThreadDumpSMRInfo.java 0 generic-all
+runtime/ElfDecoder/TestElfDirectRead.java#id0 0 generic-all
+
+# What a site does not have (notes/docs/java.mdx): class archives, a shell, a parent process.
+runtime/cds/appcds/aotCache/CloseSystemOut.java 0 generic-all
+runtime/Thread/ThreadCountLimit.java#id0 0 generic-all
+java/lang/ProcessHandle/Basic.java 0 generic-all
+
+# Wants a compiler's arena to run into its limit of native memory: ours compiles without HotSpot's arenas.
+runtime/NMT/MallocLimitTest.java#compiler-limit-fatal 0 generic-all
+
+# Two mappings of one range of a file are one piece of memory here (notes/docs/java.mdx).
+java/foreign/TestSegmentOverlap.java 0 generic-all
+
+# Asks for more heap than a 32-bit machine holds (-Xmx4g).
+jdk/internal/util/ModifiedUtfTest.java 0 generic-all
+
+# The tests' helper lays a struct out for a 32-bit x86, where a double is aligned to 4; C here aligns it to 8.
+java/foreign/TestFunctionDescriptor.java 0 generic-all
+java/foreign/TestIllegalLink.java 0 generic-all
+java/foreign/largestub/TestLargeStub.java 0 generic-all
+
+# Wants HotSpot's compiler to drop an object a method still holds; ours keeps it, as the interpreter does.
+java/lang/ref/ReachabilityFenceTest.java 0 generic-all
+
+# Runs a shell script, and a site has no shell.
+java/lang/ProcessBuilder/DestroyTest.java 0 generic-all
+
+# The same helper as above (a double aligned to 4).
+java/foreign/TestLinker.java 0 generic-all
+java/foreign/StdLibTest.java 0 generic-all
+
+# A debugger cannot force a return here (notes/docs/java.mdx): the test waits for the return to the end of its time.
+com/sun/jdi/EarlyReturnTest.java 0 generic-all
+
+# Starts a virtual thread for each of 9999 items, and here each is a thread of its own (notes/docs/java.mdx): past its time, no wrong answer.
+java/util/stream/GatherersMapConcurrentTest.java 0 generic-all
+
+# -Xmx8G: more heap than a 32-bit machine holds.
+java/lang/String/concat/HugeConcatTest.java 0 generic-all
+
+# Looks at its child with jps and jmap.
+java/util/concurrent/locks/Lock/TimedAcquireLeak.java 0 generic-all
+
+# 512 threads that each take their own memory: more threads than a program here can have (notes/docs/java.mdx).
+java/foreign/TestBufferStackStress.java 0 generic-all
+
+# jcmd again (runtime's shares).
+runtime/Metaspace/PrintMetaspaceDcmd.java 0 generic-all
+runtime/NMT/BaselineWithParameter.java 0 generic-all
+runtime/NMT/CommitOverlappingRegions.java 0 generic-all
+runtime/NMT/JcmdDetailDiff.java 0 generic-all
+runtime/NMT/JcmdScale.java 0 generic-all
+runtime/NMT/JcmdScaleDetail.java 0 generic-all
+runtime/NMT/JcmdSummaryClass.java 0 generic-all
+runtime/NMT/MallocRoundingReportTest.java 0 generic-all
+runtime/NMT/MallocSiteTypeChange.java 0 generic-all
+runtime/NMT/PeakMallocTest.java 0 generic-all
+runtime/NMT/SafepointPollingPages.java 0 generic-all
+runtime/NMT/TotalMallocMmapDiffTest.java 0 generic-all
+runtime/NMT/UnsafeAllocMemory.java 0 generic-all
+runtime/NMT/VirtualAllocAttemptReserveMemoryAt.java 0 generic-all
+runtime/NMT/VirtualAllocCommitMerge.java 0 generic-all
+runtime/NMT/VirtualAllocCommitUncommitRecommit.java 0 generic-all
+
+# Wants a VM named Client or Server: this one is HotSpot's Zero.
+tools/launcher/ExecutionEnvironment.java 0 generic-all
+
+# Pops frames, which this VM says it does not support (notes/docs/java.mdx).
+com/sun/jdi/PopAndStepTest.java 0 generic-all
+
+# Wants to be told of a datagram sent to a closed port, which the host does not tell (notes/docs/java.mdx).
+com/sun/jndi/dns/ConfigTests/PortUnreachable.java 0 generic-all
+
+# Starts `find -follow`: the shim's find knows no such option.
+java/nio/file/Files/walkFileTree/FindTest.java 0 generic-all
+
+# Asks for the computer's own Kerberos library (sun.security.jgss.native): a site has no library of the computer.
+sun/security/krb5/auto/Cleaners.java 0 generic-all
+
+# Starts lib/jexec, a program of Linux.
+tools/launcher/Jexec.java 0 generic-all

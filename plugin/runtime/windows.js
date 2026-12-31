@@ -600,9 +600,9 @@ export function showWindows(stream, host, options = {}) {
     if (win) mouse(win, ENTERED, 0, at(win), modifiers);
   }
 
+  const nearClick = (event) => Math.abs(event.clientX - click.x) <= CLICK_SLACK && Math.abs(event.clientY - click.y) <= CLICK_SLACK;
   function pressCount(win, button, event) {
-    const near = Math.abs(event.clientX - click.x) <= CLICK_SLACK && Math.abs(event.clientY - click.y) <= CLICK_SLACK;
-    const again = click.win === win && click.button === button && near && event.timeStamp - click.at <= CLICKED_AFTER_MS;
+    const again = click.win === win && click.button === button && nearClick(event) && event.timeStamp - click.at <= CLICKED_AFTER_MS;
     click = { win, button, x: event.clientX, y: event.clientY, at: event.timeStamp, count: again ? click.count + 1 : 1 };
     return click.count;
   }
@@ -735,7 +735,11 @@ export function showWindows(stream, host, options = {}) {
       touch.state = 'dragging';
       touchPress(touch, { ...pointAt(event), clientX: touch.startX, clientY: touch.startY }, 1, false);
     }
-    if (touch.state === 'dragging') mouse(touch.win, DRAGGED, 1, place(touch.win, event), MOD.BUTTON1);
+    if (touch.state === 'dragging') {
+      // As a mouse's: the release at the end of a drag has a count of 0.
+      if (!nearClick(event)) click = { count: 0 };
+      mouse(touch.win, DRAGGED, 1, place(touch.win, event), MOD.BUTTON1);
+    }
   }
 
   const pointAt = (e) => ({ timeStamp: e.timeStamp, buttons: 1, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey });
@@ -838,6 +842,8 @@ export function showWindows(stream, host, options = {}) {
       return;
     }
     if (pressed) {
+      // What was a drag is no click any more: its release has a count of 0, as on a desktop.
+      if (!nearClick(event)) click = { count: 0 };
       const at = place(pressed.win, event);
       const inside = at[0] >= 0 && at[1] >= 0 && at[0] < pressed.win.width && at[1] < pressed.win.height;
       hover(inside ? pressed.win : null, null, event);

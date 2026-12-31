@@ -122,7 +122,7 @@ LEFT 511 jit/Edges jit/Forms jit/JitCheck jit/Lengths
 LEFT 516 jit/Edges jit/Forms jit/JitCheck jit/Lengths
 LEFT 517 jit/Forms jit/JitCheck
 LEFT 521 jit/Forms jit/JitCheck
-LEFT 528 
+LEFT 528
 LEFT 529 jit/Forms jit/JitCheck
 LEFT 531 jit/Edges jit/Forms jit/JitCheck jit/Lengths
 LEFT 532 jit/Edges jit/Forms jit/JitCheck jit/Lengths
@@ -320,161 +320,769 @@ LEFT 1238 jit/Forms jit/JitCheck
 LEFT 1239 jit/Forms jit/JitCheck
 LEFT 1243 jit/Forms jit/JitCheck
 LEFT 1248 jit/Forms jit/JitCheck
-LEFT 1262 jit/Forms jit/JitCheck
-LEFT 1267 jit/DeepWide jit/Edges jit/Links
-LEFT 1269 jit/Forms jit/JitCheck
-LEFT 1274 jit/Forms jit/JitCheck
+LEFT 1266 jit/Forms jit/JitCheck
+LEFT 1271 jit/DeepWide jit/Edges jit/Links
+LEFT 1273 jit/Forms jit/JitCheck
 LEFT 1278 jit/Forms jit/JitCheck
-LEFT 1334 jit/Forms jit/JitCheck
-LEFT 1337 jit/Forms jit/JitCheck
-LEFT 1338 jit/Forms jit/JitCheck
-LEFT 1341 jit/Forms jit/JitCheck
-LEFT 1342 jit/Forms jit/JitCheck
-LEFT 1344 jit/Forms jit/JitCheck
-LEFT 1347 jit/Forms jit/JitCheck
-LEFT 1349 
-LEFT 1350 jit/Forms jit/JitCheck
+LEFT 1282 jit/Forms jit/JitCheck
+LEFT 1348 jit/Forms jit/JitCheck
+LEFT 1351 jit/Forms jit/JitCheck
+LEFT 1352 jit/Forms jit/JitCheck
 LEFT 1355 jit/Forms jit/JitCheck
+LEFT 1356 jit/Forms jit/JitCheck
+LEFT 1358 jit/Forms jit/JitCheck
 LEFT 1361 jit/Forms jit/JitCheck
-LEFT 1362 jit/Forms jit/JitCheck
+LEFT 1363
 LEFT 1364 jit/Forms jit/JitCheck
-LEFT 1366 
-LEFT 1370 jit/Forms jit/JitCheck
+LEFT 1369 jit/Forms jit/JitCheck
+LEFT 1375 jit/Forms jit/JitCheck
 LEFT 1376 jit/Forms jit/JitCheck
-LEFT 1377 jit/Forms jit/JitCheck
-LEFT 1380 jit/Forms jit/JitCheck
-LEFT 1383 jit/Forms jit/JitCheck
-LEFT 1385 jit/Forms jit/JitCheck
-LEFT 1393 jit/Forms jit/JitCheck
+LEFT 1378 jit/Forms jit/JitCheck
+LEFT 1380
+LEFT 1384 jit/Forms jit/JitCheck
+LEFT 1390 jit/Forms jit/JitCheck
+LEFT 1391 jit/Forms jit/JitCheck
 LEFT 1394 jit/Forms jit/JitCheck
-LEFT 1405 jit/Forms jit/JitCheck
+LEFT 1397 jit/Forms jit/JitCheck
+LEFT 1399 jit/Forms jit/JitCheck
 LEFT 1407 jit/Forms jit/JitCheck
-LEFT 1412 jit/Forms jit/JitCheck
-LEFT 1413 jit/Forms jit/JitCheck
-LEFT 1415 
-LEFT 1432 jit/Forms jit/JitCheck
-LEFT 1444 jit/Forms jit/JitCheck
-LEFT 1488 jit/Forms jit/JitCheck
-LEFT 1491 jit/Forms jit/JitCheck
-LEFT 1493 jit/Forms jit/JitCheck
-LEFT 1503 jit/Forms jit/JitCheck
-LEFT 1506 jit/Forms jit/JitCheck
-LEFT 1508 jit/DeepWide jit/Rare
-LEFT 1509 jit/DeepWide jit/Edges jit/Rare
-LEFT 1511 jit/DeepWide jit/Edges jit/Rare
-LEFT 1513 jit/DeepWide jit/Rare
-LEFT 1514 
-LEFT 1516 jit/DeepWide jit/Edges jit/Rare
-LEFT 1520 
-LEFT 1522 jit/Forms jit/JitCheck
-LEFT 1524 jit/Forms jit/JitCheck
-LEFT 1527 jit/Forms jit/JitCheck
-LEFT 1530 jit/Forms jit/JitCheck
-LEFT 1531 jit/Forms jit/JitCheck
+LEFT 1408 jit/Forms jit/JitCheck
+LEFT 1419 jit/Forms jit/JitCheck
+LEFT 1421 jit/Forms jit/JitCheck
+LEFT 1426 jit/Forms jit/JitCheck
+LEFT 1427 jit/Forms jit/JitCheck
+LEFT 1429
+LEFT 1446 jit/Forms jit/JitCheck
+LEFT 1458 jit/Forms jit/JitCheck
+LEFT 1502 jit/Forms jit/JitCheck
+LEFT 1505 jit/Forms jit/JitCheck
+LEFT 1507 jit/Forms jit/JitCheck
+LEFT 1517 jit/Forms jit/JitCheck
+LEFT 1520 jit/Forms jit/JitCheck
+LEFT 1522 jit/DeepWide jit/Rare
+LEFT 1523 jit/DeepWide jit/Edges jit/Rare
+LEFT 1525 jit/DeepWide jit/Edges jit/Rare
+LEFT 1527 jit/DeepWide jit/Rare
+LEFT 1528
+LEFT 1530 jit/DeepWide jit/Edges jit/Rare
+LEFT 1534
+LEFT 1536 jit/Forms jit/JitCheck
 LEFT 1538 jit/Forms jit/JitCheck
-LEFT 1551 jit/Forms jit/JitCheck
-LEFT 1557 jit/Forms jit/JitCheck
-LEFT 1558 jit/Forms jit/JitCheck
-LEFT 1560 jit/Forms jit/JitCheck
-LEFT 1569 jit/Forms jit/JitCheck
-LEFT 1576 jit/Forms jit/JitCheck
-LEFT 1579 jit/Forms jit/JitCheck
-LEFT 1581 jit/Forms jit/JitCheck
-LEFT 1584 jit/Forms jit/JitCheck
-LEFT 1585 jit/Forms jit/JitCheck
-LEFT 1587 jit/Forms jit/JitCheck
+LEFT 1541 jit/Forms jit/JitCheck
+LEFT 1544 jit/Forms jit/JitCheck
+LEFT 1545 jit/Forms jit/JitCheck
+LEFT 1552 jit/Forms jit/JitCheck
+LEFT 1565 jit/Forms jit/JitCheck
+LEFT 1571 jit/Forms jit/JitCheck
+LEFT 1572 jit/Forms jit/JitCheck
+LEFT 1574 jit/Forms jit/JitCheck
+LEFT 1583 jit/Forms jit/JitCheck
 LEFT 1590 jit/Forms jit/JitCheck
-LEFT 1594 jit/Forms jit/JitCheck
-LEFT 1600 jit/Forms jit/JitCheck
+LEFT 1593 jit/Forms jit/JitCheck
+LEFT 1595 jit/Forms jit/JitCheck
+LEFT 1598 jit/Forms jit/JitCheck
+LEFT 1599 jit/Forms jit/JitCheck
+LEFT 1601 jit/Forms jit/JitCheck
 LEFT 1604 jit/Forms jit/JitCheck
-LEFT 1607 jit/Forms jit/JitCheck
-LEFT 1622 jit/Forms jit/JitCheck
-LEFT 1626 jit/Forms jit/JitCheck
-LEFT 1629 jit/Forms jit/JitCheck
-LEFT 1635 jit/Edges jit/JitCheck
-LEFT 1638 jit/Forms jit/JitCheck
-LEFT 1645 
-LEFT 1660 jit/Forms jit/JitCheck
-LEFT 1667 jit/Forms jit/JitCheck
-LEFT 1671 jit/Edges jit/JitCheck
+LEFT 1608 jit/Forms jit/JitCheck
+LEFT 1614 jit/Forms jit/JitCheck
+LEFT 1618 jit/Forms jit/JitCheck
+LEFT 1621 jit/Forms jit/JitCheck
+LEFT 1636 jit/Forms jit/JitCheck
+LEFT 1640 jit/Forms jit/JitCheck
+LEFT 1643 jit/Forms jit/JitCheck
+LEFT 1649 jit/Edges jit/JitCheck
+LEFT 1652 jit/Forms jit/JitCheck
+LEFT 1659
 LEFT 1674 jit/Forms jit/JitCheck
-LEFT 1676 jit/Edges jit/JitCheck
-LEFT 1677 jit/Forms jit/JitCheck
-LEFT 1679 
-LEFT 1682 
-LEFT 1683 
-LEFT 1685 
+LEFT 1681 jit/Forms jit/JitCheck
+LEFT 1685 jit/Edges jit/JitCheck
+LEFT 1688 jit/Forms jit/JitCheck
+LEFT 1690 jit/Edges jit/JitCheck
 LEFT 1691 jit/Forms jit/JitCheck
-LEFT 1692 jit/Forms jit/JitCheck
-LEFT 1694 
-LEFT 1695 jit/GivenUp
-LEFT 1697 jit/Forms jit/JitCheck
-LEFT 1700 jit/GivenUp
-LEFT 1709 jit/Forms jit/JitCheck
-LEFT 1710 jit/Forms jit/JitCheck
+LEFT 1693
+LEFT 1696
+LEFT 1697
+LEFT 1699
+LEFT 1705 jit/Forms jit/JitCheck
+LEFT 1706 jit/Forms jit/JitCheck
+LEFT 1708
+LEFT 1709 jit/GivenUp
 LEFT 1711 jit/Forms jit/JitCheck
-LEFT 1712 jit/Forms jit/JitCheck
-LEFT 1717 jit/Forms jit/JitCheck
-LEFT 1725 
+LEFT 1714 jit/GivenUp
+LEFT 1726 jit/Forms jit/JitCheck
+LEFT 1727 jit/Forms jit/JitCheck
 LEFT 1728 jit/Forms jit/JitCheck
 LEFT 1729 jit/Forms jit/JitCheck
-LEFT 1730 jit/Forms jit/JitCheck
-LEFT 1731 jit/Forms jit/JitCheck
-LEFT 1735 jit/Forms jit/JitCheck
-LEFT 1742 jit/Forms jit/JitCheck
-LEFT 1743 jit/Forms jit/JitCheck
-LEFT 1745 jit/Forms jit/JitCheck
-LEFT 1746 jit/Forms jit/JitCheck
-LEFT 1750 jit/Edges jit/Forms
-LEFT 1753 jit/Forms jit/JitCheck
-LEFT 1755 jit/Edges jit/Forms
-LEFT 1756 jit/Edges jit/Forms
-LEFT 1758 jit/Forms jit/JitCheck
-LEFT 1760 jit/Forms jit/JitCheck
+LEFT 1734 jit/Forms jit/JitCheck
+LEFT 1742
+LEFT 1747 jit/Forms jit/JitCheck
+LEFT 1748 jit/Forms jit/JitCheck
+LEFT 1749 jit/Forms jit/JitCheck
+LEFT 1750 jit/Forms jit/JitCheck
+LEFT 1754 jit/Forms jit/JitCheck
+LEFT 1761 jit/Forms jit/JitCheck
 LEFT 1762 jit/Forms jit/JitCheck
-LEFT 1763 jit/Forms jit/JitCheck
-LEFT 1765 jit/Edges jit/Forms
-LEFT 1766 jit/Forms jit/JitCheck
-LEFT 1771 jit/Forms jit/JitCheck
-LEFT 1773 jit/Forms jit/JitCheck
-LEFT 1775 jit/Forms jit/JitCheck
+LEFT 1764 jit/Forms jit/JitCheck
+LEFT 1765 jit/Forms jit/JitCheck
+LEFT 1769 jit/Edges jit/Forms
+LEFT 1772 jit/Forms jit/JitCheck
+LEFT 1774 jit/Edges jit/Forms
+LEFT 1775 jit/Edges jit/Forms
+LEFT 1777 jit/Forms jit/JitCheck
+LEFT 1779 jit/Forms jit/JitCheck
+LEFT 1781 jit/Forms jit/JitCheck
+LEFT 1782 jit/Forms jit/JitCheck
+LEFT 1784 jit/Edges jit/Forms
+LEFT 1785 jit/Forms jit/JitCheck
 LEFT 1790 jit/Forms jit/JitCheck
-LEFT 1791 jit/Edges jit/Forms
-LEFT 1793 jit/Forms jit/JitCheck
-LEFT 1799 jit/Forms jit/JitCheck
-LEFT 1800 jit/Forms jit/JitCheck
-LEFT 1802 jit/Forms jit/JitCheck
-LEFT 1804 jit/Edges jit/JitCheck
-LEFT 1806 jit/Edges jit/JitCheck
-LEFT 1808 jit/Edges jit/JitCheck
-LEFT 1811 jit/Unloaded jit/UnloadedCalls
+LEFT 1792 jit/Forms jit/JitCheck
+LEFT 1794 jit/Forms jit/JitCheck
+LEFT 1809 jit/Forms jit/JitCheck
+LEFT 1810 jit/Edges jit/Forms
+LEFT 1812 jit/Forms jit/JitCheck
+LEFT 1818 jit/Forms jit/JitCheck
 LEFT 1819 jit/Forms jit/JitCheck
 LEFT 1821 jit/Forms jit/JitCheck
-LEFT 1822 jit/Forms jit/JitCheck
-LEFT 1825 jit/Locking jit/Rare
-LEFT 1832 jit/DeepWide jit/JitCheck jit/Rare
-LEFT 1836 jit/Forms jit/JitCheck
+LEFT 1823 jit/Edges jit/JitCheck
+LEFT 1825 jit/Edges jit/JitCheck
+LEFT 1827 jit/Edges jit/JitCheck
+LEFT 1830 jit/Unloaded jit/UnloadedCalls
 LEFT 1838 jit/Forms jit/JitCheck
-LEFT 1839 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1845 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1849 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1850 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1852 jit/FirstDeep jit/GoesRound jit/InitDeep
-LEFT 1856 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1867 jit/FirstDeep jit/GoesRound jit/InitDeep
-LEFT 1868 jit/FirstDeep jit/GoesRound jit/InitDeep
-LEFT 1874 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1880 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1886 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1888 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1889 jit/FirstDeep jit/JitCheck jit/Rare
-LEFT 1893 jit/Forms jit/JitCheck
-LEFT 1895 jit/Locking jit/Rare
-LEFT 1896 jit/Forms jit/JitCheck
-LEFT 1899 jit/FirstUseDeepDown jit/InitDeep
-LEFT 1900 jit/Forms jit/JitCheck
-LEFT 1903 jit/Forms jit/JitCheck
-LEFT 1910 jit/DeepWide jit/JitCheck jit/Rare
-LEFT 1911 jit/DeepWide jit/JitCheck jit/Rare
-LEFT 1915 jit/DeepWide jit/JitCheck jit/Rare
-LEFT 1920 jit/DeepWide jit/JitCheck jit/Rare
+LEFT 1840 jit/Forms jit/JitCheck
+LEFT 1841 jit/Forms jit/JitCheck
+LEFT 1844 jit/Locking jit/Rare
+LEFT 1851 jit/DeepWide jit/JitCheck jit/Rare
+LEFT 1855 jit/Forms jit/JitCheck
+LEFT 1857 jit/Forms jit/JitCheck
+LEFT 1858 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1864 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1868 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1869 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1871 jit/FirstDeep jit/GoesRound jit/InitDeep
+LEFT 1875 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1886 jit/FirstDeep jit/GoesRound jit/InitDeep
+LEFT 1887 jit/FirstDeep jit/GoesRound jit/InitDeep
+LEFT 1893 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1899 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1905 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1907 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1908 jit/FirstDeep jit/JitCheck jit/Rare
+LEFT 1912 jit/Forms jit/JitCheck
+LEFT 1914 jit/Locking jit/Rare
+LEFT 1915 jit/Forms jit/JitCheck
+LEFT 1918 jit/FirstUseDeepDown jit/InitDeep
+LEFT 1919 jit/Forms jit/JitCheck
+LEFT 1922 jit/Forms jit/JitCheck
+LEFT 1929 jit/DeepWide jit/JitCheck jit/Rare
+LEFT 1930 jit/DeepWide jit/JitCheck jit/Rare
+LEFT 1934 jit/DeepWide jit/JitCheck jit/Rare
+LEFT 1939 jit/DeepWide jit/JitCheck jit/Rare
+KILLED 184 jit/JitCheck exit 134
+KILLED 180 jit/Stays answer
+KILLED 1220 jit/Stays answer
+KILLED 192 gc/MarkedG1 exit 1
+SURVIVED 1252
+KILLED 1260 jit/Forms exit 134
+KILLED 1276 jit/Answers answer
+SURVIVED 1280
+SURVIVED 1256
+KILLED 1288 jit/MemoryLoops answer
+UNREACHED 1296
+KILLED 1300 jit/MemoryLoops answer
+KILLED 1304 jit/MemoryLoops answer
+UNREACHED 1308
+SURVIVED 1292
+KILLED 1316 jit/MemoryLoops answer
+UNREACHED 1329
+UNREACHED 1334
+KILLED 1338 jit/MemoryLoops answer
+SURVIVED 1312
+KILLED 1342 jit/MemoryLoops answer
+KILLED 24 jit/Stays answer
+SURVIVED 16
+SURVIVED 32
+KILLED 48 gc/MarkedG1 answer
+SURVIVED 80
+KILLED 92 jit/Stays answer
+SURVIVED 36
+KILLED 124 jit/Stays answer
+SURVIVED 108
+KILLED 144 jit/Unloaded exit 134
+SURVIVED 128
+SURVIVED 196
+KILLED 1180 jit/AccessCopied answer
+KILLED 1248 jit/AccessCopied answer
+KILLED 201 jit/JitCheck timeout
+SURVIVED 1033
+LEFT 1105 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops
+KILLED 1133 jit/Edges answer
+LEFT 1249 jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare bytes/eager bytes/late jit/DeepWide jit/ThroughAnInterface jit/SuperOfAnInterface gc/NullReceiver jit/UnloadedCalls fuzz/eager
+LEFT 1257 jit/JitCheck fuzz/inline jit/Stays bytes/eager bytes/late jit/MemoryLoops threads/Locks gc/MovingGraph jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel jit/Redefined
+LEFT 1281 jit/JitCheck fuzz/inline jit/Stays bytes/eager bytes/late jit/MemoryLoops threads/Locks gc/MovingGraph jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel jit/Redefined
+LEFT 1289 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/NoTlabInstance jit/MemoryLoops jit/GoesRound lang/ClassInit lang/Handles
+KILLED 1293 jit/MemoryLoops answer
+UNREACHED 1297
+KILLED 1301 jit/MemoryLoops answer
+SURVIVED 1305
+LEFT 1309 jit/JitCheck fuzz/inline jit/Stays bytes/eager bytes/late jit/MemoryLoops lang/Handles threads/ForkJoinAndFutures lang/UnixIdentity threads/Locks gc/MovingGraph threads/Pools jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel
+KILLED 1313 jit/JitCheck exit 134
+LEFT 1326 jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/GoesRound jit/MissingField jit/DeepWide jit/Unbalanced jit/ChecksKept jit/ThroughAnInterface jit/SuperOfAnInterface
+KILLED 1331 jit/MemoryLoops answer
+KILLED 1335 jit/MemoryLoops answer
+KILLED 1339 jit/MemoryLoops answer
+KILLED 1343 jit/AccessCopied answer
+SURVIVED 1363
+KILLED 1659 jit/Away exit 134
+LEFT 1699 jit/Waits jit/Blocks
+LEFT 1742 bytes/eager jit/ManyMethods
+KILLED 165 jit/SwappedMaking answer
+KILLED 517 jit/AccessCopied answer
+KILLED 521 jit/AccessCopied answer
+KILLED 529 jit/AccessCopied answer
+KILLED 545 jit/AccessCopied answer
+LEFT 549 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 729 jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers
+LEFT 761 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 805 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 857 jit/AccessCopied invalid
+KILLED 861 jit/AccessCopied invalid
+KILLED 865 jit/Stays answer
+LEFT 881 jit/Stays bytes/late fuzz/noinline
+LEFT 889 bytes/eager bytes/late jit/Misaligned
+KILLED 897 jit/AccessCopied answer
+LEFT 901 jit/AccessCopied fuzz/inline jit/Stays jit/Answers gc/MemoryBeans jit/Misaligned
+LEFT 917 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 937 jit/Edges answer
+LEFT 957 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 961 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 965 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 985 jit/Stays answer
+KILLED 993 jit/Stays answer
+KILLED 997 jit/Stays answer
+LEFT 1001 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1053 jit/Edges answer
+LEFT 1069 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1077 jit/Stays answer
+LEFT 1085 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1113 jit/AccessCopied answer
+LEFT 1117 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1121 fuzz/inline bytes/eager bytes/late
+LEFT 1125 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1169 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1213 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+SURVIVED 1217
+KILLED 1221 jit/AccessCopied answer
+LEFT 1273 jit/AccessCopied fuzz/inline bytes/eager jit/MemoryLoops threads/Locks gc/MovingGraph
+KILLED 1351 jit/Stays answer
+LEFT 1355 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1375 jit/AccessCopied invalid
+KILLED 1391 jit/Stays answer
+KILLED 1399 jit/AccessCopied invalid
+KILLED 1407 jit/AccessCopied invalid
+LEFT 1419 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1427 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1507 jit/AccessCopied answer
+SURVIVED 1527
+KILLED 1571 jit/Stays answer
+LEFT 1583 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1595 jit/AccessCopied invalid
+KILLED 1599 jit/AccessCopied invalid
+LEFT 1643 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1691 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1711 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1726 jit/Stays answer
+KILLED 1734 jit/AccessCopied answer
+KILLED 1748 jit/Stays answer
+KILLED 1764 jit/Stays answer
+KILLED 1772 jit/Stays answer
+LEFT 1784 jit/Stays jit/Rare bytes/late jit/DeepWide
+KILLED 1792 jit/Stays answer
+LEFT 1812 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1840 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1844 bytes/eager bytes/late jit/WideAfterSmall lang/StackOverflow jit/DeepWide
+LEFT 1912 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 133 jit/SwappedMaking
+LEFT 905 jit/AccessCopied jit/Stays jit/Answers jit/Misaligned threads/ForkJoinAndFutures lang/Numbers threads/Locks
+KILLED 1523 bytes/eager invalid
+LEFT 1864 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+LEFT 1868 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+LEFT 1908 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+LEFT 577 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 589 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 597 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 625 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 629 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+KILLED 637 jit/Stays answer
+LEFT 653 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 661 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 693 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 713 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 921 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 925 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1013 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1041 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1149 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1177 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1189 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1193 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+KILLED 1233 jit/AccessCopied answer
+LEFT 369 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+LEFT 385 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+LEFT 437 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+LEFT 441 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+KILLED 457 jit/AccessCopied answer
+LEFT 473 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+KILLED 21 jit/Stays answer
+KILLED 25 jit/Stays answer
+LEFT 29 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+KILLED 65 jit/Stays answer
+KILLED 73 jit/Stays answer
+LEFT 105 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 149 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 177 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+KILLED 189 jit/Stays answer
+LEFT 193 jit/Stays bytes/eager
+KILLED 209 jit/Stays answer
+LEFT 281 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 317 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 353 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 361 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 401 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 449 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+SURVIVED 97
+KILLED 277 jit/Stays answer
+LEFT 61 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 117 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 157 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 173 jit/AccessCopied jit/Stays jit/Locking bytes/late
+KILLED 221 jit/Locking exit 134
+KILLED 225 jit/Locking exit 134
+LEFT 1257 jit/AccessCopied fuzz/eager jit/Full jit/SwappedUnder
+LEFT 1281 jit/AccessCopied fuzz/eager jit/Full jit/SwappedUnder
+LEFT 1249 threads/MonitorCases jit/Full gc/KindsOfStores
+LEFT 1309 jit/AccessCopied threads/Dump fuzz/noinline jit/Redefined fuzz/eager jit/Full
+LEFT 1289 jit/AccessCopied jit/MissingField lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept
+LEFT 1326 jit/Unloaded gc/NullReceiver gc/HandleOverflow jit/Deep gc/Moves gc/MovesNoTlab jit/UnloadedCalls fuzz/eager
+LEFT 1105 jit/AccessCopied jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall
+LEFT 1699 jit/Options threads/VirtualMany
+SURVIVED 1742
+SURVIVED 133
+LEFT 881 jit/UnloadedCalls fuzz/eager jit/Full threads/Clocks jit/SwappedMaking jit/Options
+SURVIVED 889
+SURVIVED 1121
+LEFT 1784 bytes/eager lang/TraceNames jit/Unloaded fuzz/eager jit/Away jit/Options jit/Slots
+SURVIVED 729
+SURVIVED 1844
+SURVIVED 193
+LEFT 549 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 761 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 805 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/NullHandle jit/NoTlabInstance jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/ClassInit lang/Handles jit/MissingField jit/LoopAtZero gc/References lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/Locks gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown lang/Fma jit/Unloaded gc/NullReceiver jit/VolatileGetter gc/HandleOverflow jit/Accesses jit/Deep jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel threads/Dump gc/Moves
+KILLED 901 gc/MovingGraph exit 134
+LEFT 917 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 957 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 961 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 965 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 1001 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField gc/References lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/Locks jit/InitDeep jit/FirstUseDeepDown threads/Pools lang/Fma jit/Unloaded gc/NullReceiver jit/VolatileGetter gc/HandleOverflow jit/Accesses jit/Deep jit/ClosedUnder threads/Dump gc/Moves fuzz/noinline
+KILLED 1069 jit/NarrowCall answer
+SURVIVED 1699
+LEFT 1085 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1117 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1125 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1169 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1213 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1273 bytes/late jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel jit/Redefined fuzz/eager jit/SwappedUnder threads/Clocks gc/KindsOfStores jit/RedefinedInside jit/SwappedMaking
+LEFT 1355 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1419 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1427 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1583 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1643 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/FirstDeep jit/NoTlabInstance jit/GoesRound jit/MissingField jit/DeepWide jit/NarrowCall jit/Unbalanced jit/ChecksKept jit/AbstractCall jit/FourTimes jit/SuperOfAnInterface lang/UnixIdentity lang/Numbers gc/ObjectGraph threads/Locks gc/MovingGraph jit/InitDeep jit/ArrayClassLate jit/Unloaded threads/DeepLocks jit/VolatileGetter jit/Accesses jit/Deep gc/MovingGraphG1 gc/MovingGraphParallel fuzz/noinline jit/UnloadedCalls
+LEFT 1691 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory jit/WideAfterSmall threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners
+LEFT 1711 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+KILLED 182 jit/JitCheck exit 134
+KILLED 1034 jit/JitCheck invalid
+LEFT 1106 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops
+KILLED 1130 jit/Edges answer
+LEFT 1146 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops
+UNREACHED 1250
+UNREACHED 1258
+KILLED 1270 jit/Stays answer
+KILLED 1274 fuzz/inline invalid
+UNREACHED 1286
+LEFT 1290 jit/JitCheck jit/Stays bytes/eager bytes/late lang/Handles threads/ForkJoinAndFutures lang/UnixIdentity gc/MovingGraph threads/Pools jit/Accesses gc/MovingGraphG1 gc/MovingGraphParallel threads/Dump fuzz/noinline
+KILLED 1294 jit/JitCheck exit 134
+UNREACHED 1298
+KILLED 1302 jit/MemoryLoops answer
+UNREACHED 1306
+KILLED 1310 jit/MemoryLoops answer
+KILLED 1314 bytes/eager invalid
+UNREACHED 1327
+KILLED 1332 jit/JitCheck exit 134
+UNREACHED 1336
+KILLED 1340 jit/JitCheck timeout
+KILLED 1344 jit/MemoryLoops answer
+LEFT 6 jit/Stays jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide
+LEFT 18 jit/Stays jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory jit/WideAfterSmall threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References
+LEFT 34 jit/Stays jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide
+KILLED 82 jit/Stays answer
+SURVIVED 98
+SURVIVED 1380
+SURVIVED 1528
+LEFT 1696 jit/Waits jit/Blocks
+UNREACHED 1708
+KILLED 546 jit/Stays answer
+LEFT 566 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 634 fuzz/inline invalid
+LEFT 650 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 654 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 702 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 758 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 770 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 782 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 794 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 802 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 818 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 858 jit/AccessCopied invalid
+KILLED 870 jit/Edges exit 134
+KILLED 878 jit/Stays answer
+KILLED 886 jit/AccessCopied answer
+LEFT 890 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 934 jit/Edges answer
+KILLED 954 fuzz/inline invalid
+LEFT 982 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1002 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1006 jit/Stays answer
+SURVIVED 1078
+LEFT 1082 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1098 jit/AccessCopied answer
+LEFT 1102 fuzz/inline bytes/eager bytes/late
+KILLED 1110 jit/AccessCopied answer
+LEFT 1114 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1214 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1238 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1266 jit/AccessCopied answer
+LEFT 1278 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1282 jit/AccessCopied answer
+LEFT 1348 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1352 jit/AccessCopied invalid
+LEFT 1356 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1364 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1376 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1384 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1408 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1520 jit/Edges answer
+KILLED 1536 fuzz/inline invalid
+KILLED 1544 jit/Rare exit 134
+LEFT 1552 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1572 jit/Stays answer
+LEFT 1604 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1608 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1636 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1640 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1652 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1688 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1727 jit/Stays answer
+KILLED 1749 jit/Stays answer
+LEFT 1761 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1765 jit/Stays answer
+LEFT 1769 jit/Stays jit/Rare bytes/late jit/DeepWide
+KILLED 1777 jit/Stays answer
+KILLED 1781 jit/Stays answer
+KILLED 1785 jit/AccessCopied answer
+LEFT 1809 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1821 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1825 fuzz/inline bytes/eager bytes/late
+LEFT 1841 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1857 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 478 jit/Stays bytes/eager
+LEFT 1869 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+LEFT 1893 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+KILLED 1905 jit/DeepWide exit 1
+KILLED 1929 gc/HandleOverflow exit 134
+LEFT 574 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 582 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 586 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 622 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 658 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 698 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+KILLED 710 fuzz/inline answer
+LEFT 714 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 914 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1018 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+KILLED 1062 bytes/eager exit 134
+LEFT 1190 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 150 jit/Away jit/Blocks
+KILLED 426 jit/Stays answer
+LEFT 438 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+KILLED 458 jit/Stays answer
+KILLED 466 jit/Stays answer
+LEFT 470 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/ManyLocals
+LEFT 102 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 122 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+KILLED 162 jit/Stays answer
+LEFT 194 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+KILLED 286 jit/Stays answer
+LEFT 326 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 354 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 358 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 362 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 390 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 422 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 434 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 206 bytes/eager bytes/late jit/Deep
+LEFT 106 jit/AccessCopied jit/Stays jit/Locking bytes/late
+KILLED 130 jit/Stays answer
+LEFT 154 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 222 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 226 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 1290 jit/AccessCopied jit/Redefined fuzz/eager jit/Full jit/SwappedUnder
+LEFT 1106 jit/AccessCopied jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall
+LEFT 1146 jit/AccessCopied jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall
+LEFT 18 jit/AccessCopied lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames
+LEFT 34 jit/AccessCopied lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface
+LEFT 6 jit/AccessCopied lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface
+LEFT 1696 jit/SwappedMaking gc/KindsOfStoresG1 jit/Options jit/Slots gc/KindsOfStoresParallel
+SURVIVED 478
+SURVIVED 1102
+LEFT 1825 jit/InitDeep jit/FirstUseDeepDown jit/Unloaded fuzz/noinline jit/UnloadedCalls jit/Redefined fuzz/eager jit/SwappedUnder jit/Away jit/Waits jit/Blocks jit/RedefinedInside jit/SwappedMaking jit/Slots
+LEFT 1769 bytes/eager lang/TraceNames jit/Unloaded fuzz/eager jit/Away jit/Options jit/Slots
+SURVIVED 150
+LEFT 566 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 650 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 654 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 702 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 758 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 770 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 782 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 794 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 802 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField jit/LoopAtZero gc/Garbage gc/References lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/Locks gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools lang/Fma jit/Unloaded gc/NullReceiver jit/VolatileGetter gc/HandleOverflow jit/Accesses jit/Deep jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel
+LEFT 818 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+KILLED 890 jit/Misaligned exit 134
+LEFT 982 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 1002 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 1696 threads/VirtualMany
+LEFT 1082 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1114 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1214 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1238 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1278 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1348 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1356 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1364 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1376 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1384 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1408 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1552 jit/Answers jit/Locking bytes/eager bytes/late jit/FirstDeep jit/NullHandle jit/NoTlabInstance jit/MissingField lang/StackOverflow jit/NarrowCall gc/MemoryBeans jit/Unbalanced jit/Misaligned jit/ChecksKept jit/ThroughAnInterface jit/AbstractCall jit/SuperOfAnInterface threads/Monitors jit/InitDeep jit/ArrayClassLate threads/DeepLocks gc/NullReceiver jit/VolatileGetter jit/Accesses jit/Deep jit/ClosedUnder gc/Moves fuzz/noinline gc/MovesNoTlab jit/UnloadedCalls
+LEFT 1604 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+UNREACHED 179
+LEFT 1031 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/LoopAtZero jit/DeepWide jit/Unbalanced threads/StackOfAnother threads/ForkJoinAndFutures
+KILLED 1035 jit/JitCheck exit 134
+KILLED 1147 jit/Stays answer
+LEFT 1219 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops
+KILLED 1247 jit/MemoryLoops answer
+UNREACHED 1251
+LEFT 1259 jit/JitCheck bytes/eager bytes/late gc/KindsOfStores gc/KindsOfStoresG1
+LEFT 1267 jit/JitCheck jit/Forms jit/Edges jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops
+KILLED 1275 jit/JitCheck timeout
+LEFT 1279 jit/JitCheck fuzz/inline jit/Stays bytes/eager bytes/late jit/MemoryLoops threads/Locks gc/MovingGraph jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel jit/Redefined
+UNREACHED 1287
+LEFT 1291 jit/Forms jit/Edges jit/Links jit/Stays jit/Answers jit/Rare jit/Locking bytes/eager bytes/late jit/ManyLocals jit/GoesRound lang/Handles jit/MissingField jit/DeepWide jit/Unbalanced jit/ChecksKept jit/AbstractCall lang/Reflection
+KILLED 1295 bytes/eager invalid
+UNREACHED 1299
+UNREACHED 1303
+LEFT 1307 jit/JitCheck bytes/eager bytes/late lang/UnixIdentity jit/Accesses jit/ClosedUnder jit/Redefined fuzz/eager jit/SwappedUnder jit/RedefinedInside
+KILLED 1311 jit/MemoryLoops answer
+KILLED 1315 jit/MemoryLoops answer
+UNREACHED 1328
+UNREACHED 1333
+KILLED 1337 jit/MemoryLoops answer
+UNREACHED 1341
+LEFT 1345 jit/JitCheck jit/AccessCopied fuzz/inline jit/Stays jit/MemoryLoops threads/Locks
+SURVIVED 1429
+LEFT 1693 jit/Waits jit/Blocks
+LEFT 1697 jit/Waits jit/Blocks
+SURVIVED 71
+SURVIVED 1709
+KILLED 231 jit/SwappedMaking timeout
+KILLED 603 jit/AccessCopied answer
+LEFT 651 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 723 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 755 jit/Links invalid
+LEFT 763 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 779 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 787 jit/AccessCopied invalid
+LEFT 811 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 819 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 823 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 843 fuzz/inline timeout
+KILLED 855 jit/AccessCopied invalid
+KILLED 867 jit/AccessCopied invalid
+LEFT 883 jit/Stays bytes/eager
+LEFT 887 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 899 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 919 jit/Stays answer
+LEFT 935 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 939 jit/Stays answer
+LEFT 971 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 983 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1003 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1051 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1055 jit/Stays answer
+LEFT 1067 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1075 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1079 jit/Stays answer
+LEFT 1103 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1107 jit/AccessCopied answer
+LEFT 1111 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1119 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1127 jit/AccessCopied answer
+LEFT 1215 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1227 jit/AccessCopied answer
+KILLED 1235 jit/Edges answer
+KILLED 1239 jit/Edges answer
+LEFT 1243 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1361 jit/Edges exit 1
+LEFT 1369 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1397 jit/AccessCopied invalid
+LEFT 1421 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1505 jit/AccessCopied answer
+KILLED 1517 jit/AccessCopied answer
+KILLED 1541 jit/AccessCopied invalid
+LEFT 1545 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1565 jit/AccessCopied invalid
+KILLED 1593 jit/AccessCopied invalid
+LEFT 1601 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1621 jit/Stays answer
+LEFT 1649 bytes/eager bytes/late jit/FirstDeep lang/Numbers
+LEFT 1681 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1685 fuzz/inline jit/Stays jit/Locking jit/FirstDeep jit/NoTlabInstance jit/MissingField threads/CopyWhole
+LEFT 1705 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1728 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1750 jit/Stays answer
+LEFT 1754 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1762 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1774 jit/Links fuzz/inline jit/Stays jit/Rare jit/NoTlabInstance jit/MissingField jit/NarrowCall
+LEFT 1782 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+KILLED 1790 jit/Stays answer
+KILLED 1794 jit/Stays answer
+LEFT 1810 jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare jit/FirstDeep
+LEFT 1818 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+SURVIVED 1830
+LEFT 1838 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1914 jit/FirstDeep jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/InitDeep jit/FirstUseDeepDown gc/HandleOverflow jit/Deep threads/MonitorCases
+SURVIVED 1918
+LEFT 1922 jit/AccessCopied jit/Edges jit/Links fuzz/inline jit/Stays jit/Rare
+LEFT 1271 fuzz/inline jit/Stays jit/Answers jit/Rare jit/ThroughAnInterface jit/SuperOfAnInterface
+KILLED 1525 bytes/eager exit 134
+LEFT 1858 jit/Locking jit/GoesRound jit/WideAfterSmall lang/StackOverflow jit/DeepWide jit/DeepLocks jit/InitDeep jit/FirstUseDeepDown threads/DeepLocks gc/HandleOverflow jit/Deep
+SURVIVED 1886
+KILLED 1930 lang/StackOverflow answer
+SURVIVED 1934
+LEFT 351 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/MemoryLoops
+LEFT 499 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+KILLED 507 jit/Stays answer
+KILLED 511 jit/Stays answer
+KILLED 531 jit/Stays answer
+LEFT 559 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 571 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 579 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 587 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 607 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 623 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 699 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 707 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 711 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 791 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 907 bytes/eager bytes/late gc/MemoryBeans
+LEFT 1015 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1095 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1123 fuzz/inline bytes/eager bytes/late
+LEFT 1187 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 1207 jit/AccessCopied jit/Links fuzz/inline jit/Stays jit/Answers jit/Rare
+LEFT 327 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 383 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 399 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 435 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 459 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+KILLED 463 jit/Stays answer
+LEFT 467 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 475 jit/AccessCopied fuzz/inline jit/Stays jit/Answers jit/Rare jit/Locking
+LEFT 1259
+LEFT 87 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 103 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 115 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+LEFT 123 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/FirstDeep jit/NoTlabInstance jit/MemoryLoops jit/GoesRound jit/MissingField
+LEFT 139 jit/AccessCopied jit/Stays jit/Rare jit/Locking jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions
+KILLED 159 jit/Stays answer
+KILLED 187 jit/Stays answer
+LEFT 219 jit/Stays jit/Locking bytes/late jit/DeepLocks
+KILLED 271 jit/AccessCopied answer
+KILLED 335 jit/Stays answer
+LEFT 359 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 419 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 451 jit/AccessCopied jit/Stays jit/Answers jit/Rare jit/Locking jit/ManyLocals jit/NullHandle
+LEFT 15 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 19 jit/AccessCopied jit/Stays jit/Locking bytes/late
+KILLED 143 jit/AccessCopied answer
+LEFT 155 jit/AccessCopied jit/Stays jit/Locking bytes/late
+LEFT 199 jit/AccessCopied jit/Stays jit/Locking bytes/late
+KILLED 1307 jit/AccessCopied answer
+LEFT 1279 jit/AccessCopied fuzz/eager jit/Full jit/SwappedUnder
+LEFT 1031 jit/SuperOfAnInterface lang/Numbers gc/ObjectGraph jit/InitDeep jit/ArrayClassLate jit/Unloaded threads/DeepLocks jit/Accesses jit/Deep gc/Moves
+LEFT 1219 jit/AccessCopied jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans
+LEFT 1267 jit/AccessCopied jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks
+LEFT 1291 jit/SuperOfAnInterface jit/Unloaded gc/NullReceiver gc/HandleOverflow gc/Moves gc/MovesNoTlab jit/UnloadedCalls jit/Redefined
+LEFT 1693 jit/SwappedMaking gc/KindsOfStoresG1 jit/Options jit/Slots gc/KindsOfStoresParallel
+LEFT 1697 jit/SwappedMaking gc/KindsOfStoresG1 jit/Options jit/Slots gc/KindsOfStoresParallel
+LEFT 883 bytes/late fuzz/noinline jit/UnloadedCalls fuzz/eager jit/Full threads/Clocks jit/SwappedMaking jit/Options
+LEFT 1259 gc/KindsOfStoresParallel
+LEFT 1345 bytes/eager bytes/late gc/MovingGraph jit/Accesses jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel jit/Redefined fuzz/eager jit/Full jit/SwappedUnder threads/Clocks gc/KindsOfStores jit/RedefinedInside jit/SwappedMaking gc/KindsOfStoresG1
+LEFT 1649 threads/Locks jit/InitDeep gc/MovingGraphG1 jit/GivenUp fuzz/eager threads/MonitorCases jit/Full jit/ManyMethods jit/Away jit/Waits jit/Blocks jit/Options jit/Slots
+LEFT 907 fuzz/noinline fuzz/eager threads/MonitorCases jit/Full threads/Clocks jit/Options threads/ManyThreads
+SURVIVED 1123
+LEFT 651 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 723 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 763 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 779 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+KILLED 811 bytes/eager exit 134
+LEFT 819 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 823 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 887 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 899 jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/MemoryLoops jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures lang/Reflection threads/Interrupts jit/SuperOfAnInterface threads/Deadlock lang/UnixIdentity lang/Numbers threads/StartCost gc/ObjectGraph threads/Locks gc/AllocatingThreads threads/Monitors gc/MovingGraph jit/InitDeep jit/FirstUseDeepDown threads/Pools jit/ArrayClassLate lang/Fma jit/Unloaded threads/DeepLocks gc/NullReceiver
+LEFT 1693 threads/VirtualMany
+LEFT 1697 threads/VirtualMany
+LEFT 935 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+KILLED 971 jit/MissingField answer
+LEFT 983 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1003 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1051 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/GoesRound jit/MissingField jit/DeepWide jit/Unbalanced jit/ChecksKept jit/ThroughAnInterface threads/ForkJoinAndFutures jit/SuperOfAnInterface threads/Locks gc/MovingGraph jit/Unloaded gc/HandleOverflow jit/Accesses jit/Deep jit/ClosedUnder gc/MovingGraphG1 gc/MovingGraphParallel gc/Moves fuzz/noinline gc/MovesNoTlab jit/UnloadedCalls jit/Redefined
+LEFT 1067 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1075 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1103 jit/Answers jit/Locking bytes/eager bytes/late jit/FirstDeep jit/NullHandle jit/MissingField lang/StackOverflow jit/NarrowCall gc/MemoryBeans jit/Unbalanced jit/Misaligned jit/ChecksKept jit/ThroughAnInterface jit/AbstractCall jit/SuperOfAnInterface threads/Monitors jit/InitDeep jit/ArrayClassLate jit/Unloaded threads/DeepLocks gc/NullReceiver jit/Accesses jit/Deep jit/ClosedUnder gc/Moves gc/MovesNoTlab jit/UnloadedCalls jit/GivenUp
+LEFT 1111 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1119 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+KILLED 1215 jit/MemoryLoops answer
+KILLED 1243 jit/MemoryLoops answer
+LEFT 1369 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics threads/ForkJoinAndFutures
+LEFT 1421 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+LEFT 1545 jit/MemoryLoops jit/Answers jit/Locking bytes/eager bytes/late jit/ManyLocals jit/FirstDeep jit/NullHandle jit/NoTlabInstance lang/Exceptions jit/NativesOfDoubles jit/GoesRound lang/PatternSwitch lang/ClassInit lang/Handles jit/MissingField lang/OutOfMemory threads/CopyWhole jit/LoopAtZero gc/Garbage gc/References lang/StackOverflow lang/StackTraces jit/DeepWide lang/Proxies jit/NarrowCall gc/MemoryBeans jit/DeepLocks threads/OtherThreads jit/Unbalanced threads/StackOfAnother lang/LambdasRecords jit/Misaligned threads/AllTraces lang/TraceNames jit/ChecksKept lang/StringConcat jit/ThroughAnInterface jit/AbstractCall jit/FourTimes gc/Cleaners threads/ThreadBasics
+KILLED 528 bytes/late timeout
+KILLED 1007 jit/Stays answer
+KILLED 1009 jit/JitCheck exit 1
+SURVIVED 1030
+KILLED 1032 jit/MemoryLoops answer
+UNREACHED 1317
+KILLED 1318 jit/ConvertedAccess invalid
+KILLED 1319 jit/MemoryLoops answer
+KILLED 1320 jit/MemoryLoops answer
+KILLED 1325 jit/MemoryLoops answer
+KILLED 1330 jit/ConvertedAccess invalid
+SURVIVED 1534
+UNREACHED 1716
+UNREACHED 1719
+UNREACHED 1720
+UNREACHED 1721
+SURVIVED 1743
+UNREACHED 1744
+KILLED 1745 jit/GoesRound exit 134
+KILLED 816 gc/MarkedG1 exit 1

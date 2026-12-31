@@ -162,7 +162,7 @@ NATIVE="$GRAPHICS/main"
 DESKTOP="$JDKSRC/src/java.desktop/share/native"
 JNI=(-I "$JDKSRC/src/java.base/share/native/include" -I "$JDKSRC/src/java.base/unix/native/include" -I "$WORK/headers" -I "$WORK/headers/javafx.graphics")
 # -fno-finite-loops: as in ../build.sh.
-CFLAGS=(-O2 -pthread -fno-finite-loops -DSTATIC_BUILD=1 -w -ffunction-sections "${JNI[@]}")
+CFLAGS=(-O2 -pthread -fno-finite-loops -fno-optimize-sibling-calls -DSTATIC_BUILD=1 -w -ffunction-sections "${JNI[@]}")
 # What a message says of a source file is its place in its own tree, not in this machine's folders.
 CFLAGS+=("-ffile-prefix-map=$JFXSRC=jfxsrc" "-ffile-prefix-map=$JDKSRC=jdksrc" "-ffile-prefix-map=$WORK=javafx" "-ffile-prefix-map=$HERE=port/javafx")
 # The program that loads libraries is linked as position independent code.
