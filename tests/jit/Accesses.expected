@@ -1,0 +1,61 @@
+fields 9b9dd5ade2393b96 {}
+no object badce575f951bd8c {NullPointerException=120}
+changes d9995aa8cabee618 {}
+a final field 0 {UnsupportedOperationException=6000}
+one array 96efca44fec91bb8 {}
+two kinds of array 6fd8c7a3ef640048 {}
+past the end 3ca38890257f8c2b {ArrayIndexOutOfBoundsException=666}
+below the start 500cd601f10c397b {ArrayIndexOutOfBoundsException=667}
+the wrong kind a92838df2fed6440 {ClassCastException=150}
+a wrong element e5b3b7728faef500 {ClassCastException=200}
+both orders 32ec4825e45edd78 {}
+a buffer's view 96efca44fec91bb8 {}
+a direct buffer a71d268332609d4e {}
+a buffer that is not aligned 6ea29a70e0d619f6 {}
+past a buffer's end a8dc394ecae04bb8 {IndexOutOfBoundsException=192}
+the other order 2ddf9489fd923770 {}
+a buffer that is read-only 0 {ReadOnlyBufferException=6000}
+a segment 96efca44fec91bb8 {}
+three kinds of segment 96efca44fec91bb8 {}
+past a segment's end 5a95384b676b2b08 {IndexOutOfBoundsException=352}
+a segment that is read-only 48816571c953d738 {IllegalArgumentException=300}
+not aligned e6f91af59c6994fa {IllegalArgumentException=4667}
+said to be not aligned 96efca44fec91bb8 {}
+caught by the method 479e316bfff83e60 {}
+closed as it runs d7e492263c4c0738 {IllegalStateException=600}
+another thread -3000 WrongThreadException
+caught quotients 6f7b7ddac34a0e8e {}
+caught places b6e8b0d445d2c2b8 {}
+caught after a write d2bbe3ed1b386e00 {}
+caught casts 37ffe0c64cebee00 {}
+fields 9b9dd5ade2393b96 {}
+no object badce575f951bd8c {NullPointerException=120}
+changes d9995aa8cabee618 {}
+a final field 0 {UnsupportedOperationException=6000}
+one array 96efca44fec91bb8 {}
+two kinds of array 6fd8c7a3ef640048 {}
+past the end 3ca38890257f8c2b {ArrayIndexOutOfBoundsException=666}
+below the start 500cd601f10c397b {ArrayIndexOutOfBoundsException=667}
+the wrong kind a92838df2fed6440 {ClassCastException=150}
+a wrong element e5b3b7728faef500 {ClassCastException=200}
+both orders 32ec4825e45edd78 {}
+a buffer's view 96efca44fec91bb8 {}
+a direct buffer a71d268332609d4e {}
+a buffer that is not aligned 6ea29a70e0d619f6 {}
+past a buffer's end a8dc394ecae04bb8 {IndexOutOfBoundsException=192}
+the other order 2ddf9489fd923770 {}
+a buffer that is read-only 0 {ReadOnlyBufferException=6000}
+a segment 96efca44fec91bb8 {}
+three kinds of segment 96efca44fec91bb8 {}
+past a segment's end 5a95384b676b2b08 {IndexOutOfBoundsException=352}
+a segment that is read-only 48816571c953d738 {IllegalArgumentException=300}
+not aligned e6f91af59c6994fa {IllegalArgumentException=4667}
+said to be not aligned 96efca44fec91bb8 {}
+caught by the method 479e316bfff83e60 {}
+closed as it runs d7e492263c4c0738 {IllegalStateException=600}
+another thread -3000 WrongThreadException
+caught quotients 6f7b7ddac34a0e8e {}
+caught places b6e8b0d445d2c2b8 {}
+caught after a write d2bbe3ed1b386e00 {}
+caught casts 37ffe0c64cebee00 {}
+done 24000

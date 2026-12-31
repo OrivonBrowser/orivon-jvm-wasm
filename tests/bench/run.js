@@ -5,7 +5,7 @@
 //   node run.js --engine 'name=command' [--engine ...]
 //     command: the words that come before java's arguments. {dir} is the folder of the compiled classes, which
 //     is also the command's working directory. --cp 'name=path' is that folder as the engine sees it ("." if none).
-//     --group ops|programs (both)  --only <regex>  --rounds <n> (3)  --seconds <s> per workload (1)
+//     --group ops|programs|memory (the first two)  --only <regex>  --rounds <n> (3)  --seconds <s> per workload (1)
 //     --host c1,c2,int (c1)  --props "<properties for every engine run>"  --json <file>
 //   With no --engine, only desktop Java runs. JDK names the desktop Java (else DESKTOP_JAVA).
 //
@@ -70,7 +70,7 @@ const fmt = (x) => x === undefined ? "-" : x >= 100 ? x.toFixed(0) : x >= 10 ? x
 const spread = (a) => (Math.max(...a) - Math.min(...a)) / 2 / median(a) * 100;
 const result = {};
 for (const g of GROUPS) for (const what of ["warm", "first"]) {
-  const unit = what === "first" ? "ms" : g === "ops" ? "ns" : "ms", scale = what === "warm" && g === "programs" ? 1e6 : 1, logs = { [mine]: [], ...(other ? { [other]: [] } : {}) };
+  const unit = what === "first" ? "ms" : g === "programs" ? "ms" : "ns", scale = what === "warm" && g === "programs" ? 1e6 : 1, logs = { [mine]: [], ...(other ? { [other]: [] } : {}) };
   const rows = [];
   for (const k of order.filter((k) => k.startsWith(g + "/"))) {
     const v = names.map((n) => got[n]?.[k]?.[what]), t = v.map((a) => a && median(a) / scale), at = names.indexOf(mine);
@@ -82,7 +82,7 @@ for (const g of GROUPS) for (const what of ["warm", "first"]) {
   }
   if (what === "warm") rows.sort((a, b) => parseFloat(b[names.length + 1]) - parseFloat(a[names.length + 1]));
   const geo = (a) => a.length ? Math.exp(a.reduce((x, y) => x + y, 0) / a.length) : NaN;
-  console.log(`\n${g}, ${what === "warm" ? `warm (${unit}${g === "ops" ? " per operation" : " per run"})` : "first run (ms), from the interpreter"}`);
+  console.log(`\n${g}, ${what === "warm" ? `warm (${unit}${g !== "programs" ? " per operation" : " per run"})` : "first run (ms), from the interpreter"}`);
   const head = ["", ...names, `${mine} / ${base}`, ...(other ? [`${other} / ${mine}`] : []), "noise"], w = head.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
   for (const r of [head, ...rows]) console.log(r.map((c, i) => i ? c.padStart(w[i]) : c.padEnd(w[i])).join("  "));
   const d = other && (geo(logs[other]) - 1) * 100;

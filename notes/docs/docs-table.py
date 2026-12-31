@@ -2,7 +2,7 @@
 """Writes docs-table.json beside this file from what tests/run.sh printed, so that the page's table is never typed by hand.
 
   tests/run.sh <areas...> > run.log
-  python3 -I notes/docs/docs-table.py --host <commit of the host used> --build <commit of this repository> run.log [...]
+  python3 -I notes/docs/docs-table.py --host <version of the host used> --build <version of this program> run.log [...]
 
 The log of tests/jtreg/run.py is read the same way: its areas are OpenJDK's own tests. The table between the two
 `docs-table` comments of java.mdx is written from the same numbers. A later log replaces the areas it names. An area that has no line in any log is not in the table.
@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-LINE = re.compile(r'^([a-z0-9_/.-]+): (\d+)/(\d+) passed(?:, (\d+) skipped)?(?:, FAILED: (.*?))?(?: \(\d+s\))?$')
+LINE = re.compile(r'^([a-z0-9_/.-]+): (\d+)/(\d+) passed(?:, (\d+) skipped)?(?:, differ as known: (.*?))?(?:, FAILED: (.*?))?(?: \(\d+s\))?$')
 NAMES = {'busy': 'Whatever is asked beside threads that compute', 'jit': 'The compiler of hot methods', 'crypto': 'Cryptography', 'files': 'Files', 'gc': 'Memory and collection', 'http': 'HTTP and HTTP/2', 'jars': 'Libraries, as jars',
          'lang': 'Language', 'natives': 'Mapped files, java.lang.foreign, agents', 'net': 'TCP, UDP, multicast', 'nio': 'NIO',
          'process': 'Other processes', 'signals': 'Signals and exit', 'text': 'Text, locales, time', 'threads': 'Threads',
@@ -33,9 +33,9 @@ for log in args.logs:
     for line in Path(log).read_text(errors='replace').splitlines():
         m = LINE.match(line)
         if m:
-            area, ok, total, skipped, failed = m.groups()
+            area, ok, total, skipped, known, failed = m.groups()
             areas[area] = {'area': area, 'programs': int(total), 'passed': int(ok), 'skipped': int(skipped or 0),
-                           'failed': failed.split() if failed else []}
+                           'failed': f'{failed or ""} {known or ""}'.split()}
 if not areas:
     raise SystemExit('docs-table.py: no area line in ' + ' '.join(args.logs))
 

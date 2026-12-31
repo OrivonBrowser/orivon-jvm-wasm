@@ -3,6 +3,7 @@
 // vm: -XX:+IgnoreUnrecognizedVMOptions -XX:WasmJITCallThreshold=2 -Xmx500m
 // More hot methods than the compiler has places for (48,000): what comes after is interpreted, and all that was made goes on working, in this thread and in ones that come late.
 // The methods are called by threads that end soon: such a one compiles a method and does not install it, which keeps this from being a test of the engine's memory.
+import java.io.*;
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.invoke.*;
@@ -25,7 +26,19 @@ public class Full {
   static int few(int c, int a) { int t = 0; for (int m = 0; m < 5; m++) t = t * 31 + one(c, m * 19, a); return t; }
   static class Later { int n; Later next; int step(int k) { n += k; return next == null ? n : next.n ^ n; } static int unready(int k) { return k < 60000 ? k : Never.get(k); } }
   static class Never { static int get(int k) { return k * 3; } }
+  /** A child does the work: what it writes, on either stream, is read here. Ours says once that there is no place; desktop Java has no such limit, and no compiler of ours can be on there. */
+  static void run() throws Exception {
+    Process p = new ProcessBuilder(System.getProperty("java.home") + "/bin/java", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:WasmJITCallThreshold=2", "-Xmx500m", "-cp", System.getProperty("java.class.path"), "Full", "fill").redirectErrorStream(true).start();
+    int told = 0;
+    try (BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+      for (String l; (l = in.readLine()) != null;) if (l.contains("there is no place for more")) told++; else if (!l.startsWith("NOTE") && !l.startsWith("orivon: ")) System.out.println(l);
+    }
+    boolean compiles; try { compiles = java.lang.management.ManagementFactory.getPlatformMXBean(com.sun.management.HotSpotDiagnosticMXBean.class).getVMOption("UseWasmJIT").getValue().equals("true"); } catch (IllegalArgumentException e) { compiles = false; }
+    System.out.println("told as it should be: " + (told == (compiles ? 1 : 0)));
+    System.out.println("ended with " + p.waitFor());
+  }
   public static void main(String[] args) throws Throwable {
+    if (args.length == 0) { run(); return; }
     MethodHandles.Lookup here = MethodHandles.lookup(); MethodHandle[] all = new MethodHandle[CLASSES], few = new MethodHandle[CLASSES]; MethodType type = MethodType.methodType(int.class, int.class); int[] wrong = new int[1];
     // Code of before, which is asked to be made again once there is no place any more.
     int early = 0; for (int i = 0; i < 30000; i++) early += Later.unready(i);

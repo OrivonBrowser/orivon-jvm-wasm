@@ -19,11 +19,11 @@ export const java = createJava(${JSON.stringify(data)}, spawn, showWindows, prom
 `
 
 const childProcessModule = (data) => `import real from 'child_process'
-import { promises, statSync } from 'fs'
+import { chmodSync, existsSync, mkdirSync, promises, statSync, writeFileSync } from 'fs'
 import { wrapChildProcess } from ${runtime('child-process.js')}
 import { showWindows } from ${runtime('windows.js')}
 ${IS_FOLDER}
-const wrapped = wrapChildProcess(real, ${JSON.stringify(data)}, showWindows, promises, isFolder)
+const wrapped = wrapChildProcess(real, ${JSON.stringify(data)}, showWindows, promises, isFolder, { chmodSync, existsSync, mkdirSync, writeFileSync })
 export * from 'child_process'
 export const { spawn, execFile, exec, spawnSync, execSync, execFileSync } = wrapped
 export default wrapped

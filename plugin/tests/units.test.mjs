@@ -1,11 +1,14 @@
 // The parts that need no site: the reading of a command line, and the start it makes.
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { test } from 'node:test'
 import { javaLine } from '../runtime/command-line.js'
 import { classHead, makeJar } from './make-jar.mjs'
 import { checkProgram } from '../checks.js'
 import { modulesByName, packagesNamed } from '../needed.js'
+import * as fs from 'node:fs'
 import { readFileSync } from 'node:fs'
+import { LAID_HOME, layHome } from '../runtime/home.js'
 import { argumentsOf, filesOf, isJava, localeOf, missingCwd, startOf } from '../runtime/java.js'
 import { classPathOf, findFiles, findJars, inspect, libraryName } from '../jars.js'
 import { join } from 'node:path'
@@ -37,6 +40,35 @@ test('the arguments and files of a start', () => {
   assert.deepEqual(filesOf(data, '/orivon/app/sub', ['-cp', 'lib/a.jar:x', 'Main']).map((one) => one.path), [
     '/orivon/app/usr/lib/jvm/orivon/bin/java', '/orivon/app/usr/lib/jvm/orivon/lib/modules', '/orivon/app/lib/a.jar', '/orivon/app/sub/lib/a.jar'
   ])
+})
+
+test('the folder JAVA_HOME names is laid once for each Java, and a Java is told its own', { skip: process.platform === 'win32' && 'modes and /bin/sh' }, () => {
+  const root = temporary()
+  let written = 0
+  const at = (path) => join(root, path)
+  const files = {
+    existsSync: (path) => fs.existsSync(at(path)),
+    mkdirSync: (path, options) => fs.mkdirSync(at(path), options),
+    writeFileSync: (path, text) => { written += 1; fs.writeFileSync(at(path), text) },
+    chmodSync: (path, mode) => fs.chmodSync(at(path), mode)
+  }
+  const data = { home: '/usr/lib/jvm/orivon', program: { url: 'java.wasm', sha256: 'ab'.repeat(32) }, release: 'JAVA_VERSION="27"\n', files: [], jars: [], appPath: '/orivon/app' }
+  assert.equal(layHome(data, files), LAID_HOME)
+  const java = at(`${LAID_HOME}/bin/java`)
+  fs.accessSync(java, fs.constants.X_OK)
+  assert.equal(fs.readFileSync(at(`${LAID_HOME}/release`), 'utf8'), data.release)
+  const ran = spawnSync(java, ['-version'], { encoding: 'utf8' })
+  assert.equal(ran.status, 126)
+  assert.match(ran.stderr, /started by the page's code/)
+  const first = written
+  layHome(data, files)
+  assert.equal(written, first)
+  layHome({ ...data, program: { url: 'java.wasm', sha256: 'cd'.repeat(32) } }, files)
+  assert.ok(written > first)
+  assert.equal(layHome(data, { existsSync: () => false, mkdirSync: () => { throw new Error('not allowed') } }), LAID_HOME)
+  const env = startOf(data, [], { env: { JAVA_HOME: LAID_HOME, PATH: `/usr/bin:/bin:${LAID_HOME}/bin` } }, 'https://a.invalid', 'en')[2].env
+  assert.equal(env.JAVA_HOME, data.home)
+  assert.equal(env.PATH, `/usr/bin:/bin:${data.home}/bin`)
 })
 
 test('the locale Java starts with is the language of the browser, unless the app names one', () => {

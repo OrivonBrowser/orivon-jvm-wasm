@@ -1,0 +1,42 @@
+hotspot/jtreg/gc	gc/NativeWrapperCollection/NativeWrapperCollection.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/TestCardTablePageCommits.java	pass	8	Execution successful
+hotspot/jtreg/gc	gc/TestJNIWeak/TestJNIWeak.java	left out	7	needs a library in C (whole/natives.sh)
+hotspot/jtreg/gc	gc/TestPLABAdaptToMinTLABSize.java#G1	pass	8	Execution successful
+hotspot/jtreg/gc	gc/TestSpaceCounters.java#Parallel	pass	7	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestAlignmentToUseLargePages.java#id0	pass	8	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestG1HeapSizeFlags.java	pass	26	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestMinAndInitialSurvivorRatioFlags.java	pass	19	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestSerialHeapSizeFlags.java	pass	27	Execution successful
+hotspot/jtreg/gc	gc/arguments/TestUseCompressedOopsErgo.java#id0	pass	11	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestAlwaysPretouch.java	pass	18	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestElasticTLABDecay.java	pass	21	Execution successful
+hotspot/jtreg/gc	gc/epsilon/TestMemoryMXBeans.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/g1/Test2GbHeap.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/g1/TestG1SkipCompaction.java	pass	36	Execution successful
+hotspot/jtreg/gc	gc/g1/TestHumongousRemsetsMatch.java	pass	13	Execution successful
+hotspot/jtreg/gc	gc/g1/TestOneEdenRegionAfterGC.java	pass	10	Execution successful
+hotspot/jtreg/gc	gc/g1/TestRegionAlignment.java	pass	4	Execution successful
+hotspot/jtreg/gc	gc/g1/TestShrinkAuxiliaryDataRunner.java	pass	18	Execution successful
+hotspot/jtreg/gc	gc/g1/humongousObjects/TestHumongousMovement.java	pass	12	Execution successful
+hotspot/jtreg/gc	gc/g1/mixedgc/TestLogging.java	pass	15	Execution successful
+hotspot/jtreg/gc	gc/g1/plab/TestPLABPromotion.java	pass	36	Execution successful
+hotspot/jtreg/gc	gc/metaspace/TestMetaspaceInitialization.java	pass	5	Execution successful
+hotspot/jtreg/gc	gc/parallel/TestPrintGCDetailsVerbose.java	pass	11	Execution successful
+hotspot/jtreg/gc	gc/shenandoah/TestEvilSyncBug.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestObjItrWithHeapDump.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestRetainObjects.java#adaptive	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/TestStringInternCleanup.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/FoldIfAfterExpansion.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestC1VectorizedMismatch.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/compiler/TestNullCheck.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/generational/TestConcurrentEvac.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/mxbeans/TestCycleEndMessage.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestArgumentRanges.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestLargePages.java#default	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/shenandoah/options/TestSelectiveBarrierFlags.java#id0	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/TestReclaimStringsLeaksMemory.java#G1	pass	43	Execution successful
+hotspot/jtreg/gc	gc/stress/gcbasher/TestGCBasherWithSerial.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/jfr/TestStressAllocationGCEventsWithDefNew.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/gc	gc/stress/systemgc/TestSystemGCWithParallel.java	pass	86	Execution successful
+hotspot/jtreg/gc	gc/stringdedup/TestStringDeduplicationYoungGC.java#G1	pass	9	Execution successful
+hotspot/jtreg/gc	gc/z/TestMemoryManagerMXBean.java	left out	0	not selected: @requires, @key or left-out.txt

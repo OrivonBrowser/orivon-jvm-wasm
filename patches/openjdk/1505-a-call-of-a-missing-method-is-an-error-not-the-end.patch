@@ -1,0 +1,54 @@
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+index af9889a..332ba5f 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.cpp
+@@ -863,6 +863,24 @@ int ZeroInterpreter::empty_entry(Method* method, intptr_t UNUSED, TRAPS) {
+ }
+ 
++// A call of a method that a class lacks: nobody runs, the caller gets the error.
++int ZeroInterpreter::abstract_entry(Method* method, intptr_t UNUSED, TRAPS) {
++  JavaThread *thread = THREAD;
++  ZeroStack *stack = thread->zero_stack();
++
++  // The collector looks at the frames while the error is made, and would look for
++  // the arguments on the caller's expression stack: there are none any more.
++  ZeroFrame* top = thread->top_zero_frame();
++  if (top != nullptr && top->is_interpreter_frame()) {
++    interpreterState istate = top->as_interpreter_frame()->interpreter_state();
++    if (!istate->method()->is_native()) istate->set_stack(istate->stack_base() - 1);
++  }
++  stack->set_sp(stack->sp() + method->size_of_parameters());
++
++  CALL_VM_NOCHECK_NOFIX(InterpreterRuntime::throw_AbstractMethodErrorWithMethod(thread, method));
++  return 0;
++}
++
+ // Math.fma, see wasmJit.hpp.
+ int ZeroInterpreter::fmaF_entry(Method* method, intptr_t UNUSED, TRAPS) {
+   JavaThread* thread = THREAD;
+   if (SafepointMechanism::should_process(thread)) {
+diff --git a/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp b/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
+index fd85f22..ca8c862 100644
+--- a/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
++++ b/src/hotspot/cpu/zero/zeroInterpreter_zero.hpp
+@@ -37,6 +37,7 @@
+   static int getter_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int setter_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int empty_entry(Method* method, intptr_t UNUSED, TRAPS);
++  static int abstract_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int fmaF_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int fmaD_entry(Method* method, intptr_t UNUSED, TRAPS);
+   static int Reference_get_entry(Method* method, intptr_t UNUSED, TRAPS);
+diff --git a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+index 6947170..97e329d 100644
+--- a/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
++++ b/src/hotspot/share/interpreter/zero/zeroInterpreterGenerator.cpp
+@@ -154,7 +154,7 @@ address ZeroInterpreterGenerator::generate_math_entry(
+ }
+ 
+ address ZeroInterpreterGenerator::generate_abstract_entry() {
+-  return generate_entry((address) ShouldNotCallThisEntry());
++  return generate_entry((address) ZeroInterpreter::abstract_entry);
+ }
+ 
+ address ZeroInterpreterGenerator::generate_empty_entry() {

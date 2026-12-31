@@ -1,10 +1,10 @@
 // Starting Java in the page: the start of INTERFACES J3, which `java()` and the wrapped `child_process` both make. It is
 // handed `spawn` (the shim's own) and the data the build wrote, so every bundle that holds it shares no state with another.
+import { APP_FILES, ownPath } from './home.js'
 import { packedFile, prepares, prepareStep } from './site-files.js'
 import { LaterChild } from './start-later.js'
 
-/** Where the shim has the app's files (orivon-shim, VIRTUAL_ROOT): a file a program is given stands below it. */
-export const APP_FILES = '/orivon/app'
+export { APP_FILES }
 
 /**
  * What the start puts before the app's own arguments, which win. The serial collector is the program's own default: named here
@@ -104,6 +104,7 @@ export function startOf (data, args, options = {}, origin = globalThis.location?
     ORIVON_PREEMPT: '0',
     ...Object.fromEntries(Object.entries(given).filter(([, value]) => value !== undefined)),
     JAVA_HOME: data.home,
+    ...(given.PATH === undefined ? {} : { PATH: ownPath(String(given.PATH), data.home) }),
     PWD: cwd,
     ...(windows ? { ORIVON_JVM_WINDOWS: '1' } : {})
   }

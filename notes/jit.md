@@ -21,10 +21,19 @@ function. It comes from browser-jvm; ideas for what is quicker here come from Wj
   ways through it gets good code for each, and one that never settles costs some 25 compilations in all.
 - **`WasmEntry::index` is read once**, with acquire, and that number is what is tested and called. Another thread may write a new place or -1 at any moment that does not hold the lock.
 - **"Not now" is never "never".** `not_now` (no room on the engine's stack, no place, a debugger there), `install_gone` (compiled again by another thread meanwhile) and
-  `install_no_room` (the engine has no memory: this thread interprets for a second) leave the method as it was. Only code that the engine refuses is given up.
+  `install_no_room` (the engine has no memory: this thread interprets for a second) leave the method as it was.
 - **A redefined class** (an agent, a debugger) ends all compiled code for good: everything is interpreted from then on. Code that is running at that moment has methods copied
   into it and the addresses of others, which HotSpot frees. So whatever it calls that may get to a safepoint says so in its answer (`call_result`, `allocated`), and the
   code goes on in the interpreter from there. A new helper that can reach a safepoint has to do the same.
+- **A small method is copied into its caller** (up to 70 bytes, six deep, 160 bytecodes a call), one that catches exceptions too: where anything is thrown or not resolved the copy is
+  left before it changed anything, and the ordinary call begins again, handler and all. So each access of a `ByteBuffer`, whose methods have a `try` around them, is part of the loop.
+- **An access by a VarHandle** calls a guard, which calls what its handle's form names. The interpreter notes that method for each place (`WasmJit::see_access`, patch 1602), and the
+  guard and the method are copied together, 12 deep and 400 bytecodes at most, behind a comparison with what the handle at hand has. A `MemorySegment` goes the same way. One place that
+  sees several kinds of handle or segment keeps the copy of one, and the others take the calls. `tests/bench/run.js --group memory`; the time of compiling grew by less than a tenth.
+  A call that converts (an int for the handle of a long, an `Object` out of it) is not copied: the guard goes by `asType` there and never reaches the method noted
+  (`is_direct_access`). A copy would hold an i32 where an i64 belongs. `tests/jit/ConvertedAccess`, `CopiedCalls`.
+- **Code that the engine refuses** is compiled once more with no method copied into it, and given up after that. The engine refuses a whole module for one wrong type, on a way that
+  is never taken too, and the program goes on interpreted with right answers. So `tests/run.sh` fails a program of which any module was refused, in Node and in a tab.
 - **Collectors**: serial, parallel (the same card mark) and G1. With any other one nothing is compiled, and a warning says so.
 - **Locks and the engine's stack**: `ZeroStack::limit` says how far the engine's stack is known to reach. Only a call takes of that; a monitor or an entry frame asks
   `available_words`, the thread's memory.

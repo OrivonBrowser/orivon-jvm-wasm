@@ -47,10 +47,13 @@ async function build (app, settings) {
   const changed = writable.map(own)
   const built = libraries.map((one) => ship(`${LIB}/${one.name}`, `lib/${one.name}`, one.file))
   const at = (one) => ({ ...one, url: `${app.address}${one.url.split('/').map(encodeURIComponent).join('/')}` })
+  const released = dist.copies.get(dist.files.find((one) => one.path === `${dist.home}/release`)?.url ?? '')
   const data = {
     version: dist.version,
     home: dist.home,
     appPath: app.appPath,
+    // What an app that looks for Java reads of it (runtime/home.js).
+    ...(released === undefined ? {} : { release: readFileSync(released, 'utf8') }),
     program: at(libraries.length > 0 ? dist.pic : dist.program),
     files: [...java.files, ...built].map(at),
     jars: listed.map(at),

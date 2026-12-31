@@ -24,6 +24,7 @@ public class Main {
             case "sleep" -> { Runtime.getRuntime().addShutdownHook(new Thread(() -> { System.out.println("hook ran"); System.out.flush(); })); out.println("sleeping"); out.flush(); Thread.sleep(Long.parseLong(args[1])); out.println("woke"); }
             case "enc" -> { System.out.println("héllo ☃ 日本"); System.out.println(java.nio.charset.Charset.defaultCharset()); }
             case "write" -> { Files.writeString(Path.of(args[1]), "written by java\n"); out.println(Files.readString(Path.of(args[1])).trim()); }
+            case "start" -> { Process p = new ProcessBuilder(java.util.Arrays.copyOfRange(args, 1, args.length)).redirectErrorStream(true).start(); p.getInputStream().transferTo(out); out.println("ended " + p.waitFor()); }
             case "read" -> out.println(Files.readString(Path.of(args[1])).trim());
             case "cls" -> { out.println(Class.forName("lib.Util").getDeclaredMethod("hello").invoke(null)); }
             default -> out.println("usage");

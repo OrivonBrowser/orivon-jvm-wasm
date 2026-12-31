@@ -21,6 +21,7 @@
 #include "gc/shared/threadLocalAllocBuffer.inline.hpp"
 #include "classfile/classLoaderData.inline.hpp"
 #include "classfile/javaClasses.inline.hpp"
+#include "classfile/symbolTable.hpp"
 #include "interpreter/bytecodes.hpp"
 #include "interpreter/interpreter.hpp"
 #include "interpreter/interpreterRuntime.hpp"
@@ -39,6 +40,7 @@
 #include "oops/resolvedMethodEntry.hpp"
 #include "oops/typeArrayOop.hpp"
 #include "prims/jvmtiExport.hpp"
+#include "runtime/fieldDescriptor.inline.hpp"
 #include "runtime/frame.inline.hpp"
 #include "runtime/globals_extension.hpp"
 #include "runtime/interfaceSupport.inline.hpp"
@@ -46,6 +48,7 @@
 #include "runtime/safepoint.hpp"
 #include "runtime/safepointMechanism.inline.hpp"
 #include "runtime/task.hpp"
+#include "runtime/signature.hpp"
 #include "runtime/threadSMR.inline.hpp"
 #include "runtime/vm_version.hpp"
 #include "stack_zero.inline.hpp"
@@ -643,30 +646,34 @@ extern "C" void _Copy_conjoint_elements(const void* from, void* to, size_t size)
 static int jit_arraycopy(oopDesc* from, int from_index, oopDesc* to, int to_index, int length) {
   if (from == nullptr || to == nullptr || (from_index | to_index | length) < 0) return 0;
   Klass* klass = from->klass();
-  if (!klass->is_array_klass()) return 0;
+  const int layout = klass->layout_helper();
+  if (layout >= Klass::_lh_neutral_value) return 0;  // no array
+  const bool objects = !Klass::layout_helper_is_typeArray(layout);
   if (klass != to->klass()) {
-    if (!klass->is_objArray_klass() || !to->klass()->is_objArray_klass()) return 0;
+    if (!objects || !to->klass()->is_objArray_klass()) return 0;
     if (!ObjArrayKlass::cast(klass)->element_klass()->is_subtype_of(ObjArrayKlass::cast(to->klass())->element_klass())) return 0;
   }
   arrayOop source = arrayOop(from), target = arrayOop(to);
   if ((unsigned) from_index + (unsigned) length > (unsigned) source->length() ||
       (unsigned) to_index + (unsigned) length > (unsigned) target->length()) return 0;
   if (length == 0) return 1;
-  int shift = Klass::layout_helper_log2_element_size(klass->layout_helper());
-  int base = Klass::layout_helper_header_size(klass->layout_helper());
+  int shift = Klass::layout_helper_log2_element_size(layout);
+  int base = Klass::layout_helper_header_size(layout);
   address start = (address) to + base + ((size_t) to_index << shift);
   address origin = (address) from + base + ((size_t) from_index << shift);
   const size_t size = (size_t) length << shift;
-  if (klass->is_objArray_klass()) CardTableBarrierSet::barrier_set()->write_ref_array_pre((oop*) start, length, false);
+  if (objects) {
+    CardTableBarrierSet::barrier_set()->write_ref_array_pre((oop*) start, length, false);
+    _Copy_conjoint_elements(origin, start, size);
+    CardTableBarrierSet::barrier_set()->write_ref_array((HeapWord*) start, length);
+    return 1;
+  }
   // The engine's own copy is the quicker one for much, but may move bytes one by
   // one: other threads must not see half an element.
   if (shift == 0 && size > 2 * K) {
     memmove(start, origin, size);
   } else {
     _Copy_conjoint_elements(origin, start, size);
-  }
-  if (klass->is_objArray_klass()) {
-    CardTableBarrierSet::barrier_set()->write_ref_array((HeapWord*) start, length);
   }
   return 1;
 }
@@ -1021,6 +1028,7 @@ class WasmCompiler {
   Vars _lengths, _lengths_killed, _lengths_use;
   Vars _object_vars;
   bool _this_is_constant;
+  bool _copies;                            // small methods into this one
   int _bci, _next;
   Block* _block;
   bool _ended;                // the block's rest is unreachable
@@ -1031,6 +1039,7 @@ class WasmCompiler {
   static const int max_inline_size = 70;     // bytes of a method
   static const int max_inline_work = 160;    // bytecodes for one call
   static const int max_inline_total = 3000;  // and for a whole compilation
+  static const int max_guard_size = 160, max_access_depth = 12, max_access_work = 400;  // of a VarHandle's access
   static const int inline_stack = 64;        // slots that the frame does not have
   int _inline_depth, _inline_work, _inline_total;
   bool _inline_failed;
@@ -1039,6 +1048,9 @@ class WasmCompiler {
   int _returns, _result;
   BasicType _result_type;
   bool _inline_constructor;   // the method that is being inlined is one
+  int _most_depth, _most_work;
+  Method* _linked;            // what the guard that is being inlined calls for this handle
+  int _linked_bci;            // and where
   List<Value>* _inline_locals;
   List<int> _inline_pool[type_count];
   int _inline_used[type_count];
@@ -1228,10 +1240,13 @@ class WasmCompiler {
   void stack_op();
 
   // ---- small methods in their callers ----
-  bool is_small(Method* callee);
+  bool is_small(Method* callee, int most = max_inline_size);
   Method* declared_target(int vtable_index);
   void load_target(const Value& receiver, int vtable_index);
-  bool inline_small(Method* callee, int parameters, int tos, int vtable_index, Klass* klass);
+  bool inline_small(Method* callee, int parameters, int tos, int vtable_index, Klass* klass, Method* linked = nullptr);
+  bool inline_access(Method* guard, int parameters, Method* linked);
+  static bool is_direct_access(Method* guard, Method* target);
+  Method* seen_access(ResolvedMethodEntry* entry);
   bool inline_method(Method* callee, int parameters, int vtable_index, Klass* klass);
   bool inline_arraycopy();
   Klass* seen_class(ResolvedMethodEntry* entry);
@@ -1274,9 +1289,9 @@ WasmCompiler::WasmCompiler(Method* method, WasmEntry* entry)
     _base(method->code_base()), _size(method->code_size()), _failure(nullptr), _raw(nullptr), _blocks(nullptr), _block_count(0),
     _thread(0), _sb(0), _depth(0), _available(0), _killed(0), _gen_use(0), _non_null(0),
     _dirty(0), _cleaned(0), _lengths(0), _lengths_killed(0), _lengths_use(0), _object_vars(0),
-    _this_is_constant(!method->is_static()), _bci(0), _next(0), _block(nullptr), _ended(false),
+    _this_is_constant(!method->is_static()), _copies(WasmJITInline && !entry->no_copies), _bci(0), _next(0), _block(nullptr), _ended(false),
     _inline_depth(0), _inline_work(0), _inline_total(0), _inline_failed(false), _stored(false), _return_stored(false),
-    _returns(0), _result(0), _result_type(T_VOID), _inline_constructor(false), _inline_locals(nullptr) {
+    _returns(0), _result(0), _result_type(T_VOID), _inline_constructor(false), _most_depth(0), _most_work(0), _linked(nullptr), _linked_bci(0), _inline_locals(nullptr) {
     for (int i = 0; i < type_count; i++) _temps_used[i] = 0;
 }
 
@@ -2967,7 +2982,7 @@ void WasmCompiler::invoke() {
     }
   }
   if (likely != nullptr && c == Bytecodes::_invokeinterface && !likely->is_public() && vtable_index >= 0) likely = nullptr;  // see call_target
-  if (WasmJITInline && inline_small(likely, parameters, tos, vtable_index, klass)) return;
+  if (_copies && inline_small(likely, parameters, tos, vtable_index, klass)) return;
   write_state(_bci, true);
   call_target(callee, parameters, tos, vtable_index);
   after_call(parameters, tos);
@@ -2999,6 +3014,10 @@ void WasmCompiler::invoke_adapter() {
   if (appendix >= 0) {
     load_resolved_reference(appendix);
     push(A);
+  }
+  if (_copies && raw(_bci) == Bytecodes::_invokehandle) {
+    Method* linked = seen_access(_cache->resolved_method_entry_at(cache_index(_bci)));
+    if (linked != nullptr && inline_small(callee, parameters, tos, -1, nullptr, linked)) return;
   }
   write_state(_bci, true);
   get(0);
@@ -3171,16 +3190,18 @@ void WasmCompiler::call_target(Method* callee, int parameters, int tos, int vtab
 // that it cannot do, or that throws an exception, it goes to the ordinary
 // call, which begins again. By then it must not have changed anything; where
 // it would have, the method is not inlined. Its branches only go forward, and
-// what follows a branch is there once for each side.
+// what follows a branch is there once for each side. An exception that the
+// method would catch is one too: the ordinary call throws it again and gets to
+// the handler, which is no part of the copy.
 
 void WasmCompiler::slow(int branch_op) {
   if (_stored) _inline_failed = true;
   branch(branch_op, slow_label);
 }
 
-bool WasmCompiler::is_small(Method* callee) {
+bool WasmCompiler::is_small(Method* callee, int most) {
   if (callee == nullptr || callee->is_native() || callee->is_abstract() || callee->is_synchronized() ||
-      callee->has_exception_handler() || callee->has_monitors() || callee->code_size() > max_inline_size) {
+      callee->has_monitors() || callee->code_size() > most) {
     return false;
   }
   InstanceKlass* holder = callee->method_holder();
@@ -3227,8 +3248,8 @@ Method* WasmCompiler::seen_target(ResolvedMethodEntry* entry, Klass* klass) {
 
 // Gives whether the call is done. What decides if it is this method is the
 // receiver's vtable, or its class; without either it always is.
-bool WasmCompiler::inline_small(Method* callee, int parameters, int tos, int vtable_index, Klass* klass) {
-  if (!is_small(callee) || _inline_total > max_inline_total) return false;
+bool WasmCompiler::inline_small(Method* callee, int parameters, int tos, int vtable_index, Klass* klass, Method* linked) {
+  if (!is_small(callee, linked == nullptr ? max_inline_size : max_guard_size) || _inline_total > max_inline_total) return false;
 
   // The ordinary call takes the arguments from the stack, so they stay there.
   int first = _stack.length();
@@ -3249,11 +3270,13 @@ bool WasmCompiler::inline_small(Method* callee, int parameters, int tos, int vta
   int result = tos == vtos ? 0 : temp(type_of(tos));
   _inline_failed = _stored = false;
   _inline_work = 0;
+  _most_depth = max_inline_depth;
+  _most_work = max_inline_work;
   for (int i = 0; i < type_count; i++) _inline_used[i] = 0;
 
   begin(op_block, 0x40, slow_label + 1);
   begin(op_block, 0x40, slow_label);
-  bool done = inline_method(callee, parameters, vtable_index, klass);
+  bool done = linked == nullptr ? inline_method(callee, parameters, vtable_index, klass) : inline_access(callee, parameters, linked);
   _inline_total += _inline_work;
   if (done) {
     if (tos != vtos) {
@@ -3391,7 +3414,7 @@ void WasmCompiler::inline_return() {
 // `bottom` in _stack.
 void WasmCompiler::inline_path(int bci, int bottom) {
   while (!_inline_failed) {
-    if (++_inline_work > max_inline_work) {
+    if (++_inline_work > _most_work) {
       _inline_failed = true;
       return;
     }
@@ -3452,11 +3475,20 @@ void WasmCompiler::inline_path(int bci, int bottom) {
 bool WasmCompiler::inline_invoke() {
   Bytecodes::Code c = code(_bci);
   ResolvedMethodEntry* entry = _cache->resolved_method_entry_at(cache_index(_bci));
-  if (raw(_bci) == Bytecodes::_invokehandle) {
-    slow(op_br);
-    return false;
-  }
   int parameters = entry->number_of_parameters();
+  if (raw(_bci) == Bytecodes::_invokehandle) {
+    Method* linked = _linked == nullptr ? seen_access(entry) : nullptr;
+    if (linked == nullptr || _inline_depth == _most_depth || !is_small(entry->method(), max_guard_size)) {
+      slow(op_br);
+      return false;
+    }
+    int above = parameters - 2, receiver = 0;
+    while (above > 0) above -= slots(peek(receiver++).type);
+    null_check(receiver);
+    load_resolved_reference(entry->resolved_references_index());
+    push(A, true);
+    return inline_access(entry->method(), parameters, linked);
+  }
   if (c != Bytecodes::_invokestatic) {
     int above = parameters - 1, receiver = 0;
     while (above > 0) above -= slots(peek(receiver++).type);
@@ -3470,6 +3502,19 @@ bool WasmCompiler::inline_invoke() {
   if (is_virtual(c, entry) ? entry->is_vfinal() : c != Bytecodes::_invokeinterface) {
     callee = entry->method();
     if (inline_call(callee, parameters)) return true;
+    if (_linked != nullptr && _bci == _linked_bci && callee->intrinsic_id() == vmIntrinsics::_linkToStatic && is_small(_linked)) {
+      pop_use();
+      access(op_i32_load, java_lang_invoke_MemberName::method_offset());
+      access(op_i32_load, java_lang_invoke_ResolvedMethodName::vmtarget_offset());
+      i32(_linked);
+      op(op_i32_ne);
+      slow(op_br_if);
+      Method* linked = _linked;
+      _linked = nullptr;
+      bool done = inline_method(linked, parameters - 1, -1, nullptr);
+      _linked = linked;
+      return done;
+    }
   } else {
     klass = seen_class(entry);
     callee = klass == nullptr ? nullptr : seen_target(entry, klass);
@@ -3479,12 +3524,100 @@ bool WasmCompiler::inline_invoke() {
       klass = nullptr;
     }
   }
-  if (_inline_depth == max_inline_depth || !is_small(callee) ||
+  if (_inline_depth == _most_depth || !is_small(callee) ||
       (vtable_index >= 0 && c == Bytecodes::_invokeinterface && !callee->is_public())) {  // see call_target
     slow(op_br);
     return false;
   }
   return inline_method(callee, parameters, vtable_index, klass);
+}
+
+// ---- the accesses of a VarHandle ----
+//
+// handle.set(...) calls a guard, a static method that finds in the handle's form what does the
+// access for it, and calls that by linkToStatic. The interpreter notes which one it was
+// (see_access). The guard is copied, and that method into it, which the code compares with
+// what the handle at hand has. So a loop of accesses has no call left.
+
+static int field_offset(oop object, const char* name, const char* signature) {
+  InstanceKlass* holder = InstanceKlass::cast(object->klass());
+  // They are there, if the class has the field.
+  TempNewSymbol n = SymbolTable::probe(name, (int) strlen(name)), s = SymbolTable::probe(signature, (int) strlen(signature));
+  fieldDescriptor found;
+  if (n == nullptr || s == nullptr) return -1;
+  // -1: this library is another one, and nothing is noted.
+  return holder->find_field(n, s, &found) == nullptr ? -1 : found.offset();
+}
+
+void WasmJit::see_access(ResolvedMethodEntry* entry, oop handle, oop descriptor) {
+  static InstanceKlass* volatile guards = nullptr;
+  InstanceKlass* holder = entry->method()->method_holder();
+  if (holder != guards) {
+    if (guards != nullptr || !holder->class_loader_data()->is_the_null_class_loader_data() ||
+        !holder->name()->equals("java/lang/invoke/VarHandleGuards")) return;
+    guards = holder;
+  }
+  static volatile int form_offset = 0, methods_offset = 0, mode_offset = 0;
+  const int seen = unloads();
+  if (form_offset == 0) form_offset = field_offset(handle, "vform", "Ljava/lang/invoke/VarForm;");
+  if (mode_offset == 0) mode_offset = field_offset(descriptor, "mode", "I");
+  if (form_offset < 0 || mode_offset < 0) return;
+  oop form = handle->obj_field(form_offset);
+  if (form == nullptr) return;
+  if (methods_offset == 0) methods_offset = field_offset(form, "memberName_table", "[Ljava/lang/invoke/MemberName;");
+  if (methods_offset < 0) return;
+  objArrayOop methods = (objArrayOop) form->obj_field(methods_offset);
+  const int mode = descriptor->int_field(mode_offset);
+  if (methods == nullptr || mode < 0 || mode >= methods->length()) return;
+  oop member = methods->obj_at(mode);
+  Method* target = member == nullptr ? nullptr : java_lang_invoke_MemberName::vmtarget(member);
+  if (target != nullptr) entry->see_class((Klass*) (void*) target, seen);
+}
+
+// Whether the method takes what the guard was called with, all but the last, and gives what the
+// guard gives. Where the call converts, as an int for the handle of a long, the guard does not
+// call the method but goes by asType. A copy would have an i32 where an i64 belongs, and the
+// engine refuses the whole module, though that part of it is never run.
+bool WasmCompiler::is_direct_access(Method* guard, Method* target) {
+  SignatureStream given(guard->signature()), taken(target->signature());
+  for (; !taken.at_return_type(); given.next(), taken.next()) {
+    if (given.at_return_type() || type_of(as_TosState(given.type())) != type_of(as_TosState(taken.type()))) return false;
+  }
+  if (given.at_return_type()) return false;
+  given.next();
+  return given.at_return_type() && (given.type() == T_VOID) == (taken.type() == T_VOID) &&
+         type_of(as_TosState(given.type())) == type_of(as_TosState(taken.type()));
+}
+
+Method* WasmCompiler::seen_access(ResolvedMethodEntry* entry) {
+  Method* target = (Method*) (void*) entry->seen_class(WasmJit::unloads());
+  if (target == nullptr || !entry->has_appendix() || !target->is_static() || !lives_as_long(target->method_holder(), _method) ||
+      !is_direct_access(entry->method(), target)) return nullptr;
+  return target;
+}
+
+// The guard has a second way to the method, for a result that nobody takes. Only the first is copied.
+bool WasmCompiler::inline_access(Method* guard, int parameters, Method* linked) {
+  _linked_bci = -1;
+  for (int bci = 0; _linked_bci < 0 && bci < guard->code_size(); ) {
+    address p = guard->code_base() + bci;
+    Bytecodes::Code c = Bytecodes::java_code((Bytecodes::Code) *p);
+    if (c == Bytecodes::_invokestatic) {
+      Method* callee = guard->constants()->cache()->resolved_method_entry_at(Bytes::get_native_u2(p + 1))->method();
+      if (callee != nullptr && callee->intrinsic_id() == vmIntrinsics::_linkToStatic) _linked_bci = bci;
+    }
+    bci += Bytecodes::length_for_code_at(c, p);
+  }
+  if (_linked_bci < 0) {
+    slow(op_br);
+    return false;
+  }
+  _most_depth = max_access_depth;
+  _most_work = max_access_work;
+  _linked = linked;
+  bool done = inline_method(guard, parameters, -1, nullptr);
+  _linked = nullptr;
+  return done;
 }
 
 // ---- objects ----
@@ -4692,7 +4825,11 @@ static int install(Method* method, int bci) {
     ResourceMark rm;
     tty->print_cr("wasm jit: not valid: %s @%d", method->external_name(), place_of(bci));
   }
-  entry->index = -1;
+  // Once more without what is copied from other methods, which is where a mistake is likely:
+  // enter and enter_loop compile what has so many exits. Then it is given up.
+  entry->index = entry->no_copies ? -1 : 0;
+  if (!entry->no_copies) entry->exits = WasmJITRecompileExits;
+  entry->no_copies = true;
   release_slot(slot);
   if (bci == 0) method->set_wasm_call(WasmJit::default_call());
   return 0;
@@ -4763,7 +4900,8 @@ static int call_far(interpreterState istate, Method* callee) {
 static void not_now(Method* method, WasmEntry* entry) {
   *method->wasm_calls_addr() = 0;
   *method->wasm_loops_addr() = 0;
-  if (entry != nullptr) entry->exits = 0;
+  // One that has no code, its first having been refused, would never be asked for again.
+  if (entry != nullptr && entry->index != 0) entry->exits = 0;
 }
 
 // For code that is due to be made again, unless another thread has done that by now: its

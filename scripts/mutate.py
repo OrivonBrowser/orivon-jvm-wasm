@@ -7,7 +7,8 @@
                                      change is then tried only with those
   mutate.py pick <count> [<commit>]  that many numbers, one a line, spread over all functions; the lines that are new since <commit> have a double share
   mutate.py run <k> <n> [<ids>...]   shard k of n (from 0): a line for each change, `KILLED <n> <test> <how>`, `SURVIVED <n>`,
-                                     `UNREACHED <n>`, or `LEFT <n> <tests>` when MUTATE_SECONDS were over; run again it goes on with the other tests; exit 0. It goes on after those that are in its file already. ids: only those numbers, from-to, or @<file>
+                                     `UNREACHED <n>`, or `LEFT <n> <tests>` when MUTATE_SECONDS were over; run again it goes on with the other tests; exit 0. It goes on after those that are in its file already. ids: only those numbers, from-to, or @<file>.
+                                     At the end it says which of the shard are done and which are not, also in <its file>.done
   mutate.py plain                    each program three times without a change: what is not right each time says nothing about a change
   mutate.py table                    counts from the lines of all shards in $MUTATE_OUT, and each change that no test noticed
 
@@ -16,7 +17,7 @@ puts things ($JV_ROOT/mutate). JOBS (3) changes are tried at once. MUTATE_TESTS:
 every 12th case of tests/bytecode). MUTATE_LOG names the file of the results: another set of tests is another file.
 A program that ends wrongly is run again: only what is wrong two times of three counts, or what has not ended after four times as long and 20 s.
 A changed compiler may make a module the engine refuses, and Java then interprets: that prints the right answer, so a program's
-run counts as failed as well when the compiler says `not valid`.
+run counts as failed as well when the compiler or the host says that code was refused.
 """
 import concurrent.futures, json, os, re, shutil, subprocess, sys, threading, time
 from pathlib import Path
@@ -234,6 +235,8 @@ def everything():
         more, edits = find(name, text, len(found) + 1)
         found += more
         body = render(text, edits)
+        # The host does not always say when the engine takes no module, and Java then interprets: this build says it itself.
+        body = body.replace('if (PrintWasmJIT) {\n    ResourceMark rm;\n    tty->print_cr("wasm jit: not valid', 'fputs("wasm jit: refused module\\n", stderr);\n  if (PrintWasmJIT) {\n    ResourceMark rm;\n    tty->print_cr("wasm jit: not valid')
         # After the last #include, which ends what the switch may not come before.
         last = [m.end() for m in re.finditer(r'^#include[^\n]*\n', body, re.M)][-1]
         files[name] = body[:last] + HEAD + body[last:]
@@ -364,7 +367,7 @@ def start(root, program, mutant, limit, wasm=None):
     if isinstance(program.expected, Cases): got = cases_of(out); program.wrong = {k for k, v in program.expected.items() if got.get(k, '-') != v}; same = not program.wrong
     elif isinstance(program.expected, dict): got = answers(out); same = all(got.get(k, '-') == v for k, v in program.expected.items())
     else: same = out == program.expected
-    if b'code the program made was refused' in err: return 'invalid', time.time() - began
+    if b'code the program made was refused' in err or b'wasm jit: refused module' in err: return 'invalid', time.time() - began
     if same: return 'ok', time.time() - began
     return 'answer' if p.returncode == 0 else f'exit {p.returncode}', time.time() - began
 
@@ -481,7 +484,24 @@ def run(k, n, only):
     with concurrent.futures.ThreadPoolExecutor(JOBS) as pool, log.open('a') as out:
         for line in (f.result() for f in concurrent.futures.as_completed([pool.submit(one, m) for m in wanted])):
             print(line, flush=True); out.write(line + '\n'); out.flush()
+    said = f'shard {k} of {n}: ' + status(log, [m['id'] for m in found if m['id'] % n == k and (only is None or m['id'] in only)])
+    print(said, flush=True); log.with_suffix('.done').write_text(said + '\n')
     for r in OUT.glob(f'root-{k}-*'): shutil.rmtree(r, ignore_errors=True)
+
+
+def ranges(ids):
+    out = []
+    for i in sorted(ids):
+        if out and i == out[-1][1] + 1: out[-1][1] = i
+        else: out.append([i, i])
+    return ' '.join(str(a) if a == b else f'{a}-{b}' for a, b in out) or 'none'
+
+
+def status(log, wanted):
+    """Which of a shard's changes have an answer, as `run` takes them, and which have none yet."""
+    words = [l.split() for l in log.read_text().splitlines()] if log.exists() else []
+    done = {int(w[1]) for w in words if w[0] != 'LEFT'} & set(wanted)
+    return f'{len(done)} of {len(wanted)} done ({ranges(done)}), not yet: {ranges(set(wanted) - done)}'
 
 
 def table():

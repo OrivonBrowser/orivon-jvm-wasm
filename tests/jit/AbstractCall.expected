@@ -1,0 +1,4 @@
+sum 4501500 refused 6000
+true
+java.lang.AbstractMethodError
+handle refused

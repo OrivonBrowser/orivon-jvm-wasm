@@ -1,0 +1,13 @@
+thrown in here at 13: error 0, the same method, stands at 13
+caught in here at 16: error 0, the same method, stands at 16
+thrown in below at 13: error 0, the same method, stands at 13
+caught in above at 10: error 0, the same method, stands at 10
+thrown in last at 5: error 0, the same method, stands at 5
+caught in last at 20: error 0, the same method, stands at 20
+thrown in here at 13: error 0, the same method, stands at 13
+caught in here at 16: error 0, the same method, stands at 16
+thrown in below at 13: error 0, the same method, stands at 13
+caught in above at 10: error 0, the same method, stands at 10
+thrown in last at 5: error 0, the same method, stands at 5
+caught in last at 20: error 0, the same method, stands at 20
+sum 33

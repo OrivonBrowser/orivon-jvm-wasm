@@ -1,5 +1,6 @@
 // The app's `child_process`: the shim's own, but for a command that is Java, which starts in the page as `java()` does.
 import { javaLine } from './command-line.js'
+import { layHome } from './home.js'
 import { createJava, isJava } from './java.js'
 
 const PROMISIFY = Symbol.for('nodejs.util.promisify.custom')
@@ -65,11 +66,15 @@ const promised = (run) => (...args) => {
 }
 
 /** `real` with the starts of Java answered in the page. */
-export function wrapChildProcess (real, data, show, fs, isFolder) {
+export function wrapChildProcess (real, data, show, fs, isFolder, files) {
   const java = createJava(data, real.spawn, show, fs, isFolder)
   const env = () => ({ ...(globalThis.process?.env ?? {}), JAVA_HOME: data?.home })
-  // What an app reads before it starts Java.
-  if (data !== null && data !== undefined && globalThis.process?.env !== undefined) globalThis.process.env.JAVA_HOME ??= data.home
+  // What an app reads before it starts Java: where it is, and `java` on the PATH.
+  const page = globalThis.process?.env
+  if (data !== null && data !== undefined && page !== undefined && page.JAVA_HOME === undefined) {
+    page.JAVA_HOME = files === undefined ? data.home : layHome(data, files)
+    if (files !== undefined) page.PATH = `${page.PATH ?? '/usr/local/bin:/usr/bin:/bin'}:${page.JAVA_HOME}/bin`
+  }
 
   /** The start a command and its arguments make, `shell` as `spawn` takes it: the line is read as `exec` reads one. */
   const asked = (command, args, options) => {

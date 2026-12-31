@@ -1,18 +1,12 @@
 Changes on purpose in the compiler (scripts/mutate.py) that no test noticed, and why. The line numbers are those of the sources of 29 December 2026.
 same: nothing a program can see changes. slower: the answers are right and take longer. not reached: no test gets there, and why. HOLE: a test could notice it and none does. OPEN: not looked into.
 "same" and "slower" were found by reading, and each change was also run against the tests that get there within the time given.
-500 noticed; not noticed: 91 slower, 79 same, 35 not reached, 5 HOLE, 5 OPEN
+508 noticed; not noticed: 91 slower, 80 same, 36 not reached; no HOLE and no OPEN is left of the first run.
+The 1,080 changes of the sources of 29 December that the first run left out, and those on lines written since, are the second run: compiler-changes-run.txt,
+with the numbers of `mutate.py list` on the sources of 30 December (compiler-changes-todo.txt holds those it was asked to do).
 
-OPEN           820 wasmJit.cpp:2539 object_store [left out] before_store(address, objArrayOopDesc::base_offset_in_bytes()) => (left out) -- not looked into
-OPEN          1157 wasmJit.cpp:3278 inline_method [left out] _return_stored = return_stored => (left out) -- not looked into
-OPEN          1201 wasmJit.cpp:3391 inline_invoke [operand] !is_small(callee) => false -- not looked into
-OPEN          1265 wasmJit.cpp:3646 monitor [instruction] op_i32_and => op_i32_or -- not looked into
-OPEN          1293 wasmJit.cpp:3684 return_value [left out] leave_if() => (left out) -- not looked into
-HOLE           161 wasmJit.cpp:582 allocated [operand] object != nullptr => true -- needs a redefinition while an allocation throws
-HOLE           954 wasmJit.cpp:2836 inline_call [operand] entry->is_volatile() => false -- an ordinary load where a volatile one belongs: x86 and this engine keep the order, ARM may not
-HOLE          1048 wasmJit.cpp:3032 call_target [left out] memset((void*) cache, 0, sizeof(WasmCallCache)) => (left out) -- needs memory that was a cache of the same call before
-HOLE          1081 wasmJit.cpp:3130 seen_class [operand] !lives_as_long(klass, _method) => false -- needs another class at the address of one that was unloaded, in code that outlives it
-HOLE          1494 wasmJit.cpp:4415 has_free_slot [left out] warning("%d methods and loops are compiled, and there is no place for  => (left out) -- a warning on standard error, which run.sh does not compare; seen by hand
+same           1265 wasmJit.cpp:3646 monitor [instruction] op_i32_and => op_i32_or -- what monitorenter gives is only ever asked whether it is `exception`: with | a `changed` becomes 3, which everyone takes as `resume`
+not reached on x86  954 wasmJit.cpp:2836 inline_call [operand] entry->is_volatile() => false -- an ordinary load where a volatile one belongs: x86 keeps the order of loads, so only an ARM processor can show it; jit/VolatileGetter is the test there, never seen red
 not reached     26 wasmJit.cpp:177 initialize [left out] warning("Hot methods are compiled with the serial, parallel and G1 col => (left out) -- a collector other than the three is needed, and this build has none that starts
 not reached     27 wasmJit.cpp:178 initialize [left out] FLAG_SET_ERGO(UseWasmJIT, false) => (left out) -- a collector other than the three is needed, and this build has none that starts
 not reached     39 wasmJit.cpp:246 handle_target [operand] !target->is_static() => true -- no test gets a linkToStatic to jit_call_any; compiled code reads the target itself
@@ -218,3 +212,39 @@ same          1780 stack_zero.cpp:272 handle_overflow [operand] thread->thread_s
 same          1782 stack_zero.cpp:272 handle_overflow [operand] top->is_interpreter_frame() => true -- a frame of the interpreter is always on top there
 same          1791 stack_zero.cpp:290 handle_overflow [left out] sp = ((intptr_t *) frame) + 1 => (left out) -- a frame of the interpreter is always on top there
 same          1795 stack_zero.cpp:322 zap [left out] memset(_base, c, available_words() * wordSize) => (left out) -- nobody reads it
+NOTICED         820 wasmJit.cpp:2539 object_store [left out] before_store(address, objArrayOopDesc::base_offset_in_bytes()) => (left out) -- by gc/MarkedG1
+NOTICED        1157 wasmJit.cpp:3278 inline_method [left out] _return_stored = return_stored => (left out) -- by jit/Edges
+NOTICED        1201 wasmJit.cpp:3391 inline_invoke [operand] !is_small(callee) => false -- by jit/Edges
+NOTICED        1293 wasmJit.cpp:3684 return_value [left out] leave_if() => (left out) -- by jit/Unbalanced
+NOTICED         161 wasmJit.cpp:582 allocated [operand] object != nullptr => true -- by jit/RedefinedInside
+NOTICED        1048 wasmJit.cpp:3032 call_target [left out] memset((void*) cache, 0, sizeof(WasmCallCache)) => (left out) -- by jit/UnloadedCalls
+NOTICED        1081 wasmJit.cpp:3130 seen_class [operand] !lives_as_long(klass, _method) => false -- by jit/UnloadedCalls
+NOTICED        1494 wasmJit.cpp:4415 has_free_slot [left out] warning("%d methods and loops are compiled, and there is no place for  => (left out) -- by jit/Full
+
+Second run (numbers of 30 December). Survived every test that gets there:
+same             52 wasmJit.cpp:321 native_is_assignable [operand] klass == nullptr => false -- a primitive class: the answer read from no class is false too
+same             56 wasmJit.cpp:327 native_superclass [operand] !klass->is_instance_klass() => false -- an array's superclass is Object by either way
+same             64 wasmJit.cpp:344 native_allocate [operand] !klass->is_instance_klass() => false -- an array class reads as not initialized and goes to the VM
+same            174 wasmJit.cpp:644 jit_arraycopy [operand] from == nullptr => false -- what is read at address 0 is no array, and the interpreter throws
+slower           38 wasmJit.cpp:249 handle_target [condition] handle == nullptr -- every method handle takes the long way
+slower         1266 wasmJit.cpp:3529 allocate [boundary] size - header > 128 -- cleared by memory.fill from 128 bytes on in place of 129
+HOLE           1750 stack_zero.cpp:76 extend [operand] _sp - found.limit >= required_words => true -- a larger frame at a place that a smaller one extended the stack for: only at
+                    the very end of the engine's stack can a program see it, and no test was written
+No test gets to 49 more, and why was not looked into. 489 were tried with the quickest of the tests that get there and no other (`LEFT` in compiler-changes-run.txt): run
+`mutate.py run` on the same file again, with a larger MUTATE_SECONDS, and it goes on with the other tests.
+
+The second run's changes that no program ran into (numbers of `mutate.py list` on the sources of 31 December, which the shards of mutate-left.sh use; "guard": nothing a program does gets there).
+reached now, and noticed: 969 (jit/MissingField), 1020 and 1265 (jit/NarrowCall), 1824 (jit/WideAfterSmall, the frame that needs more than the one before it asked for); 62 (jit/NoTlabInstance) says nothing: an empty TLAB refuses as well.
+17       arming the threads that compute while a call of the host is pending: only how soon they stop, with preemption on
+28       a collector other than serial, parallel or G1: this build starts none
+42       linkToStatic through the VM's slow way: compiled code reads the target itself
+85       a native method that is synchronized: none that a program of one thread can see
+94, 1657-1723 without 1688  an engine with no memory left, modules it refuses, or blocks that two threads take at once (tests/jit/no-room.cjs, by hand)
+111      compiled code is left at the safepoint of a redefinition before it can call an old method
+121, 315, 370-380, 446, 1108, 1120, 1907  guards: a value is made before it is settled, a length or a kind that no caller passes, a resolved call's class is linked and its index in range, a frame is there when the stack ends
+487, 1132, 1540, 1552, 1651, 1827  one more of what is counted, or an equal value: only a limit moves
+951      a call that names an abstract method directly is never resolved; through a vtable is_small excludes it
+958      a method of one byte can only be `return`
+1004, 1005  a private interface method (slower only), and vtable place 0 asked through an interface: no program found that
+1668, 1670, 1688  what one thread takes of others' blocks of modules
+1861-1891  2,000 parts of a stack, or an engine that cannot switch stacks

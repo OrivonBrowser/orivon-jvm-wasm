@@ -26,7 +26,7 @@ publishes it ([`packaging/RELEASE.md`](packaging/RELEASE.md)).
 ## Building it
 
 ```bash
-export JV_ROOT=<a folder with about 10 GB free>  KIT_ARCHIVE=<orivon-wasix-0.1.1-linux-x64.tar.xz>
+export JV_ROOT=<a folder with about 10 GB free>  KIT_ARCHIVE=<orivon-wasix-0.3.0-linux-x64.tar.xz>
 bash scripts/dist.sh dist        # fetches the pinned sources, patches them, builds java.wasm and dist/
 ```
 
