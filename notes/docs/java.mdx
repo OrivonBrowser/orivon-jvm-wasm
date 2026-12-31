@@ -112,9 +112,9 @@ The programs in the project's tests run here and print what desktop Java 27 prin
 | A server | 1 | 1 |
 | Signals and exit | 7 | 7 |
 | Text, locales, time | 7 | 7 |
-| Threads | 26 | 26 |
+| Threads | 27 | 27 |
 | TLS | 6 | 6 |
-| **All** | **580** | **573** |
+| **All** | **581** | **574** |
 {/* /docs-table */}
 
 ## What differs from desktop Java
@@ -178,9 +178,9 @@ A long-running program that computes is the best case. A program that starts, wo
 ## How this was checked
 
 - **What is compared.** Each program prints what it prints on desktop Java 27.0.1.1. The programs are the project's own and a chosen list of OpenJDK's tests
-- **Where.** OpenJDK 27.0.1.1 in Node 24 on the WASIX host of `orivon-shim` 0.16.2, on Linux: the table, all of it on the Java of this release. The project's own 265 programs also ran in tabs of Orivon on Linux with Chromium's sandbox on, as a visitor has it: 260 passed. Beside the one that asks for its parent process and the one that maps a file twice, those that did not are one of multicast, a group the browser does not join, and 400 and 480 threads at once, where Java says that it can start no more. Sites with a console, a window, a served page, an Electron app and code of their own were built and opened as a visitor opens them, and AWT's, Swing's and JavaFX's own programs were used by mouse and keyboard. macOS, Windows, phones and processors other than x86 were not part of this run
+- **Where.** OpenJDK 27.0.1.1 in Node 24 on the WASIX host of `orivon-shim` 0.16.2, on Linux: the table, all of it on the Java of this release. In tabs of Orivon on Linux with Chromium's sandbox on, as a visitor has it, the 112 programs for threads, processes, C and C++ libraries and the compiler ran on this release, and 109 passed. All of the project's programs, 265 then, ran in tabs on the build before it, which differs in how a thread is begun: 260 passed. Beside the one that asks for its parent process and the one that maps a file twice, those that did not are one of multicast, a group the browser does not join, and 400 and 480 threads at once, where Java says that it can start no more. Sites with a console, a window, a served page, an Electron app and code of their own were built with `orivon-sdk` 0.10.0, which brings `orivon-shim` 0.16.1, and opened as a visitor opens them, on this release; on the build before it AWT's, Swing's and JavaFX's own programs were used by mouse and keyboard. macOS, Windows, phones and processors other than x86 were not part of this run
 - **OpenJDK's larger collections** in Node: all of `hotspot/jtreg/gc` and `runtime` and of `jdk` tier 1 but for what cannot run here, on 0.1.2 and the builds before this one, and 17 of the 64 shares of `jdk` tier 2, 1,173 tests, of which 1,106 pass and 59 are left out or fail on desktop Java too. The eight others ask for a program or library of the computer, for HotSpot's client or server, for news of a closed port, or for a datagram of more than 65,507 bytes over IPv6; two passed when they ran again
 - **OpenJDK's tests of compilers** (`hotspot/jtreg/compiler`), a third of them, 654 tests, on a build before 0.1.2: 558 pass and 56 ask for something that is not here. The 36 that fail ask which of HotSpot's own compilers made a method, for their options or output, for their code cache, or for a collector that is not built, and four fail on desktop Java too
-- **Programs made at random**: 119, each run in six ways (five of compiling, one without the compiler of hot methods), gave desktop Java's 17,742 answers. 40 more did in tabs. An eighth of the 7,303 cases made for every bytecode gave the answers of desktop Java's interpreter in nine ways; all of them did on 0.1.2
+- **Programs made at random**: 119, each run in six ways (five of compiling, one without the compiler of hot methods), gave desktop Java's 17,742 answers on the build before this release, and 40 more did in tabs. On this release 25 did, with 3,690 answers. An eighth of the 7,303 cases made for every bytecode gave the answers of desktop Java's interpreter in nine ways; all of them did on 0.1.2
 - **OpenJDK's tests that fail** ask for urgent data on a socket (two), for the management bean of the compiler, which is `null` here, or for `jcmd` (two)
 - **The project's own program that fails** asks for the parent process, which is the page

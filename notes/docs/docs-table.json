@@ -190,8 +190,8 @@
     },
     {
       "area": "threads",
-      "programs": 26,
-      "passed": 26,
+      "programs": 27,
+      "passed": 27,
       "skipped": 0,
       "failed": []
     },
@@ -203,6 +203,6 @@
       "failed": []
     }
   ],
-  "programs": 580,
-  "passed": 573
+  "programs": 581,
+  "passed": 574
 }
