@@ -1,0 +1,80 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index 650e4b15c..dedb7ff43 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -42,6 +42,9 @@
+ #include "osContainer_linux.hpp"
+ #include "prims/jniFastGetField.hpp"
+ #include "prims/jvm_misc.hpp"
++#ifdef __orivon__
++#include "prims/jvmtiEnvBase.hpp"
++#endif
+ #include "runtime/arguments.hpp"
+ #include "runtime/atomicAccess.hpp"
+ #include "runtime/globals.hpp"
+@@ -1057,6 +1060,18 @@ static void init_adjust_stacksize_for_guard_pages() {
+ static size_t memory_left_by_threads() {
+   return 16 * M + (size_t) Threads::number_of_threads() * 64 * K;
+ }
++
++// The virtual machine's own first threads end it where they find no room. As its heap
++// (Universe::reserve_heap) they wait for that of a program that ended just now: 5 seconds
++// in all, and not once it is up.
++static bool first_threads_wait() {
++  static int waited = 0;
++  jvmtiPhase phase = JvmtiEnvBase::get_phase();
++  if (phase == JVMTI_PHASE_LIVE || phase == JVMTI_PHASE_DEAD || waited >= 5000) return false;
++  os::naked_short_sleep(50);
++  waited += 50;
++  return true;
++}
+ #endif
+ 
+ bool os::create_thread(Thread* thread, ThreadType thr_type,
+@@ -1170,6 +1185,10 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+         break;
+       }
+ 
++#ifdef __orivon__
++      if (first_threads_wait()) continue;
++#endif
++
+       if (--trials_remaining <= 0) {
+         break;
+       }
+diff --git a/src/hotspot/share/memory/universe.cpp b/src/hotspot/share/memory/universe.cpp
+index 2adf21130..dc74d2dc1 100644
+--- a/src/hotspot/share/memory/universe.cpp
++++ b/src/hotspot/share/memory/universe.cpp
+@@ -970,6 +970,19 @@ void Universe::initialize_tlab() {
+   }
+ }
+ 
++#ifdef __orivon__
++// A program that ended just now, with hundreds of threads, is still being cleared out of the
++// page for some seconds, and what it held is counted until then. A server that is started
++// again finds the room in a moment.
++static ReservedHeapSpace reserve_once_there_is_room(size_t size, size_t alignment, size_t page_size) {
++  for (int waited = 0;; waited += 50) {
++    ReservedHeapSpace space = HeapReserver::reserve(size, alignment, page_size, AllocateHeapAt);
++    if (space.is_reserved() || waited == 5000) return space;
++    os::naked_short_sleep(50);
++  }
++}
++#endif
++
+ ReservedHeapSpace Universe::reserve_heap(size_t heap_size, size_t alignment, size_t desired_page_size) {
+ 
+   assert(alignment <= Arguments::conservative_max_heap_alignment(),
+@@ -997,7 +1010,11 @@ ReservedHeapSpace Universe::reserve_heap(size_t heap_size, size_t alignment, siz
+   }
+   assert(is_aligned(heap_size, page_size), "inv");
+   // Now create the space.
++#ifdef __orivon__
++  ReservedHeapSpace rhs = reserve_once_there_is_room(total_reserved, alignment, page_size);
++#else
+   ReservedHeapSpace rhs = HeapReserver::reserve(total_reserved, alignment, page_size, AllocateHeapAt);
++#endif
+ 
+   if (!rhs.is_reserved()) {
+     vm_exit_during_initialization(

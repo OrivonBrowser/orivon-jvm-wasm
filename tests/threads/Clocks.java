@@ -42,6 +42,8 @@ public class Clocks {
     System.out.println("early " + (early <= 2 ? "none" : early));
     // From one thread's hand to another's.
     long[] h = new long[300]; SynchronousQueue<Long> hand = new SynchronousQueue<>(); Thread r = new Thread(() -> { try { for (int i = 0; i < h.length; i++) { long sent = hand.take(); h[i] = System.nanoTime() - sent; } } catch (InterruptedException e) { } }); r.start(); for (int i = 0; i < h.length; i++) { Thread.sleep(1); hand.put(System.nanoTime()); } r.join(); Arrays.sort(h); System.err.printf("a waiting thread runs again after %.3f ms (median), %.3f at the most%n", h[150] / 1e6, h[299] / 1e6);
-    var p = Executors.newScheduledThreadPool(1); long b = System.nanoTime(); int[] runs = {0}; var f = p.scheduleAtFixedRate(() -> runs[0]++, 0, 10, TimeUnit.MILLISECONDS); Thread.sleep(2000); f.cancel(false); p.shutdown(); System.err.println("every 10 ms for 2 s: " + runs[0] + " runs"); System.out.println("a fixed rate keeps up " + (runs[0] > 150 && runs[0] <= 210));
+    var p = Executors.newScheduledThreadPool(1); long b = System.nanoTime(); int[] runs = {0}; var f = p.scheduleAtFixedRate(() -> runs[0]++, 0, 10, TimeUnit.MILLISECONDS); Thread.sleep(2000); f.cancel(false); p.shutdown();
+    // This thread wakes late too, and more runs are due then: as many as the time that went by, less half a second and what a plain sleeper is late.
+    long due = (System.nanoTime() - b) / 10_000_000; System.err.println("every 10 ms: " + runs[0] + " runs, " + due + " due"); System.out.println("a fixed rate keeps up " + (runs[0] > due - 50 - 2 * Long.getLong("machine.late", 0) / 10_000 && runs[0] <= due + 2));
   }
 }

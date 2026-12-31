@@ -1,0 +1,77 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/Test4512524.java	pass	5	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/ChaCha20/OutputSizeTest.java	pass	4	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/PBE/PBEKeysAlgorithmNames.java	pass	3	Execution successful
+jdk/:tier1	com/sun/jdi/EarlyReturnNegativeTest.java	pass	8	Execution successful
+jdk/:tier1	java/foreign/StdLibTest.java	fail	7	Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure	interpreted: fail
+jdk/:tier1	java/foreign/TestMemoryAccess.java	pass	28	Execution successful
+jdk/:tier1	java/foreign/TestUpcallStress.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/foreign/stackwalk/TestAsyncStackWalk.java#Z	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Character/TestWhiteSpace.java	pass	3	Execution successful
+jdk/:tier1	java/lang/Class/getDeclaredField/FieldSetAccessibleTest.java	pass	32	Execution successful
+jdk/:tier1	java/lang/ClassLoader/GetPackage.java	pass	3	Execution successful
+jdk/:tier1	java/lang/Enum/ValueOf.java	pass	4	Execution successful
+jdk/:tier1	java/lang/Long/GetLong.java	pass	3	Execution successful
+jdk/:tier1	java/lang/Math/SqrtTests.java	pass	5	Execution successful
+jdk/:tier1	java/lang/ProcessBuilder/InheritIOEHandle.java	pass	4	Execution successful
+jdk/:tier1	java/lang/RuntimeTests/exec/ExitValue.java	pass	4	Execution successful
+jdk/:tier1	java/lang/StackWalker/MultiThreadStackWalk.java	pass	4	Execution successful
+jdk/:tier1	java/lang/String/CompactString/CodePointCount.java	pass	9	Execution successful
+jdk/:tier1	java/lang/String/Encodings.java	pass	3	Execution successful
+jdk/:tier1	java/lang/String/UnicodeCaseFoldingTest.java	desktop	9	desktop fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure | ours fail: Execution failed: `main' threw exception: java.lang.Exception: JUnit test failure
+jdk/:tier1	java/lang/StringBuffer/InsertMaxValue.java	pass	3	Execution successful
+jdk/:tier1	java/lang/System/Logger/custom/CustomLoggerTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/System/PropertyTest.java	pass	5	Execution successful
+jdk/:tier1	java/lang/Thread/virtual/MonitorEnterExit.java#Xcomp	left out	1	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/lang/Thread/virtual/stress/TimedWaitALot.java#timeout	pass	28	Execution successful
+jdk/:tier1	java/lang/annotation/EnumConstructorAnnotation.java	pass	3	Execution successful
+jdk/:tier1	java/lang/annotation/typeAnnotations/TestExecutableGetAnnotatedType.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/AccessControlTest.java	pass	7	Execution successful
+jdk/:tier1	java/lang/invoke/LambdaFormTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/RevealDirectTest.java	pass	8	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestMethodHandleAccessBoolean.java	pass	13	Execution successful
+jdk/:tier1	java/lang/invoke/condy/CondyBSMValidationTest.java	pass	15	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/LambdaFileEncodingSerialization.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/module/ModuleFinderTest.java	pass	10	Execution successful
+jdk/:tier1	java/lang/reflect/AccessFlag/ClassAccessFlagTest.java	pass	4	Execution successful
+jdk/:tier1	java/lang/reflect/Field/mutateFinals/FinalFieldMutationEventTest.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/reflect/Method/defaultMethodModeling/DefaultMethodModeling.java	pass	4	Execution successful
+jdk/:tier1	java/lang/reflect/Proxy/ProxyTest.java	pass	16	Execution successful
+jdk/:tier1	java/math/BigDecimal/EqualsTests.java	pass	2	Execution successful
+jdk/:tier1	java/math/BigInteger/ModPow65537.java	pass	4	Execution successful
+jdk/:tier1	java/util/AbstractCollection/ToArrayTest.java	pass	2	Execution successful
+jdk/:tier1	java/util/Arrays/TimSortStackSize.java	pass	2	Execution successful
+jdk/:tier1	java/util/Calendar/Bug8176847.java	pass	2	Execution successful
+jdk/:tier1	java/util/Calendar/bug4100311.java	pass	5	Execution successful
+jdk/:tier1	java/util/Collections/EmptyNavigableMap.java	pass	5	Execution successful
+jdk/:tier1	java/util/Comparator/MinMaxTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/EnumSet/InsertWrongType.java	pass	3	Execution successful
+jdk/:tier1	java/util/HashSet/Serialization.java	pass	4	Execution successful
+jdk/:tier1	java/util/List/NestedSubList.java	pass	4	Execution successful
+jdk/:tier1	java/util/Locale/LocaleProvidersTimeZone.java	pass	11	Execution successful
+jdk/:tier1	java/util/Map/Get.java	pass	2	Execution successful
+jdk/:tier1	java/util/PriorityQueue/ForgetMeNot.java	pass	2	Execution successful
+jdk/:tier1	java/util/Properties/StoreReproducibilityTest.java	pass	22	Execution successful
+jdk/:tier1	java/util/ResourceBundle/Bug6356571.java	pass	2	Execution successful
+jdk/:tier1	java/util/SequencedCollection/Basic.java	pass	7	Execution successful
+jdk/:tier1	java/util/TimeZone/Bug8149452.java	pass	9	Execution successful
+jdk/:tier1	java/util/TreeMap/SubMap.java	pass	2	Execution successful
+jdk/:tier1	java/util/concurrent/ConcurrentHashMap/ConcurrentAssociateTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/concurrent/Executors/PrivilegedCallables.java	pass	2	Execution successful
+jdk/:tier1	java/util/concurrent/StructuredTaskScope/StructuredThreadDumpTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/concurrent/forkjoin/Uniprocessor.java	pass	2	Execution successful
+jdk/:tier1	java/util/jar/JarFile/ScanSignedJar.java	pass	5	Execution successful
+jdk/:tier1	java/util/logging/FileHandlerPath.java	pass	3	Execution successful
+jdk/:tier1	java/util/logging/Logger/getGlobal/TestGetGlobalByName.java	pass	14	Execution successful
+jdk/:tier1	java/util/logging/TestLoggingWithMainAppContext.java	pass	2	Execution successful
+jdk/:tier1	java/util/stream/GatherersFoldTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/CollectorsTest.java	pass	55	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/SpliteratorTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/zip/GZIP/GZIPInputStreamRead.java	pass	6	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/ClearStaleZipFileInputStreams.java	pass	3	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/ZipFileCharsetTest.java	pass	5	Execution successful
+jdk/:tier1	jdk/classfile/DiscontinuedInstructionsTest.java	pass	5	Execution successful
+jdk/:tier1	jdk/classfile/examples/AnnotationsExamples.java	pass	0	Compilation successful
+jdk/:tier1	jdk/internal/misc/ThreadFlock/ThreadFlockTest.java#platform	pass	22	Execution successful
+jdk/:tier1	jdk/internal/vm/Continuation/Scoped.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	jdk/lambda/separate/TestHarness.java	pass	4	Execution successful
+jdk/:tier1	sun/util/locale/provider/CheckLoggingFromLocaleProvider.java	pass	3	Execution successful

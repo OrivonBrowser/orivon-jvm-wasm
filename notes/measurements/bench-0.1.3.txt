@@ -1,0 +1,170 @@
+
+tests/bench on 0.1.3's candidate, whose C++ has no tail calls the compiler made by itself (9d9412869fa7), beside 0.1.2 (d93ce5fb7d25), both on orivon-shim 0.16.2, a quiet machine, 3 rounds; then what differed most again, 9 rounds. Every answer right.
+
+ops, warm (ns per operation)
+                          HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+method-handle                   5.91  46.1    46.4              7.8x           +1%   ±10%
+hashmap-get                     8.26  55.2    55.0              6.7x           -0%    ±3%
+call-interface-4-classes        6.77  35.5    34.0              5.2x           -4%   ±34%
+call-recursive                  1.88  8.96    8.90              4.8x           -1%   ±16%
+call-interface-1-class          5.53  26.1    25.9              4.7x           -1%    ±1%
+native-identityHashCode         1.33  5.88    5.89              4.4x           +0%   ±11%
+reflection                       117   493     491              4.2x           -0%    ±4%
+call-virtual-1-class            5.39  21.5    22.6              4.0x           +5%   ±12%
+call-virtual-4-classes          5.87  22.8    23.1              3.9x           +1%   ±16%
+exception-thrown                55.9   217     217              3.9x           +0%   ±34%
+list-iterate                    4.02  14.8    14.8              3.7x           -0%    ±0%
+arraycopy-1024                  30.9   114     114              3.7x           -0%    ±2%
+string-equals                   11.4  39.7    28.6              3.5x          -28%   ±79%
+cast-class                      0.64  1.92    1.92              3.0x            0%   ±11%
+new-object                      1.47  4.05    3.55              2.8x          -12%   ±16%
+string-charAt                   1.33  3.49    3.50              2.6x           +0%   ±12%
+native-currentThread            0.46  1.09    1.09              2.4x            0%    ±0%
+native-Class.isInstance         3.05  7.05    7.05              2.3x            0%   ±14%
+list-get                        1.33  2.92    2.91              2.2x           -0%   ±10%
+call-static                     4.92  9.64    9.66              2.0x           +0%   ±16%
+array-byte                      0.64  1.23    1.23              1.9x            0%   ±11%
+synchronized-block              15.4  29.7    27.9              1.9x           -6%   ±23%
+atomic-increment                5.17  9.59    9.60              1.9x           +0%   ±11%
+new-int-array                   2.58  4.98    4.31              1.9x          -13%   ±10%
+array-int                       0.96  1.60    1.60              1.7x            0%   ±37%
+call-tiny                       0.45  0.77    0.77              1.7x            0%    ±1%
+call-lambda                     0.94  1.64    1.64              1.7x            0%    ±1%
+synchronized-method             19.8  31.1    31.1              1.6x           +0%    ±9%
+array-ref-store                 1.69  2.31    2.31              1.4x            0%    ±1%
+new-ref-array                   3.98  5.43    5.57              1.4x           +3%    ±2%
+arraycopy-16                    7.10  9.03    9.06              1.3x           +0%   ±24%
+int-arithmetic                  1.84  1.99    1.98              1.1x           -1%   ±11%
+long-arithmetic                 1.83  1.98    1.98              1.1x            0%   ±11%
+one-long-loop                   1.85  1.88    1.88              1.0x            0%   ±16%
+int-divide                      7.33  7.38    7.53              1.0x           +2%   ±10%
+switch                          1.53  1.49    1.49              1.0x            0%    ±3%
+field-static                    2.44  2.48    2.48              1.0x            0%   ±14%
+double-arithmetic               2.13  1.98    1.97              0.9x           -1%   ±15%
+field                           2.44  2.21    2.49              0.9x          +13%   ±12%
+field-volatile                  9.72  8.95    11.4              0.9x        +27% *   ±11%
+instanceof-interface            5.09  4.43    4.44              0.9x           +0%    ±0%
+math-functions                  6.98  3.17    3.18              0.5x           +0%   ±14%
+bit-counting                    7.10  1.10    1.09              0.2x           -1%    ±3%
+geometric mean: new takes 1.9x HotSpot C1's time; rel012 takes 0.6% less than new
+
+ops, first run (ms), from the interpreter
+                          HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+one-long-loop                   7.41  10.2    10.0              1.4x           -1%    ±9%
+int-arithmetic                  0.05  0.34    0.38              6.8x          +12%   ±18%
+long-arithmetic                 0.07  0.35    0.37              5.0x           +6%   ±28%
+double-arithmetic               0.08  0.58    0.57              7.2x           -2%   ±11%
+int-divide                      0.07  0.42    0.40              6.0x           -5%   ±19%
+switch                          0.05  0.52    0.48             10.4x           -8%   ±13%
+bit-counting                    0.38  1.01    1.52              2.7x          +50%   ±49%
+math-functions                  0.18  5.05    5.11             28.1x           +1%   ±16%
+array-int                       0.07  0.36    0.44              5.1x          +22%   ±38%
+array-byte                      0.05  0.58    0.65             11.6x          +12%   ±15%
+array-ref-store                 0.05  0.48    0.51              9.6x           +6%   ±30%
+field                           0.05  0.62    0.51             12.4x          -18%   ±20%
+field-static                    0.05  0.66    0.61             13.2x           -8%   ±33%
+field-volatile                  0.06  0.93    0.75             15.5x          -19%   ±19%
+call-tiny                       0.14  0.48    0.49              3.4x           +2%   ±20%
+call-static                     0.26  0.86    0.58              3.3x          -33%   ±17%
+call-virtual-1-class            0.23  0.65    0.68              2.8x           +5%   ±22%
+call-virtual-4-classes          0.20  1.63    1.42              8.1x          -13%   ±23%
+call-interface-1-class          0.08  0.88    0.86             11.0x           -2%   ±18%
+call-interface-4-classes        0.09  0.70    0.67              7.8x           -4%   ±44%
+call-lambda                     2.50  7.82    6.38              3.1x          -18%   ±33%
+call-recursive                  0.15  0.67    0.72              4.5x           +7%   ±17%
+method-handle                   2.22  9.77    9.76              4.4x           -0%   ±13%
+reflection                      10.2  44.8    38.2              4.4x          -15%   ±12%
+synchronized-method             0.19  1.28    1.22              6.7x           -5%   ±18%
+synchronized-block              0.10  0.54    0.70              5.4x          +30%   ±15%
+atomic-increment                0.42  1.87    2.15              4.5x          +15%   ±20%
+new-object                      0.12  1.19    0.74              9.9x          -38%   ±42%
+new-int-array                   0.09  0.85    0.62              9.4x        -27% *   ±13%
+new-ref-array                   0.12  0.65    0.61              5.4x           -6%   ±22%
+cast-class                      0.05  0.58    0.70             11.6x          +21%   ±23%
+instanceof-interface            0.07  0.51    0.53              7.3x           +4%   ±14%
+exception-thrown                0.32  2.91    3.05              9.1x           +5%   ±16%
+string-equals                   0.10  1.09    1.29             10.9x          +18%   ±22%
+string-charAt                   0.07  0.61    0.64              8.7x           +5%   ±15%
+list-get                        0.22  1.27    1.09              5.8x          -14%   ±31%
+list-iterate                    0.12  0.89    0.80              7.4x          -10%   ±17%
+hashmap-get                     0.43  1.42    1.33              3.3x           -6%   ±41%
+arraycopy-16                    0.10  0.74    0.88              7.4x          +19%   ±21%
+arraycopy-1024                  0.37  1.04    0.98              2.8x           -6%    ±9%
+native-identityHashCode         0.12  0.56    0.60              4.7x           +7%   ±25%
+native-Class.isInstance         0.10  0.77    0.83              7.7x           +8%   ±12%
+native-currentThread            0.13  0.84    0.75              6.5x          -11%   ±19%
+geometric mean: new takes 6.4x HotSpot C1's time; rel012 takes 1.6% less than new
+
+programs, warm (ms per run)
+                 HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+threads                1.81  51.5    39.1             28.4x          -24%   ±35%
+javac                  97.7   546     527              5.6x           -3%    ±8%
+xml-dom                1.23  6.66    6.19              5.4x           -7%   ±10%
+proxies                0.06  0.30    0.30              5.4x           -2%   ±22%
+serialization          1.69  8.96    9.01              5.3x           +1%   ±27%
+text-format            0.62  2.87    3.04              4.6x           +6%    ±8%
+json                   1.01  4.43    4.32              4.4x           -2%    ±8%
+regex                  1.37  5.17    5.22              3.8x           +1%   ±22%
+garbage                0.58  1.90    1.87              3.3x           -1%   ±13%
+streams                0.77  2.24    2.26              2.9x           +1%    ±2%
+n-queens               0.01  0.02    0.02              2.8x           +1%   ±14%
+collections            2.12  5.13    5.32              2.4x           +4%   ±12%
+sha-256                0.70  1.44    1.45              2.0x           +1%   ±28%
+big-integers           0.14  0.27    0.28              1.9x           +2%   ±10%
+matrix-multiply        0.32  0.59    0.59              1.9x           -0%    ±3%
+gzip                   1.40  2.13    2.09              1.5x           -2%    ±3%
+geometric mean: new takes 3.7x HotSpot C1's time; rel012 takes 1.9% less than new
+
+programs, first run (ms), from the interpreter
+                 HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+javac                   645  3466    3571              5.4x           +3%    ±8%
+xml-dom                35.4   171     170              4.8x           -1%    ±7%
+json                   5.70  36.8    36.3              6.5x           -1%   ±19%
+regex                  5.47  25.6    27.9              4.7x           +9%   ±12%
+gzip                   3.74  16.8    19.3              4.5x          +15%   ±29%
+sha-256                15.9  77.2    79.7              4.9x           +3%   ±94%
+collections            6.98  26.4    35.1              3.8x          +33%   ±31%
+streams                16.2  57.8    69.4              3.6x        +20% *    ±7%
+text-format            20.8   104     109              5.0x           +5%   ±12%
+big-integers           2.49  7.71    8.37              3.1x           +9%   ±17%
+matrix-multiply        2.34  2.61    2.71              1.1x           +4%   ±17%
+n-queens               0.17  0.63    0.66              3.7x           +5%   ±24%
+proxies                3.30  20.3    15.0              6.1x          -26%   ±14%
+serialization          34.7   142     143              4.1x           +1%   ±15%
+garbage                2.23  10.5    7.31              4.7x          -30%   ±29%
+threads                6.84   165     152             24.1x           -8%   ±19%
+geometric mean: new takes 4.6x HotSpot C1's time; rel012 takes 1.4% more than new
+
+59 workloads, every answer desktop Java's
+
+ops, warm (ns per operation)
+                HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+string-equals         11.4  28.6    28.5              2.5x           -0%   ±36%
+new-object            1.39  3.21    3.47              2.3x         +8% *    ±4%
+call-static           4.91  9.57    9.58              1.9x           +0%   ±32%
+new-int-array         2.42  4.31    4.28              1.8x           -1%   ±12%
+field-volatile        9.72  11.1    11.4              1.1x           +3%   ±19%
+geometric mean: new takes 1.9x HotSpot C1's time; rel012 takes 2.0% more than new
+
+ops, first run (ms), from the interpreter
+                HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+field-volatile        0.03  0.49    0.60             16.3x          +22%   ±61%
+call-static           0.22  0.67    0.54              3.0x          -19%   ±25%
+new-object            0.13  0.96    0.76              7.4x          -21%   ±53%
+new-int-array         0.13  0.36    0.38              2.8x           +6%   ±51%
+string-equals         0.11  0.74    0.79              6.7x           +7%   ±28%
+geometric mean: new takes 5.8x HotSpot C1's time; rel012 takes 2.5% less than new
+
+programs, warm (ms per run)
+         HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+proxies        0.05  0.30    0.30              5.6x           +2%    ±9%
+garbage        1.12  1.84    1.80              1.6x           -2%   ±14%
+geometric mean: new takes 3.0x HotSpot C1's time; rel012 takes 0.1% less than new
+
+programs, first run (ms), from the interpreter
+         HotSpot C1   new  rel012  new / HotSpot C1  rel012 / new  noise
+proxies        14.9  73.4    73.6              4.9x           +0%   ±15%
+garbage        2.95  8.80    10.5              3.0x          +19%   ±58%
+geometric mean: new takes 3.8x HotSpot C1's time; rel012 takes 9.3% more than new
+
+7 workloads, every answer desktop Java's

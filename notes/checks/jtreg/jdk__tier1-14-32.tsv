@@ -1,0 +1,77 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/CICO.java	pass	24	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/ChaCha20/ChaCha20KAT.java	pass	4	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/PBE/NegativeLength.java	pass	3	Execution successful
+jdk/:tier1	com/sun/jdi/AfterThreadDeathTest.java	pass	5	Execution successful
+jdk/:tier1	java/foreign/LibraryLookupTest.java#interpreted	left out	0	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/foreign/TestLayoutPaths.java	pass	5	Execution successful
+jdk/:tier1	java/foreign/TestUpcallException.java	left out	1	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/foreign/normalize/TestNormalize.java	left out	0	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/lang/Character/TestUndefinedIgnorable.java	pass	2	Execution successful
+jdk/:tier1	java/lang/Class/getDeclaredClasses/Sanity.java	pass	2	Execution successful
+jdk/:tier1	java/lang/ClassLoader/ExceptionHidingLoader.java	pass	2	Execution successful
+jdk/:tier1	java/lang/Double/ParseDouble.java	pass	3	Execution successful
+jdk/:tier1	java/lang/LazyConstant/ThrowablesClassUnloading.java	pass	10	Execution successful
+jdk/:tier1	java/lang/Math/Rint.java	pass	3	Execution successful
+jdk/:tier1	java/lang/ProcessBuilder/ConcNativeForkTest/ConcNativeForkTest.java#FORK	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/RuntimeTests/exec/Duped.java	pass	4	Execution successful
+jdk/:tier1	java/lang/StackWalker/EmbeddedStackWalkTest.java	pass	5	Execution successful
+jdk/:tier1	java/lang/String/Chars.java	pass	5	Execution successful
+jdk/:tier1	java/lang/String/CompactString/ValueOf.java	pass	8	Execution successful
+jdk/:tier1	java/lang/String/ToLowerCase.java	pass	3	Execution successful
+jdk/:tier1	java/lang/StringBuffer/GetCharsOverLength.java	pass	2	Execution successful
+jdk/:tier1	java/lang/System/Available.java	pass	2	Execution successful
+jdk/:tier1	java/lang/System/LoggerFinder/modules/UnnamedLoggerForImageTest.java	pass	10	Execution successful
+jdk/:tier1	java/lang/Thread/virtual/JfrEvents.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Thread/virtual/stress/PingPong.java#ltq	pass	12	Execution successful
+jdk/:tier1	java/lang/annotation/AnnotationVerifier.java	pass	7	Execution successful
+jdk/:tier1	java/lang/annotation/typeAnnotations/GetAnnotatedSuperclass.java	pass	2	Execution successful
+jdk/:tier1	java/lang/invoke/8009222/Test8009222.java	pass	2	Execution successful
+jdk/:tier1	java/lang/invoke/LFCaching/LFGarbageCollectedTest.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/invoke/PermuteArgsTest.java	pass	11	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestByteArrayAsInt.java	pass	23	Execution successful
+jdk/:tier1	java/lang/invoke/callerSensitive/Main.java	pass	4	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/LambdaClassLoaderSerialization.java	pass	3	Execution successful
+jdk/:tier1	java/lang/module/ClassFileVersionsTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/ref/SoftReference/Pin.java	pass	16	Execution successful
+jdk/:tier1	java/lang/reflect/Field/GenericStringTest.java	pass	3	Execution successful
+jdk/:tier1	java/lang/reflect/Method/InheritedMethods.java	pass	2	Execution successful
+jdk/:tier1	java/lang/reflect/Proxy/ProxyGeneratorCombo.java	pass	12	Execution successful
+jdk/:tier1	java/math/BigDecimal/ConstructorUnscaledValue.java	pass	3	Execution successful
+jdk/:tier1	java/math/BigInteger/HashCode.java	pass	2	Execution successful
+jdk/:tier1	java/nio/Buffer/Order.java	pass	3	Execution successful
+jdk/:tier1	java/util/Arrays/SetAllTest.java	pass	6	Execution successful
+jdk/:tier1	java/util/Calendar/Bug8007038.java	pass	3	Execution successful
+jdk/:tier1	java/util/Calendar/SupplementalJapaneseEraTestRun.java	pass	21	Execution successful
+jdk/:tier1	java/util/Collections/DelegatingIteratorForEachRemaining.java	pass	6	Execution successful
+jdk/:tier1	java/util/Collections/WrappedNull.java	pass	3	Execution successful
+jdk/:tier1	java/util/EnumSet/ComplementOf.java	pass	3	Execution successful
+jdk/:tier1	java/util/HashMap/ToArray.java	pass	3	Execution successful
+jdk/:tier1	java/util/LinkedList/Remove.java	pass	3	Execution successful
+jdk/:tier1	java/util/Locale/LocaleProvidersDateTimeFormatter.java	pass	9	Execution successful
+jdk/:tier1	java/util/Map/EntryComparators.java	pass	4	Execution successful
+jdk/:tier1	java/util/PluggableLocale/NumberFormatProviderTest.java	pass	14	Execution successful
+jdk/:tier1	java/util/Properties/SaveEncoding.java	pass	2	Execution successful
+jdk/:tier1	java/util/ResourceBundle/Bug6190861.java	pass	3	Execution successful
+jdk/:tier1	java/util/Scanner/FailingConstructors.java	pass	3	Execution successful
+jdk/:tier1	java/util/TimeZone/Bug4322313.java	pass	20	Execution successful
+jdk/:tier1	java/util/TreeMap/EmptyMapAndNulls.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/CompletableFuture/LostInterrupt.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/ExecutorService/Invoke.java	pass	4	Execution successful
+jdk/:tier1	java/util/concurrent/Semaphore/PermitOverflow.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/forkjoin/Starvation.java	pass	9	Execution successful
+jdk/:tier1	java/util/jar/JarFile/IgnoreUnrelatedSignatureFiles.java	pass	25	Execution successful
+jdk/:tier1	java/util/logging/DrainFindDeadlockTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/logging/LogRecordThreadIdTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/logging/TestLogConfigurationDeadLock.java	pass	7	Execution successful
+jdk/:tier1	java/util/stream/CustomFJPoolTest.java	pass	9	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/CollectAndSummaryStatisticsTest.java	pass	13	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/SegmentTestDataProvider.java	pass	4	Execution successful
+jdk/:tier1	java/util/zip/GZIP/Accordion.java	pass	3	Execution successful
+jdk/:tier1	java/util/zip/ZipEntry/MaxZipEntryFieldSizeTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/ZeroDate.java	pass	5	Execution successful
+jdk/:tier1	jdk/classfile/ClassPrinterTest.java	pass	7	Execution successful
+jdk/:tier1	jdk/classfile/Utf8EntryTest.java	pass	7	Execution successful
+jdk/:tier1	jdk/internal/math/ToDecimal/FloatToDecimalTest.java	pass	28	Execution successful
+jdk/:tier1	jdk/internal/vm/Continuation/LiveFramesDriver.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	jdk/lambda/separate/ClassToInterfaceConverter.java	pass	5	Execution successful
+jdk/:tier1	sun/util/calendar/Bug8176160.java	pass	3	Execution successful

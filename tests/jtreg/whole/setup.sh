@@ -64,7 +64,7 @@ for d in jdk cjdk; do
   s=$(dirname "$JAVA_WASM")/jspawnhelper.wasm; [ -f "$s" ] && { rm -f "$h/lib/jspawnhelper"; cp "$s" "$h/lib/jspawnhelper"; }
   # VMProps wants to know who made it; a file of its own, since the image's is linked.
   grep -q ^IMPLEMENTOR "$h/release" 2> /dev/null || { cat "$h/release" 2> /dev/null; echo 'IMPLEMENTOR="Orivon"'; } > "$h/release.new"; [ ! -e "$h/release.new" ] || mv "$h/release.new" "$h/release"
-  while read -r tool main; do [ -e "$h/bin/$tool" ] || printf '#!/bin/sh\nj=; while :; do case "$1" in -J*) j="$j ${1#-J}"; shift ;; *) break ;; esac; done\nexec /jt/%s/bin/java $j -m %s "$@"\n' $d "$main" > "$h/bin/$tool"; chmod 755 "$h/bin/$tool"; done <<'T'
+  while read -r tool main; do [ -e "$h/bin/$tool" ] || printf '#!/bin/sh\nj=; n=$#; while [ $n -gt 0 ]; do a=$1; shift; case "$a" in -J*) j="$j ${a#-J}" ;; *) set -- "$@" "$a" ;; esac; n=$((n - 1)); done\nexec /jt/%s/bin/java $j -m %s "$@"\n' $d "$main" > "$h/bin/$tool"; chmod 755 "$h/bin/$tool"; done <<'T'
 javac jdk.compiler/com.sun.tools.javac.Main
 javap jdk.jdeps/com.sun.tools.javap.Main
 jar jdk.jartool/sun.tools.jar.Main
@@ -73,6 +73,7 @@ jdeps jdk.jdeps/com.sun.tools.jdeps.Main
 jlink jdk.jlink/jdk.tools.jlink.internal.Main
 jmod jdk.jlink/jdk.tools.jmod.Main
 keytool java.base/sun.security.tools.keytool.Main
+jarsigner jdk.jartool/sun.security.tools.jarsigner.Main
 serialver jdk.compiler/sun.tools.serialver.SerialVer
 T
 done

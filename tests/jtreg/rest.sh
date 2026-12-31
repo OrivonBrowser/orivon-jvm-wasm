@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
 # rest.sh <k> <n>: of OpenJDK's suites that no run has finished, the shares number k, k+n, k+2n... (k from 0), one after the other; rest.sh list names all of them.
 # A share is one call of all.sh and takes about 50 minutes on 3 cores. Set what all.sh asks for (README.md); results are all.sh's lines in $OUT. Exit 0 once every share has answered.
-#   hotspot/jtreg/runtime: 2 to 15 of 16 (all shares of gc have run)
-#   jdk/:tier1: 2 to 31 of 32          jdk/:tier2: all 64
+#   jdk/:tier2: 17 to 63 of 64          (all shares of hotspot gc and runtime and of jdk tier1 have run)
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 units () {
-  for i in $(seq 2 15); do echo "hotspot/jtreg/runtime $i 16"; done
-  for i in $(seq 2 31); do echo "jdk/:tier1 $i 32"; done
-  for i in $(seq 0 63); do echo "jdk/:tier2 $i 64"; done
+  for i in $(seq 17 63); do echo "jdk/:tier2 $i 64"; done
 }
 [ "${1:-}" = list ] && { units; exit 0; }
 k=${1:?k or list} n=${2:?n}; status=0

@@ -1,0 +1,63 @@
+hotspot/jtreg/runtime	runtime/AccModule/ACCModule52.java	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/ClassFile/ClassAccessFlagsRawTest.java	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/ClassUnload/DictionaryDependsTest.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/CommandLine/IgnoreUnrecognizedVMOptions.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/CommandLine/VMDeprecatedOptions.java	pass	8	Execution successful
+hotspot/jtreg/runtime	runtime/EnclosingMethodAttr/EnclMethodAttr.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/FieldLayout/TestFieldLayout.java	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/InnerClassesAttr/InnerClassesTest.jasm	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/LoaderConstraints/duplicateParentLE/Test.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/Metaspace/PrintMetaspaceDcmd.java	fail	4	Execution failed: `main' threw exception: java.lang.RuntimeException: Failed to find jcmd, looked in test.jdk (/jt/jdk) and compile.jdk (/jt/cjdk)	interpreted: fail
+hotspot/jtreg/runtime	runtime/NMT/BaselineWithParameter.java	fail	4	Execution failed: `main' threw exception: java.lang.RuntimeException: Failed to find jcmd, looked in test.jdk (/jt/jdk) and compile.jdk (/jt/cjdk)	interpreted: fail
+hotspot/jtreg/runtime	runtime/NMT/MallocLimitTest.java#compiler-limit-fatal	fail	5	Execution failed: `main' threw exception: java.lang.RuntimeException: Unexpected to get exit value of [0]	interpreted: fail
+hotspot/jtreg/runtime	runtime/NMT/ReleaseNoCommit.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/Nestmates/membership/TestNestHostErrorWithClassUnload.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/Nestmates/privateMethods/TestInvokeHierarchy.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/ParallelLoad/CallLoadClass/CallLoadClassTest.java	pass	4	Execution successful
+hotspot/jtreg/runtime	runtime/SelectionResolution/InvokeInterfaceSuccessTest.java	pass	36	Execution successful
+hotspot/jtreg/runtime	runtime/TLS/TestTLS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/Thread/TestThreadStackSizes.java	pass	15	Execution successful
+hotspot/jtreg/runtime	runtime/Unsafe/GetField.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/Unsafe/ThrowException.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/cds/MetaspaceAllocGaps.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/TestInterpreterMethodEntries.java#id0	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/DumpRuntimeClassesTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/LambdaWithOldClass.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/OldSuperClass.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/SignedJar.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/VerifierTest_1B.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotCache/CloseSystemOut.java	fail	8	Execution failed: `main' threw exception: java.lang.RuntimeException: Expected to get exit value of [0], exit value is: [1]	interpreted: fail
+hotspot/jtreg/runtime	runtime/cds/appcds/aotCache/SpecialCacheNames.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotClassLinking/TrainingRun.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/cacheObject/OpenArchiveRegion.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/customLoader/OldClassAndInf.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/CDSStreamTestDriver.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/JITInteraction.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/ModulePath.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/TestAutoCreateSharedArchiveNoDefaultArchive.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/ExactOptionMatch.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/classpathtests/DummyClassesInBootClassPath.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jvmti/parallelLoad/ParallelLoadAndTransformTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/redefineClass/RedefineRunningMethods_Shared.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/serviceability/transformRelatedClasses/TransformInterfaceAndImplementor.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/classFileParserBug/NameAndTypeSig.java	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/clone/invokevirtual/HasLocalClone.jasm	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/contended/MixedPrimitives.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/exceptionMsgs/NullPointerException/SuppressMessagesTest.java#id0	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/handshake/SystemMembarHandshakeTransitionTest.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/jni/FindClassUtf8/FindClassUtf8.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/jni/mutateFinals/MutateFinalsTest.java	left out	2	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/lockStack/TestLockStackCapacity.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/logging/LogLinkingTest.java	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/memory/MultiAllocateNullCheck.java	pass	2	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/ExpQualOther.java	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/UmodUpkgDiffCL_Umod.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/modules/CCE_module_msg.java	pass	11	Execution successful
+hotspot/jtreg/runtime	runtime/modules/PatchModule/PatchModuleCDS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/os/TestHugePageDecisionsAtVMStartup.java#Default	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/sealedClasses/OverrideSealedTest.java	pass	3	Execution successful
+hotspot/jtreg/runtime	runtime/signal/TestSigint.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/signal/TestSigttin.java	left out	1	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/stack/Stack008.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/stringtable/StringTableVerifyTest.java	pass	5	Execution successful
+hotspot/jtreg/runtime	runtime/verifier/VerifyStackForExceptionHandlers.java	pass	2	Execution successful

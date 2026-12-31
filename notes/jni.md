@@ -44,3 +44,6 @@ finds what was put there.
 sqlite-jdbc's, snappy-java's, lz4-java's, zstd-jni's, jansi's and JNA's libraries (`<Name>.native/build.sh`, what each needs in it).
 JNA looks for its library only with `-Djna.nosys=false`. A `Structure` with a `long` or a `double` needs `super(ALIGN_MSVC)`: JNA does
 not know this processor and would align them to 4, where C here has 8. Netty finds no library for `epoll` and uses NIO.
+
+Object files and static libraries that another build made (`.o`, `.a`) are compiled with `-fno-optimize-sibling-calls` where they are C++, as jni-lib.sh does itself: the compiler of the kit
+0.3.0 else hands on a struct by value from a frame that is given back, and the function called reads other bytes (tests/jni/CppLastCall).

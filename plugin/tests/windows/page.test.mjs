@@ -265,7 +265,9 @@ describe('the mouse', () => {
     const got = (await sent(true)).filter((m) => m.type === 'event').map((m) => m.data.slice(0, 9));
     assert.deepEqual(got, [
       mouse(504, 0, 50, 60, 0, 0), mouse(503, 0, 50, 60, 0, 0), mouse(501, 1, 50, 60, 1024, 1),
-      mouse(505, 0, 400, 60, 1024, 0), mouse(506, 1, 400, 60, 1024, 0), mouse(502, 1, 400, 60, 0, 1),
+      mouse(505, 0, 400, 60, 1024, 0), mouse(506, 1, 400, 60, 1024, 0),
+      // The release of a drag is the end of no click: desktop Java on X11 counts 0 (tests/gui/mouse.mjs).
+      mouse(502, 1, 400, 60, 0, 0),
     ]);
   });
 
