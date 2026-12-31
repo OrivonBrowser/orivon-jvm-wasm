@@ -1,0 +1,78 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AEAD/GCMParameterSpecTest.java	pass	7	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/TestKATForGCM.java	pass	4	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/HPKE/KAT9180.java	left out	3	the test skips itself: RFC_9180_KAT test vectors are not available.
+jdk/:tier1	com/sun/crypto/provider/Cipher/RSA/TestOAEP_KAT.java	pass	4	Execution successful
+jdk/:tier1	com/sun/jdi/RunToExit.java	pass	6	Execution successful
+jdk/:tier1	java/foreign/TestFill.java	pass	8	Execution successful
+jdk/:tier1	java/foreign/TestSegments.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/foreign/enablenativeaccess/TestEnableNativeAccess.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/Character/CheckScript.java	desktop	3	desktop fail: Execution failed: `main' threw exception: java.io.FileNotFoundException: /jt/repo/test/jdk/../../src/java.base/share/data/unicodedata/Scripts.txt (No such file or directory) | ours fail: Execution failed: `main' threw exception: java.io.FileNotFoundException: /jt/repo/test/jdk/../../sr
+jdk/:tier1	java/lang/Class/attributes/ClassAttributesTest.java	pass	2	Execution successful
+jdk/:tier1	java/lang/Class/getModifiers/StripACC_SUPER.java	pass	2	Execution successful
+jdk/:tier1	java/lang/ClassLoader/loadLibraryUnload/LoadLibraryUnloadTest.java	left out	2	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/lang/IntegralPrimitiveToString.java	pass	5	Execution successful
+jdk/:tier1	java/lang/Math/IeeeRemainderTests.java	pass	4	Execution successful
+jdk/:tier1	java/lang/Package/PackageVersionTest.java	pass	4	Execution successful
+jdk/:tier1	java/lang/ProcessHandle/TreeTest.java	pass	41	Execution successful
+jdk/:tier1	java/lang/StackTraceElement/ModuleFrames.java	pass	4	Execution successful
+jdk/:tier1	java/lang/StrictMath/InverseTrigTests.java	pass	5	Execution successful
+jdk/:tier1	java/lang/String/CompactString/SerializationTest.java	pass	11	Execution successful
+jdk/:tier1	java/lang/String/SpecialCasingTest.java	desktop	4	desktop fail: Execution failed: `main' threw exception: java.lang.RuntimeException: SpecialCasingTest failed. | ours fail: Execution failed: `main' threw exception: java.lang.RuntimeException: SpecialCasingTest failed.
+jdk/:tier1	java/lang/StringBuffer/AppendSB.java	pass	4	Execution successful
+jdk/:tier1	java/lang/StringBuilder/HugeCapacity.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/System/LoggerFinder/internal/api/LoggerFinderAPITest.java	pass	5	Execution successful
+jdk/:tier1	java/lang/Thread/ThreadStateTest.java	pass	7	Execution successful
+jdk/:tier1	java/lang/Thread/virtual/stress/GetStackTraceALotWhenParking.java#id0	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/WeakPairMap/Driver.java	pass	7	Execution successful
+jdk/:tier1	java/lang/annotation/repeatingAnnotations/NonInheritableContainee.java	pass	2	Execution successful
+jdk/:tier1	java/lang/constant/PackageDescTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/FinalVirtualCallFromInterface.java	pass	2	Execution successful
+jdk/:tier1	java/lang/invoke/MethodHandlesCollectArgsTest.java	pass	6	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestAccessFloat.java	pass	28	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/accessibility/TestFieldLookupAccessibility.java	pass	13	Execution successful
+jdk/:tier1	java/lang/invoke/defineHiddenClass/UnloadingTest.java	pass	22	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/superProtectedMethod/ProtectedMethodInOtherPackage.java	pass	6	Execution successful
+jdk/:tier1	java/lang/ref/NullQueue.java	pass	3	Execution successful
+jdk/:tier1	java/lang/reflect/Constructor/Equals.java	pass	3	Execution successful
+jdk/:tier1	java/lang/reflect/Generics/ThreadSafety.java	pass	12	Execution successful
+jdk/:tier1	java/lang/reflect/Proxy/ClassRestrictions.java	pass	6	Execution successful
+jdk/:tier1	java/lang/reflect/records/RecordReflectionTest.java	pass	7	Execution successful
+jdk/:tier1	java/math/BigDecimal/ValueOfDouble.java	pass	5	Execution successful
+jdk/:tier1	java/nio/Buffer/CharAt.java	pass	3	Execution successful
+jdk/:tier1	java/util/Arrays/ArrayObjectMethods.java	pass	4	Execution successful
+jdk/:tier1	java/util/Calendar/Bug4851640.java	pass	3	Execution successful
+jdk/:tier1	java/util/Calendar/JulianTest.java	pass	6	Execution successful
+jdk/:tier1	java/util/Collections/BinarySearchNullComparator.java	pass	3	Execution successful
+jdk/:tier1	java/util/Collections/Shuffle.java	pass	3	Execution successful
+jdk/:tier1	java/util/EnumMap/DistinctEntrySetElements.java	pass	3	Execution successful
+jdk/:tier1	java/util/Formatter/spi/FormatterWithProvider.java	pass	4	Execution successful
+jdk/:tier1	java/util/Iterator/PrimitiveIteratorDefaults.java	pass	5	Execution successful
+jdk/:tier1	java/util/Locale/LanguageRangeTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/Locale/bcp47u/DisplayNameTests.java	pass	6	Execution successful
+jdk/:tier1	java/util/PluggableLocale/ClasspathTest.java	pass	6	Execution successful
+jdk/:tier1	java/util/Properties/LoadParsing2.java	pass	3	Execution successful
+jdk/:tier1	java/util/Random/T8282144.java	pass	4	Execution successful
+jdk/:tier1	java/util/ResourceBundle/UTF8Properties/IllegalSequenceTest.java	pass	3	Execution successful
+jdk/:tier1	java/util/StringJoiner/MergeTest.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/util/TimeZone/bug4096952.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/BlockingQueue/LastElement.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/CopyOnWriteArraySet/SerializationTest.java	pass	7	Execution successful
+jdk/:tier1	java/util/concurrent/Phaser/PhaseOverflow.java	pass	3	Execution successful
+jdk/:tier1	java/util/concurrent/atomic/Lazy.java	pass	3	Execution successful
+jdk/:tier1	java/util/function/BinaryOperator/BasicTest.java	pass	5	Execution successful
+jdk/:tier1	java/util/jar/Manifest/ValueUtf8Coding.java	pass	7	Execution successful
+jdk/:tier1	java/util/logging/LogManager/Configuration/updateConfiguration/HandlersOnComplexResetUpdate.java	pass	7	Execution successful
+jdk/:tier1	java/util/logging/ParentLoggersTest.java	pass	3	Execution successful
+jdk/:tier1	java/util/regex/NamedGroupsTests.java	pass	3	Execution successful
+jdk/:tier1	java/util/stream/boottest/java.base/java/util/stream/StreamOpFlagsTest.java	pass	10	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/LongPrimitiveOpsTests.java	pass	13	Execution successful
+jdk/:tier1	java/util/zip/DataDescriptor.java	pass	3	Execution successful
+jdk/:tier1	java/util/zip/TestChecksum.java	pass	4	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/ReadLongZipFileName.java	pass	7	Execution successful
+jdk/:tier1	jdk/classfile/AttributesTest.java	pass	7	Execution successful
+jdk/:tier1	jdk/classfile/StackMapsTest.java	pass	10	Execution successful
+jdk/:tier1	jdk/internal/loader/URLClassPath/JarCheckTest.java	pass	43	Execution successful
+jdk/:tier1	jdk/internal/util/ModifiedUtfTest.java	fail	3	Execution failed: `main' threw exception: java.lang.OutOfMemoryError: Java heap space	interpreted: fail
+jdk/:tier1	jdk/lambda/ArrayCtorRefTest.java	pass	6	Execution successful
+jdk/:tier1	sun/misc/EscapePath.java	pass	7	Execution successful
+jdk/:tier1	sun/util/resources/TimeZone/ChineseTimeZoneNameTest.java	pass	7	Execution successful

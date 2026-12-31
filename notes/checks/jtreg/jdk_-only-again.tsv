@@ -1,0 +1,4 @@
+jdk/	java/util/jar/JarFile/jarVerification/MultiProviderTest.java	pass	28	Execution successful
+jdk/	java/lang/System/LoggerFinder/SignedLoggerFinderTest/SignedLoggerFinderTest.java	pass	38	Execution successful
+jdk/	jdk/modules/incubator/DefaultImage.java	pass	8	Execution successful
+jdk/	java/foreign/TestBufferStackStress.java	fail	123	Execution failed: `main' threw exception: java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached	interpreted: fail

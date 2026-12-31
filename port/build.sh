@@ -107,6 +107,9 @@ do_configure() {
   # Without the second, the kit's clang drops a loop with no end that only stores to plain memory, and runs what stands after it
   # (notes/host-faults/endless-loop.c).
   local own="-pthread -fno-finite-loops"
+  # The kit compiles C++ with WebAssembly's tail calls (for coroutines), and its clang then makes one of a last call that hands on a
+  # struct by value: the callee reads it in a frame that is given back (tests/jni/CppLastCall). Without this no call is one unless it asks to be.
+  local own_cxx="$own -fno-optimize-sibling-calls"
   copy_jit; copy_awt
   mkdir -p "$BUILDDIR"
   cd "$BUILDDIR"
@@ -122,7 +125,7 @@ do_configure() {
     --with-harfbuzz=bundled \
     "${ffi[@]}" \
     --with-extra-cflags="$own" \
-    --with-extra-cxxflags="$own" \
+    --with-extra-cxxflags="$own_cxx" \
     --with-extra-ldflags=-pthread \
     --with-debug-level="${DEBUG_LEVEL:-release}" \
     CC=orivon-cc CXX=orivon-c++ AR=orivon-ar \

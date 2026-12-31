@@ -1,0 +1,41 @@
+diff --git a/src/hotspot/os/linux/os_linux.cpp b/src/hotspot/os/linux/os_linux.cpp
+index c27a79685..650e4b15c 100644
+--- a/src/hotspot/os/linux/os_linux.cpp
++++ b/src/hotspot/os/linux/os_linux.cpp
+@@ -1051,6 +1051,14 @@ static void init_adjust_stacksize_for_guard_pages() {
+ }
+ #endif // GLIBC
+ 
++#ifdef __orivon__
++// About what one more thread takes of a page, and for each that lives what it may come to
++// need after its start: a buffer for a socket, an arena of the virtual machine.
++static size_t memory_left_by_threads() {
++  return 16 * M + (size_t) Threads::number_of_threads() * 64 * K;
++}
++#endif
++
+ bool os::create_thread(Thread* thread, ThreadType thr_type,
+                        size_t req_stack_size) {
+   assert(thread->osthread() == nullptr, "caller responsible");
+@@ -1142,7 +1150,21 @@ bool os::create_thread(Thread* thread, ThreadType thr_type,
+ #endif
+     useconds_t next_delay = 1000;
+     while (true) {
++#ifdef __orivon__
++      // What a page's programs may hold is one sum, of which threads take the most. The
++      // last thread that fits is not begun: the virtual machine's own next malloc would
++      // find nothing, which ends it, where a refused thread is an error Java can catch.
++      // The block only asks whether that much is there. Freed it stays the program's, whose
++      // memory never shrinks. It is free again before the thread is made: other threads ask
++      // for memory meanwhile, and find it nowhere else. Volatile: a compiler may leave out
++      // a malloc whose memory nobody uses.
++      void* volatile left_for_the_vm = ::malloc(memory_left_by_threads());
++      bool room = left_for_the_vm != nullptr;
++      ::free(left_for_the_vm);
++      ret = room ? pthread_create(&tid, &attr, (void* (*)(void*)) thread_native_entry, thread) : EAGAIN;
++#else
+       ret = pthread_create(&tid, &attr, (void* (*)(void*)) thread_native_entry, thread);
++#endif
+ 
+       if (ret != EAGAIN) {
+         break;

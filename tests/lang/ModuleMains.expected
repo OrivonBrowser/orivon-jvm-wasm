@@ -1,0 +1,7 @@
+java.base -
+jdk.compiler -
+jdk.httpserver sun.net.httpserver.simpleserver.Main
+jdk.jartool sun.tools.jar.Main
+jdk.jfr jdk.jfr.internal.tool.Main
+jdk.jshell jdk.internal.jshell.tool.JShellToolProvider
+jdk.jstatd sun.tools.jstatd.Jstatd

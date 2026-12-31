@@ -1,0 +1,77 @@
+jdk/:tier1	com/sun/crypto/provider/Cipher/AES/TestGCMSplitBound.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	com/sun/crypto/provider/Cipher/DES/Sealtest.java	pass	11	Execution successful
+jdk/:tier1	com/sun/crypto/provider/Cipher/PBE/TestCipherPBECons.java	pass	10	Execution successful
+jdk/:tier1	com/sun/jdi/PopAndStepTest.java	fail	19	Execution failed: `main' threw exception: java.lang.UnsupportedOperationException: target does not support popping frames	interpreted: fail
+jdk/:tier1	java/foreign/TestConcurrentClose.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/foreign/TestScopedOperations.java	pass	16	Execution successful
+jdk/:tier1	java/foreign/capturecallstate/TestCaptureCallState.java	left out	4	needs a library in C (whole/natives.sh)
+jdk/:tier1	java/lang/CharSequence/Emptiness.java	pass	15	Execution successful
+jdk/:tier1	java/lang/Class/IsEnum.java	pass	11	Execution successful
+jdk/:tier1	java/lang/Class/getMethod/NullInParamList.java	pass	8	Execution successful
+jdk/:tier1	java/lang/ClassLoader/findSystemClass/Loader.java	pass	11	Execution successful
+jdk/:tier1	java/lang/Integer/Decode.java	pass	11	Execution successful
+jdk/:tier1	java/lang/Math/Expm1Tests.java	pass	15	Execution successful
+jdk/:tier1	java/lang/Object/FinalizationOption.java	pass	32	Execution successful
+jdk/:tier1	java/lang/ProcessBuilder/UnblockSignals.java#fork	pass	24	Execution successful
+jdk/:tier1	java/lang/ScopedValue/StressStackOverflow.java#TieredStopAtLevel1	pass	74	Execution successful
+jdk/:tier1	java/lang/StrictMath/ExhaustingTests.java	pass	97	Execution successful
+jdk/:tier1	java/lang/String/CompactString/MaxSizeUTF16String.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/lang/String/LiteralReplace.java	pass	47	Execution successful
+jdk/:tier1	java/lang/String/concat/ImplicitStringConcatShapes.java	pass	111	Execution successful
+jdk/:tier1	java/lang/StringBuilder/CharAt.java	pass	27	Execution successful
+jdk/:tier1	java/lang/System/LoggerFinder/internal/BootstrapLogger/BootstrapLoggerTest.java	pass	97	Execution successful
+jdk/:tier1	java/lang/Thread/MainThreadTest.java	pass	11	Execution successful
+jdk/:tier1	java/lang/Thread/virtual/ThreadLocals.java	pass	24	Execution successful
+jdk/:tier1	java/lang/Throwable/LocalizedMessage.java	pass	11	Execution successful
+jdk/:tier1	java/lang/annotation/TypeAnnotationReflection.java	pass	13	Execution successful
+jdk/:tier1	java/lang/constant/DynamicConstantDescTest.java	pass	43	Execution successful
+jdk/:tier1	java/lang/invoke/DefineClassTest.java	pass	28	Execution successful
+jdk/:tier1	java/lang/invoke/MethodHandles/ensureInitialized/Main.java	pass	25	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/LazyInitializingTest.java	pass	84	Execution successful
+jdk/:tier1	java/lang/invoke/VarHandles/VarHandleTestMethodTypeFloat.java	pass	115	Execution successful
+jdk/:tier1	java/lang/invoke/defineHiddenClass/HiddenNestmateTest.java	pass	20	Execution successful
+jdk/:tier1	java/lang/invoke/lambda/RepetitiveLambdaSerialization.java	pass	8	Execution successful
+jdk/:tier1	java/lang/ref/CleanerTest.java	pass	69	Execution successful
+jdk/:tier1	java/lang/reflect/AnnotatedElement/TestAnnotatedElementDefaults.java	pass	15	Execution successful
+jdk/:tier1	java/lang/reflect/Generics/TestC2.java	pass	13	Execution successful
+jdk/:tier1	java/lang/reflect/Parameter/WithParameters.java	pass	11	Execution successful
+jdk/:tier1	java/lang/reflect/callerCache/CustomLoaderTest.java	pass	42	Execution successful
+jdk/:tier1	java/math/BigDecimal/ScaleByPowerOfTenTests.java	pass	11	Execution successful
+jdk/:tier1	java/math/BigInteger/largeMemory/SymmetricRangeTests.java	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	java/util/ArrayList/ArrayManagement.java	pass	22	Execution successful
+jdk/:tier1	java/util/BitSet/PreviousBits.java	pass	15	Execution successful
+jdk/:tier1	java/util/Calendar/FieldStateTest.java	pass	26	Execution successful
+jdk/:tier1	java/util/Collection/RandomizedIteration.java	pass	77	Execution successful
+jdk/:tier1	java/util/Collections/ReverseOrder2.java	pass	9	Execution successful
+jdk/:tier1	java/util/Date/DateTest.java	pass	21	Execution successful
+jdk/:tier1	java/util/Formatter/FailingConstructors.java	pass	16	Execution successful
+jdk/:tier1	java/util/IdentityHashMap/EntrySetIteratorRemoveInvalidatesEntry.java	pass	12	Execution successful
+jdk/:tier1	java/util/Locale/HashCodeTest.java	pass	25	Execution successful
+jdk/:tier1	java/util/Locale/TurkishLangRangeTest.java	pass	27	Execution successful
+jdk/:tier1	java/util/Optional/BasicDouble.java	pass	36	Execution successful
+jdk/:tier1	java/util/Properties/GenerifiedUses.java	pass	4	Compilation successful
+jdk/:tier1	java/util/Random/RandomStreamTest.java	pass	29	Execution successful
+jdk/:tier1	java/util/ResourceBundle/ResourceBundleTest.java	pass	35	Execution successful
+jdk/:tier1	java/util/Spliterator/IteratorFromSpliteratorTest.java	pass	17	Execution successful
+jdk/:tier1	java/util/TimeZone/TimeZoneBoundaryTest.java	pass	23	Execution successful
+jdk/:tier1	java/util/WeakHashMap/Iteration.java	pass	13	Execution successful
+jdk/:tier1	java/util/concurrent/ConcurrentQueues/IteratorWeakConsistency.java	pass	15	Execution successful
+jdk/:tier1	java/util/concurrent/LinkedTransferQueue/SpliteratorTraverseAddRemoveTest.java	pass	24	Execution successful
+jdk/:tier1	java/util/concurrent/ThreadPoolExecutor/ThrowingTasks.java	pass	18	Execution successful
+jdk/:tier1	java/util/concurrent/locks/ReentrantReadWriteLock/MapLoops.java	pass	19	Execution successful
+jdk/:tier1	java/util/jar/JarInputStream/ExtraFileInMetaInf.java	pass	38	Execution successful
+jdk/:tier1	java/util/logging/LocalizedLevelName.java	pass	16	Execution successful
+jdk/:tier1	java/util/logging/LoggingDeadlock4.java	pass	13	Execution successful
+jdk/:tier1	java/util/prefs/RemoveNullKeyCheck.java	pass	19	Execution successful
+jdk/:tier1	java/util/stream/boottest/java.base/java/util/stream/SliceSpliteratorTest.java	pass	76	Execution successful
+jdk/:tier1	java/util/stream/test/org/openjdk/tests/java/util/stream/InfiniteStreamWithLimitOpTest.java	pass	183	Execution successful
+jdk/:tier1	java/util/zip/Available.java	pass	24	Execution successful
+jdk/:tier1	java/util/zip/ReadLoc.java	pass	9	Execution successful
+jdk/:tier1	java/util/zip/ZipFile/InvalidCompressedSizeTest.java	pass	15	Execution successful
+jdk/:tier1	jdk/classfile/AdaptCodeTest.java	pass	18	Execution successful
+jdk/:tier1	jdk/classfile/ModuleBuilderTest.java	pass	17	Execution successful
+jdk/:tier1	jdk/internal/loader/ClassLoaderValue/ClassLoaderValueTest.java	pass	13	Execution successful
+jdk/:tier1	jdk/internal/reflect/Reflection/GetCallerClassTest.java#id0	pass	21	Execution successful
+jdk/:tier1	jdk/jfr/event/oldobject/TestDFSWithSmallStack.java#bfsdfs	left out	0	not selected: @requires, @key or left-out.txt
+jdk/:tier1	jdk/modules/scenarios/overlappingpackages/OverlappingPackagesTest.java	pass	26	Execution successful
+jdk/:tier1	sun/util/resources/TimeZone/Bug4938846.java	pass	7	Execution successful

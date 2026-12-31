@@ -57,7 +57,8 @@ test('a finger that moves drags, from where it began', async () => {
   await touch('touchMove', finger(100, 90));
   await touch('touchEnd');
   const got = (await mouse()).filter((m) => m[2] === 501 || m[2] === 506 || m[2] === 502);
-  assert.deepEqual(got.map((m) => [m[2], m[4], m[5]]), [[501, 50, 60], [506, 80, 90], [506, 100, 90], [502, 100, 90]]);
+  // A press counts 1, and a drag and its release count 0, as with a mouse.
+  assert.deepEqual(got.map((m) => [m[2], m[4], m[5], m[7]]), [[501, 50, 60, 1], [506, 80, 90, 0], [506, 100, 90, 0], [502, 100, 90, 0]]);
 });
 
 test('two fingers scroll, and click nothing', async () => {

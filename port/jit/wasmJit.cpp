@@ -813,6 +813,12 @@ static void* const helpers[] = {
 
 // ---- a list ---------------------------------------------------------------
 
+// A page may be nearly full while its methods get hot. A list that finds no memory to grow says
+// so here and goes on: it counts, keeps what fits, and gives a zero for the rest. So the compiler
+// needs no way out of its middle, but whoever used lists has to ask before they believe one, and
+// before a loop whose end depends on one. With the lock held.
+static bool lists_short = false;
+
 template <typename T> class List {
   T* _data;
   int _length, _capacity;
@@ -823,22 +829,31 @@ template <typename T> class List {
   NONCOPYABLE(List);
 
   int length() const { return _length; }
-  T* data() { return _data; }
-  T& operator[](int i) { return _data[i]; }
-  T& last(int i = 0) { return _data[_length - 1 - i]; }
+  T* data() { return _data; }  // all of it only if no list was short
+  T& operator[](int i) {
+    if ((unsigned) i < (unsigned) _capacity) return _data[i];
+    static T none;
+    return none = T();
+  }
+  T& last(int i = 0) { return (*this)[_length - 1 - i]; }
   void clear() { _length = 0; }
   void truncate(int length) { _length = length; }
 
   void add(T value) {
-    if (_length == _capacity) {
-      _capacity = _capacity == 0 ? 16 : _capacity * 2;
-      _data = (T*) os::realloc((void*) _data, _capacity * sizeof(T), mtCompiler);
-      if (_data == nullptr) fatal("out of memory in the wasm jit");
+    if (_length == _capacity && !lists_short) {
+      int capacity = _capacity == 0 ? 16 : _capacity * 2;
+      T* data = (T*) os::realloc((void*) _data, capacity * sizeof(T), mtCompiler);
+      if (data != nullptr) {
+        _data = data;
+        _capacity = capacity;
+      } else {
+        lists_short = true;
+      }
     }
-    _data[_length++] = value;
+    (*this)[_length++] = value;
   }
   void add_all(List<T>& other) {
-    for (int i = 0; i < other._length; i++) add(other._data[i]);
+    for (int i = 0; i < other._length; i++) add(other[i]);
   }
   void fill(int length, T value) {
     _length = 0;
@@ -1273,6 +1288,7 @@ class WasmCompiler {
     }
   }
   bool fail(const char* why) { if (_failure == nullptr) _failure = why; return false; }
+  bool failed() { return _failure != nullptr || (lists_short && !fail("out of memory")); }
 
  public:
   WasmCompiler(Method* method, WasmEntry* entry);
@@ -1813,6 +1829,7 @@ bool WasmCompiler::find_blocks() {
   _leader.fill(_size + 1, 0);
   _exit.fill(_size, 0);
   _block_at.fill(_size + 1, -1);
+  if (failed()) return false;
   for (int bci = 0; bci < _size; ) {
     _raw[bci] = *(volatile byte_t*) at(bci);
     if (raw(bci) == Bytecodes::_breakpoint) return fail("breakpoint");
@@ -1854,7 +1871,10 @@ bool WasmCompiler::find_blocks() {
   for (int bci = 0; bci < _size; bci++) _block_count += _leader[bci];
   if (_block_count > max_blocks) return fail("too many blocks");
   _blocks = (Block*) os::malloc(_block_count * sizeof(Block), mtCompiler);
-  if (_blocks == nullptr) return fail("out of memory");
+  if (_blocks == nullptr) {
+    lists_short = true;
+    return fail("out of memory");
+  }
   for (int i = 0; i < _block_count; i++) ::new (&_blocks[i]) Block();
   int b = -1;
   for (int bci = 0; bci < _size; bci++) {
@@ -1865,7 +1885,7 @@ bool WasmCompiler::find_blocks() {
   }
   if (b >= 0) _blocks[b].end = _size;
   for (int i = 0; i < _block_count; i++) find_successors(i);
-  return true;
+  return !failed();
 }
 
 void WasmCompiler::add_successor(int b, int bci) {
@@ -1928,7 +1948,7 @@ bool WasmCompiler::order_blocks() {
   path.add(root);
   position.add(0);
   seen[root] = 1;
-  while (path.length() > 0) {
+  while (path.length() > 0 && !failed()) {
     int b = path.last();
     if (position.last() < _blocks[b].successors.length()) {
       int s = _blocks[b].successors[position.last()++];
@@ -1947,6 +1967,7 @@ bool WasmCompiler::order_blocks() {
     _blocks[post[i]].order = _order.length();
     _order.add(post[i]);
   }
+  if (failed()) return false;
   // Dominators: Cooper, Harvey and Kennedy, "A Simple, Fast Dominance
   // Algorithm".
   _blocks[root].dominator = root;
@@ -2079,7 +2100,7 @@ void WasmCompiler::start_block(int b) {
 
 void WasmCompiler::emit_block(int b) {
   Block& block = _blocks[b];
-  for (_bci = block.start; _bci < block.end && !_ended && _failure == nullptr; _bci = _next) {
+  for (_bci = block.start; _bci < block.end && !_ended && !failed(); _bci = _next) {
     _next = _bci + length_at(_bci);
     for (int i = 0; i < type_count; i++) _temps_used[i] = 0;
     Bytecodes::Code c = code(_bci);
@@ -2148,7 +2169,7 @@ void WasmCompiler::emit_tree(int b) {
 }
 
 void WasmCompiler::emit_within(int b, List<int>& merges, int i) {
-  if (_failure != nullptr) return;
+  if (failed()) return;
   if (i < 0) {
     start_block(b);
     emit_block(b);
@@ -2203,6 +2224,7 @@ void WasmCompiler::emit_edge(int from, int bci) {
 }
 
 void WasmCompiler::emit_end_of_block(int b) {
+  if (failed()) return;  // _bci may be anywhere
   Block& block = _blocks[b];
   if (_bci >= block.end) {
     settle();
@@ -3132,10 +3154,13 @@ void WasmCompiler::call_target(Method* callee, int parameters, int tos, int vtab
     call_method(nullptr);
   } else {
     WasmCallCache* cache = (WasmCallCache*) os::malloc(sizeof(WasmCallCache), mtCompiler);
-    if (cache == nullptr) fatal("out of memory in the wasm jit");
-    memset((void*) cache, 0, sizeof(WasmCallCache));
-    cache->next = _entry->caches;
-    _entry->caches = cache;
+    if (cache != nullptr) {
+      memset((void*) cache, 0, sizeof(WasmCallCache));
+      cache->next = _entry->caches;
+      _entry->caches = cache;
+    } else {
+      lists_short = true;
+    }
     int target = temp(L), found = temp(I), klass = temp(I);
     get(0);
     use(receiver);
@@ -3354,6 +3379,7 @@ bool WasmCompiler::inline_method(Method* callee, int parameters, int vtable_inde
     slot += slots(v.type);
   }
   for (int i = 0; i < callee->code_size(); i++) raw.add(callee->code_base()[i]);
+  if (lists_short) return false;  // the bytecodes are read as they lie there
   _pool = callee->constants();
   _cache = _pool->cache();
   _base = callee->code_base();
@@ -3512,6 +3538,7 @@ bool WasmCompiler::inline_invoke() {
       Method* linked = _linked;
       _linked = nullptr;
       bool done = inline_method(linked, parameters - 1, -1, nullptr);
+      if (done && callee->result_type() == T_VOID && linked->result_type() != T_VOID) pop();
       _linked = linked;
       return done;
     }
@@ -3575,8 +3602,8 @@ void WasmJit::see_access(ResolvedMethodEntry* entry, oop handle, oop descriptor)
 }
 
 // Whether the method takes what the guard was called with, all but the last, and gives what the
-// guard gives. Where the call converts, as an int for the handle of a long, the guard does not
-// call the method but goes by asType. A copy would have an i32 where an i64 belongs, and the
+// guard gives, or something where the guard gives nothing: a result that nobody takes. Where the
+// call converts, as an int for the handle of a long, the guard does not call the method but goes by asType. A copy would have an i32 where an i64 belongs, and the
 // engine refuses the whole module, though that part of it is never run.
 bool WasmCompiler::is_direct_access(Method* guard, Method* target) {
   SignatureStream given(guard->signature()), taken(target->signature());
@@ -3585,8 +3612,9 @@ bool WasmCompiler::is_direct_access(Method* guard, Method* target) {
   }
   if (given.at_return_type()) return false;
   given.next();
-  return given.at_return_type() && (given.type() == T_VOID) == (taken.type() == T_VOID) &&
-         type_of(as_TosState(given.type())) == type_of(as_TosState(taken.type()));
+  if (!given.at_return_type()) return false;
+  if (given.type() == T_VOID || taken.type() == T_VOID) return given.type() == T_VOID;
+  return type_of(as_TosState(given.type())) == type_of(as_TosState(taken.type()));
 }
 
 Method* WasmCompiler::seen_access(ResolvedMethodEntry* entry) {
@@ -3596,10 +3624,12 @@ Method* WasmCompiler::seen_access(ResolvedMethodEntry* entry) {
   return target;
 }
 
-// The guard has a second way to the method, for a result that nobody takes. Only the first is copied.
 bool WasmCompiler::inline_access(Method* guard, int parameters, Method* linked) {
   _linked_bci = -1;
-  for (int bci = 0; _linked_bci < 0 && bci < guard->code_size(); ) {
+  // A guard that gives nothing has two such calls, the second for a method that gives something:
+  // one is copied, the one this method goes by.
+  bool dropped = guard->result_type() == T_VOID && linked->result_type() != T_VOID;
+  for (int bci = 0; (_linked_bci < 0 || dropped) && bci < guard->code_size(); ) {
     address p = guard->code_base() + bci;
     Bytecodes::Code c = Bytecodes::java_code((Bytecodes::Code) *p);
     if (c == Bytecodes::_invokestatic) {
@@ -4434,12 +4464,12 @@ bool WasmCompiler::compile() {
 
   _labels.add(end_label);
   // Once to learn each block's stack and variables, then for good.
-  for (int i = 0; i < _order.length() && _failure == nullptr; i++) {
+  for (int i = 0; i < _order.length() && !failed(); i++) {
     start_block(_order[i]);
     emit_block(_order[i]);
     finish_block(_order[i]);
   }
-  if (_failure != nullptr) return false;
+  if (failed()) return false;
   solve();
   _code.clear();
   _own_calls.clear();
@@ -4449,7 +4479,7 @@ bool WasmCompiler::compile() {
   load_lengths(_blocks[root].lengths.in);
   emit_tree(root);
   op(op_unreachable);
-  if (_failure != nullptr) return false;
+  if (failed()) return false;
 
   Code body, function;
   body.add_all(_code);
@@ -4457,7 +4487,7 @@ bool WasmCompiler::compile() {
   const int own_calls = _own_calls.length();
   if (_entry->bci == 0) finish_method(body); else finish_loop(body);
   guarantee(_own_calls.length() == own_calls, "only the body has them");
-  if (_failure != nullptr) return false;
+  if (failed()) return false;
 
   int groups = 0;
   Code locals;
@@ -4474,6 +4504,7 @@ bool WasmCompiler::compile() {
   const int moved = function.length() + _body_at;
   function.add_all(_code);
   for (int i = 0; i < own_calls; i++) _own_calls[i] += moved;
+  if (failed()) return false;
   os::free(_entry->own_calls);
   _entry->own_call_count = own_calls;
   _entry->own_calls = _own_calls.give_away();
@@ -4714,6 +4745,28 @@ static bool no_room() {
 
 static void found_no_room() { no_room_until = os::javaTimeNanos() + NANOSECS_PER_SEC; }
 
+// ---- Java's own memory ----------------------------------------------------------
+
+// The compiler takes memory only where there is plenty: all of Java has the same, and the virtual
+// machine ends when a few bytes for a lock or a class are not there. This is more than the largest
+// method and a module of 32 others took together (notes/jit.md). Asked and given back at once.
+static const size_t memory_to_leave = 4 * M;
+
+static bool memory_left() {
+  void* volatile block = ::malloc(memory_to_leave);
+  ::free(block);
+  return block != nullptr;
+}
+
+// Until when nothing is compiled, there having been too little. With the lock held.
+static jlong no_memory_until = 0;
+
+static bool has_memory() {
+  if (no_memory_until != 0 && os::javaTimeNanos() < no_memory_until) return false;
+  no_memory_until = memory_left() ? 0 : os::javaTimeNanos() + 100 * NANOSECS_PER_MILLISEC;
+  return no_memory_until == 0;
+}
+
 // ---- installing ---------------------------------------------------------------
 
 static WasmEntry* find_entry(Method* method, int bci) {
@@ -4722,7 +4775,7 @@ static WasmEntry* find_entry(Method* method, int bci) {
   return e;
 }
 
-enum Installed { install_done, install_gone, install_refused, install_no_room };
+enum Installed { install_done, install_gone, install_refused, install_no_room, install_no_memory };
 
 // Gone: none of these slots has code now.
 static Installed install(int first, int count) {
@@ -4740,7 +4793,11 @@ static Installed install(int first, int count) {
       wanted[found++] = entries[i];
     }
     if (found == 0) return install_gone;
+    // One alone is small. Many are only quicker, and one by one they may fit.
+    if (found > 1 && !memory_left()) return install_no_memory;
+    lists_short = false;
     build_module(module, wanted, found);
+    if (lists_short) return install_no_memory;
   }
   WasmJitHost::Answer answer = WasmJitHost::install(module.data(), module.length());
   if (answer == WasmJitHost::no_room) {
@@ -4818,6 +4875,7 @@ static int install(Method* method, int bci) {
     if (count < most_alone) count++;
     return index;
   }
+  if (result == install_no_memory) found_no_room();
   if (result != install_refused) return 0;  // no room, or the method was compiled again meanwhile
   Locker locker;
   if (entry->index != index) return 0;
@@ -4920,10 +4978,10 @@ static void compile(Method* method, int bci) {
     return;  // another thread was here
   }
   // The debugger may go, and classes with compiled methods too.
-  if (JvmtiExport::can_post_interpreter_events() || !has_free_slot()) return not_now(method, entry);
+  if (JvmtiExport::can_post_interpreter_events() || !has_free_slot() || !has_memory()) return not_now(method, entry);
   if (entry == nullptr) {
     entry = (WasmEntry*) os::malloc(sizeof(WasmEntry), mtCompiler);
-    if (entry == nullptr) return;
+    if (entry == nullptr) return not_now(method, entry);
     memset(entry, 0, sizeof(WasmEntry));
     entry->bci = bci;
     entry->method = method;
@@ -4938,9 +4996,21 @@ static void compile(Method* method, int bci) {
     }
   }
   jlong start = PrintWasmJIT ? os::javaTimeNanos() : 0;
+  WasmCallCache* const caches = entry->caches;
+  lists_short = false;
   WasmCompiler compiler(method, entry);
   bool done = compiler.compile();
-  if (done) {
+  if (lists_short) {
+    // Others took what was there. Nothing is known about the method.
+    while (entry->caches != caches) {
+      WasmCallCache* cache = entry->caches;
+      entry->caches = cache->next;
+      os::free(cache);
+    }
+    no_memory_until = os::javaTimeNanos() + 100 * NANOSECS_PER_MILLISEC;
+    not_now(method, entry);
+    if (entry->index == 0) entry->exits = WasmJITRecompileExits;  // for enter and enter_loop, which ask again then
+  } else if (done) {
     entry->compiles++;
     // What is new in the program makes better code, but some methods leave theirs however
     // often they are compiled. So the price doubles from the fourth time on.
@@ -4974,7 +5044,9 @@ bool WasmJit::enter(Method* method, JavaThread* thread) {
     compile(method, 0);
     entry = find_entry(method, 0);
     if (entry == nullptr) return false;
-  } else if (entry->exits >= WasmJITRecompileExits) {
+  } else if (entry->exits >= WasmJITRecompileExits &&
+             (entry->index != 0 || ++*method->wasm_calls_addr() >= WasmJITCallThreshold)) {
+    // One without code was refused, or found no memory: not_now makes it wait again.
     compile(method, 0);
   }
   int index = AtomicAccess::load_acquire(&entry->index);

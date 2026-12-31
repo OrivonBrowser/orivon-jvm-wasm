@@ -461,7 +461,7 @@ def run(k, n, only):
             else: REAL[p.name] = took
     (OUT / 'real.json').write_text(json.dumps(kept))
     # The quickest first, but those that see the most before all others.
-    first = ['jit/JitCheck', 'jit/Forms', 'jit/Edges', 'jit/Links', 'fuzz/inline', 'jit/Stays', 'jit/Answers', 'jit/Rare', 'jit/Locking', 'bytes/eager', 'bytes/late']
+    first = ['jit/JitCheck', 'jit/AccessCopied', 'jit/MemoryLoops', 'jit/Forms', 'jit/Edges', 'jit/Links', 'fuzz/inline', 'jit/Stays', 'jit/Answers', 'jit/Rare', 'jit/Locking', 'bytes/eager', 'bytes/late']
     good = sorted((p for p in all_programs if p.name in REAL), key=lambda p: (first.index(p.name) if p.name in first else len(first), REAL[p.name]))
     print(f'{len(good)} programs: {sum(REAL.values()):.0f} s for one after the other', flush=True)
     log = OUT / os.environ.get('MUTATE_LOG', f'result-{k}-{n}.txt'); done, tried = set(), {}; most = float(os.environ.get('MUTATE_SECONDS', '1e9'))
@@ -479,8 +479,8 @@ def run(k, n, only):
             if how: return f'KILLED {m["id"]} {p.name} {how}'
         return f'SURVIVED {m["id"]}' if len(names) == len(there) else f'LEFT {m["id"]} {" ".join(names)}'
     wanted = [m for m in found if m['id'] % n == k and str(m['id']) not in done and (only is None or m['id'] in only)]
-    # Those nothing was tried on come before those that are left.
-    wanted.sort(key=lambda m: str(m['id']) in tried)
+    # Those the fewest programs were tried on come first.
+    wanted.sort(key=lambda m: len(tried.get(str(m['id']), ())))
     with concurrent.futures.ThreadPoolExecutor(JOBS) as pool, log.open('a') as out:
         for line in (f.result() for f in concurrent.futures.as_completed([pool.submit(one, m) for m in wanted])):
             print(line, flush=True); out.write(line + '\n'); out.flush()

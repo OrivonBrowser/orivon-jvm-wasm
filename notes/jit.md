@@ -22,6 +22,10 @@ function. It comes from browser-jvm; ideas for what is quicker here come from Wj
 - **`WasmEntry::index` is read once**, with acquire, and that number is what is tested and called. Another thread may write a new place or -1 at any moment that does not hold the lock.
 - **"Not now" is never "never".** `not_now` (no room on the engine's stack, no place, a debugger there), `install_gone` (compiled again by another thread meanwhile) and
   `install_no_room` (the engine has no memory: this thread interprets for a second) leave the method as it was.
+- **A program that is nearly full** is not ended by the compiler, nor made fuller. Before each method, and before a module of more than one, `memory_left` asks for 4 MB in one piece and gives it
+  back: where that is not there nothing is compiled for a tenth of a second. The most seen was 3.4 MB for a method (`tests/jit/ManyLocals`), 3.7 MB for a module of 32 large ones, and 0.2 MB for
+  most. Others may take the memory in between. Then a list that cannot grow notes it (`lists_short`) and gives zeros, and the compilation is thrown away at the next `failed()`: before anything
+  is read past a list by its bare address, and before a loop that zeros would keep going. `tests/jit/HotWhileFull`.
 - **A redefined class** (an agent, a debugger) ends all compiled code for good: everything is interpreted from then on. Code that is running at that moment has methods copied
   into it and the addresses of others, which HotSpot frees. So whatever it calls that may get to a safepoint says so in its answer (`call_result`, `allocated`), and the
   code goes on in the interpreter from there. A new helper that can reach a safepoint has to do the same.

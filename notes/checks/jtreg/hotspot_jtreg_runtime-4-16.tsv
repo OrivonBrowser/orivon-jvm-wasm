@@ -1,0 +1,64 @@
+hotspot/jtreg/runtime	runtime/7100935/TestShortArraycopy.java	pass	17	Execution successful
+hotspot/jtreg/runtime	runtime/BoolReturn/NativeSmallIntCallsTest.java	left out	6	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/ClassFile/PreviewVersion.java	pass	24	Execution successful
+hotspot/jtreg/runtime	runtime/ClassUnload/UnloadTest.java	pass	27	Execution successful
+hotspot/jtreg/runtime	runtime/CommandLine/PrintGCApplicationConcurrentTime.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/CompressedOops/ObjectAlignment.java	pass	14	Execution successful
+hotspot/jtreg/runtime	runtime/ErrorHandling/TestAbortVmOnException.java	pass	19	Execution successful
+hotspot/jtreg/runtime	runtime/HiddenClasses/DefineHiddenClass.java	pass	22	Execution successful
+hotspot/jtreg/runtime	runtime/JVMDoPrivileged/DoPrivRunAbstract.jasm	pass	6	Execution successful
+hotspot/jtreg/runtime	runtime/LocalVariableTable/TestLVT.java	pass	19	Execution successful
+hotspot/jtreg/runtime	runtime/Monitor/DeflationIntervalsTest.java#allIntervalsZero	pass	26	Execution successful
+hotspot/jtreg/runtime	runtime/NMT/HugeArenaTracking.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/NMT/NMTInitializationTest.java#default_long-detail	pass	14	Execution successful
+hotspot/jtreg/runtime	runtime/NMT/UnsafeAllocMemory.java	fail	12	Execution failed: `main' threw exception: java.lang.RuntimeException: Failed to find jcmd, looked in test.jdk (/jt/jdk) and compile.jdk (/jt/cjdk)	interpreted: fail
+hotspot/jtreg/runtime	runtime/Nestmates/privateConstructors/TestJNI.java	left out	2	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/Nestmates/privateStaticFields/TestJNI.java	left out	2	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/PrintingTests/StringPrinting.java	pass	21	Execution successful
+hotspot/jtreg/runtime	runtime/SelectionResolution/NoSuchMethodErrorTest.java	pass	17	Execution successful
+hotspot/jtreg/runtime	runtime/Thread/SetNameAtExit.java	pass	37	Execution successful
+hotspot/jtreg/runtime	runtime/Throwable/TestMaxJavaStackTraceDepth.java	pass	17	Execution successful
+hotspot/jtreg/runtime	runtime/Unsafe/GetPutInt.java	pass	11	Execution successful
+hotspot/jtreg/runtime	runtime/cds/CdsDifferentCompactStrings.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/SharedArchiveFile.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/ClassLoaderTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/HelloExtTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/MoveJDKTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/ProhibitedPackage.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/TestSerialGCWithCDS.java#id0	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotAnnotations/AOTAnnotationsTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotCache/JavaAgent.java#aot	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotClassLinking/AddOpens.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/aotFlags/JDK_AOT_VM_OPTIONS.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/customLoader/ClassListFormatB.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/customLoader/SameNameInTwoLoadersTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/DynamicLambdaWithUseImplMethodHandle.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/LambdaProxyDuringShutdown.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/ParallelLambdaLoadTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/dynamicArchive/UsedAllArchivedLambdas.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/PatchModule/PatchJavaBase.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/jigsaw/modulepath/MainModuleOnly.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/loaderConstraints/DynamicLoaderConstraintsTest.java#custom-cl	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/cds/appcds/sharedStrings/InvalidFileFormat.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/classFileParserBug/Bad_NCDFE_Msg.java	pass	17	Execution successful
+hotspot/jtreg/runtime	runtime/clinit/ClassInitBarrier.java	left out	4	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/condy/CondyExtendedNullPointerTest.java	pass	16	Execution successful
+hotspot/jtreg/runtime	runtime/exceptionMsgs/ArrayIndexOutOfBoundsException/ArrayIndexOutOfBoundsExceptionTest.java#id0	desktop	11	desktop fail: Execution failed: `main' threw exception: org.testng.TestNGException: An error occurred while instantiating class ArrayIndexOutOfBoundsExceptionTest: no ArrayIndexOutOfBoundsExceptionTest in java.library.path: /usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib | ours fail: Executio
+hotspot/jtreg/runtime	runtime/handshake/AsyncHandshakeWalkStackTest.java	pass	25	Execution successful
+hotspot/jtreg/runtime	runtime/invokedynamic/MethodHandleConstantTest.java	pass	7	Execution successful
+hotspot/jtreg/runtime	runtime/jni/atExit/TestAtExit.java	left out	5	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/lambda-features/InvokespecialInterface.java	pass	10	Execution successful
+hotspot/jtreg/runtime	runtime/logging/CompressedOopsTest.java	left out	0	not selected: @requires, @key or left-out.txt
+hotspot/jtreg/runtime	runtime/logging/SafepointTest.java	pass	14	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/AccessReadTwice.java	pass	14	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/Umod.java	pass	20	Execution successful
+hotspot/jtreg/runtime	runtime/modules/AccessCheck/Umod_UmodUpkg.java	pass	12	Execution successful
+hotspot/jtreg/runtime	runtime/modules/JVMAddReadsModule.java	pass	26	Execution successful
+hotspot/jtreg/runtime	runtime/modules/PatchModule/PatchModuleTestJar.java	pass	24	Execution successful
+hotspot/jtreg/runtime	runtime/posixSig/TestPosixSig.java	desktop	13	desktop fail: Execution failed: `main' threw exception: java.lang.RuntimeException: Test failed, missing signal Warning | ours fail: Execution failed: `main' threw exception: java.lang.RuntimeException: Test failed, missing signal Warning
+hotspot/jtreg/runtime	runtime/signal/TestSigbus.java	left out	5	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/signal/TestSigpwr.java	left out	5	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/signal/TestSigxfsz.java	left out	6	needs a library in C (whole/natives.sh)
+hotspot/jtreg/runtime	runtime/stack/Stack015.java	pass	29	Execution successful
+hotspot/jtreg/runtime	runtime/verifier/ReturnMsgs.java	pass	8	Execution successful
+hotspot/jtreg/runtime	runtime/vthread/RedefineClass.java	pass	10	Execution successful
