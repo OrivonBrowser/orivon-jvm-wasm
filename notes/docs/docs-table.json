@@ -95,8 +95,8 @@
     },
     {
       "area": "jit",
-      "programs": 53,
-      "passed": 53,
+      "programs": 54,
+      "passed": 54,
       "skipped": 0,
       "failed": []
     },
@@ -116,8 +116,8 @@
     },
     {
       "area": "lang",
-      "programs": 16,
-      "passed": 16,
+      "programs": 17,
+      "passed": 17,
       "skipped": 0,
       "failed": []
     },
@@ -144,10 +144,11 @@
     },
     {
       "area": "nio",
-      "programs": 13,
+      "programs": 14,
       "passed": 12,
       "skipped": 0,
       "failed": [
+        "GrownMap",
         "TwoMaps"
       ]
     },
@@ -190,8 +191,8 @@
     },
     {
       "area": "threads",
-      "programs": 26,
-      "passed": 26,
+      "programs": 27,
+      "passed": 27,
       "skipped": 0,
       "failed": []
     },
@@ -203,6 +204,6 @@
       "failed": []
     }
   ],
-  "programs": 580,
-  "passed": 573
+  "programs": 584,
+  "passed": 576
 }
