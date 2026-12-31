@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: OrivonBrowser/orivon-shim
-          ref: v0.15.0
+          ref: v0.16.1
           path: build/shim
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

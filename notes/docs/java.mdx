@@ -9,7 +9,7 @@ It is OpenJDK 27 compiled to WebAssembly, with the files and sockets the site's 
 
 :::warning[Needs a newer Orivon]
 
-Java runs on the WASIX host of [WASIX support](./supported-wasix-functions), which needs Orivon 0.2.1 or later; the site's build takes its part with `orivon-shim` 0.14.1 or later. The answers on this page are those of 0.16.0. A host that cannot take code a program makes while it runs still runs Java, many times slower.
+Java runs on the WASIX host of [WASIX support](./supported-wasix-functions), which needs Orivon 0.2.1 or later; the site's build takes its part with `orivon-shim` 0.14.1 or later. The answers on this page are those of 0.16.0 and 0.16.1. A host that cannot take code a program makes while it runs still runs Java, many times slower.
 
 :::
 
@@ -178,8 +178,8 @@ A long-running program that computes is the best case. A program that starts, wo
 ## How this was checked
 
 - **What is compared.** Each program prints what it prints on desktop Java 27.0.1.1. The programs are the project's own and a chosen list of OpenJDK's tests
-- **Where.** OpenJDK 27.0.1.1 in Node 24 on the WASIX host of `orivon-shim` 0.16.0, on Linux: the table, all of it on the Java of this release. The project's own 258 programs also ran in tabs of Orivon on Linux with Chromium's sandbox on, as a visitor has it: 254 passed, one of them in a tab of its own. Beside the one that asks for its parent process, those that did not are one of multicast, a group the browser does not join, and 400 and 480 threads at once, where Java says that it can start no more, or ends for want of memory. Sites with a console, a window, a served page, an Electron app and code of their own were opened as a visitor opens them. macOS, Windows, phones and processors other than x86 were not part of this run
+- **Where.** OpenJDK 27.0.1.1 in Node 24 on the WASIX host of `orivon-shim` 0.16.1, on Linux: the table, all of it on the Java of this release, OpenJDK's own tests on the host 0.16.0. The project's own 258 programs also ran in tabs of Orivon, on the host 0.16.0, on Linux with Chromium's sandbox on, as a visitor has it: 254 passed, one of them in a tab of its own. Beside the one that asks for its parent process, those that did not are one of multicast, a group the browser does not join, and 400 and 480 threads at once, where Java says that it can start no more, or ends for want of memory. Sites with a console, a window, a served page, an Electron app and code of their own were opened as a visitor opens them. macOS, Windows, phones and processors other than x86 were not part of this run
 - **OpenJDK's tests of compilers** (`hotspot/jtreg/compiler`), a third of them, 654 tests, before the last change of the compiler: 558 pass and 56 ask for something that is not here. The 36 that fail ask which of HotSpot's own compilers made a method, for their options or output, for their code cache, or for a collector that is not built, and four fail on desktop Java too
-- **Programs made at random**: 197, each run in six ways (five of compiling, one without the compiler of hot methods), gave desktop Java's 29,724 answers. 60 more did in tabs. Every bytecode, as 7,303 cases made for it, gave the answers of desktop Java's interpreter in nine ways; that was before the last change of the compiler, and half of the cases gave them again after it
+- **Programs made at random**: 197, each run in six ways (five of compiling, one without the compiler of hot methods), gave desktop Java's 29,724 answers. 60 more did in tabs. Every bytecode, as 7,303 cases made for it, gave the answers of desktop Java's interpreter in nine ways
 - **OpenJDK's tests that fail** ask for urgent data on a socket (two), for the management bean of the compiler, which is `null` here, or for `jcmd` (two)
 - **The project's own program that fails** asks for the parent process, which is the page

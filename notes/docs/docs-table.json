@@ -7,35 +7,45 @@
       "programs": 2,
       "passed": 2,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "crypto",
       "programs": 6,
       "passed": 6,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "ffm",
       "programs": 10,
       "passed": 10,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "files",
       "programs": 10,
       "passed": 10,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "gc",
       "programs": 17,
       "passed": 17,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "hotspot/jtreg/runtime",
@@ -49,21 +59,27 @@
       "programs": 7,
       "passed": 7,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "images",
       "programs": 5,
       "passed": 5,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "jars",
       "programs": 12,
       "passed": 12,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "jdk/java/lang",
@@ -98,63 +114,81 @@
       "programs": 52,
       "passed": 52,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "jni",
       "programs": 20,
       "passed": 20,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "jnisig",
       "programs": 8,
       "passed": 8,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "lang",
       "programs": 15,
       "passed": 15,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "load",
       "programs": 1,
       "passed": 1,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "natives",
       "programs": 9,
       "passed": 9,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "net",
       "programs": 13,
       "passed": 13,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "nio",
       "programs": 12,
       "passed": 12,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "order",
       "programs": 4,
       "passed": 4,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "process",
@@ -163,42 +197,54 @@
       "skipped": 0,
       "failed": [
         "Handles"
-      ]
+      ],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "serve",
       "programs": 1,
       "passed": 1,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "signals",
       "programs": 7,
       "passed": 7,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "text",
       "programs": 7,
       "passed": 7,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "threads",
       "programs": 24,
       "passed": 24,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     },
     {
       "area": "tls",
       "programs": 6,
       "passed": 6,
       "skipped": 0,
-      "failed": []
+      "failed": [],
+      "build": "0.1.2",
+      "host": "0.16.1"
     }
   ],
   "programs": 573,
