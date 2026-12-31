@@ -1,6 +1,6 @@
 {
-  "tarball": "https://github.com/OrivonBrowser/orivon-jvm-wasm/releases/download/program-3ccfc12f94be/orivon-jvm-wasm-dist.tar.gz",
-  "integrity": "sha512-x5RNMFVZTVnkp4IxYdfwRmJ+F3YP8P4qAPqkUOWRAgA2KefV/l3qzbtaiZu1TozqA3GKDCyyYBGW/pbhMa7PYQ==",
-  "sha256": "3ccfc12f94be31e32596c2a92d279a32497f7b186e3c4317cf1ec7b6b0c9baa9",
-  "sources": "ac27f2e8b64813e00fabb5a77a12e037aefb3cc9"
+  "tarball": "https://github.com/OrivonBrowser/orivon-jvm-wasm/releases/download/program-d5f01fbb334f/orivon-jvm-wasm-dist.tar.gz",
+  "integrity": "sha512-edjXzmhxnApQi2qYs9Ya+At/g/QhuumzKZ3ciJLgQ9K3dRkuJZ31tRyvJtpW/nNrmElazW750NZYdHlLYwiFSg==",
+  "sha256": "d5f01fbb334fe8035fc2f700de5b0d4ad4eb1470557bd88018a0745c71534fd8",
+  "sources": "5a465639c9c4931e4ae3b953864ac67a39730b1e"
 }
